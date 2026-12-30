@@ -53,10 +53,17 @@
 
 extern Gummi* gummi;
 
+static gchar* resolve_latex_include_path (const gchar* raw_target,
+                                          const gchar* main_dir,
+                                          const gchar* current_dir);
+static gchar* strip_latex_comment (const gchar* line);
+static gint remove_dir_contents_recursive (const gchar* dirpath, gboolean remove_self);
+
 GuLatex* latex_init (void) {
     GuLatex* l = g_new0 (GuLatex, 1);
     l->compilelog = NULL;
     l->modified_since_compile = FALSE;
+    l->last_cerrors = 0;
 
     l->tex_version = texlive_init ();
     rubber_init ();
@@ -106,8 +113,45 @@ static gchar* latex_get_synctex_path_for_pdf (const gchar* pdf_path) {
     return g_strconcat (pdf_path, ".synctex.gz", NULL);
 }
 
-static gboolean atomic_copy_file (const gchar* src, const gchar* dest) {
-    if (src == NULL || dest == NULL) return FALSE;
+gchar* latex_get_cache_dir_for_file (const gchar* filename) {
+    gchar* tmpdir = C_TMPDIR;
+    if (filename == NULL) {
+        return tmpdir;
+    }
+
+    gchar* canon = utils_canonical_path (filename);
+    if (canon == NULL) {
+        return tmpdir;
+    }
+
+    gchar* dir = g_path_get_dirname (canon);
+    gchar* md5 = g_compute_checksum_for_string (G_CHECKSUM_MD5, dir, -1);
+    gchar* short_hash = g_strndup (md5, 12);
+    gchar* subname = g_strconcat ("doc_", short_hash, NULL);
+    gchar* cachedir = g_build_filename (tmpdir, subname, NULL);
+
+    g_free (subname);
+    g_free (short_hash);
+    g_free (md5);
+    g_free (dir);
+    g_free (canon);
+    g_free (tmpdir);
+    return cachedir;
+}
+
+gchar* latex_get_cache_dir (GuEditor* ec) {
+    if (ec != NULL && ec->pdffile != NULL) {
+        return g_path_get_dirname (ec->pdffile);
+    }
+    if (ec != NULL && ec->filename != NULL) {
+        return latex_get_cache_dir_for_file (ec->filename);
+    }
+    return C_TMPDIR;
+}
+
+static gboolean copy_file_to_tmp (const gchar* src, const gchar* dest, gchar** out_tmp) {
+    if (src == NULL || dest == NULL || out_tmp == NULL) return FALSE;
+    *out_tmp = NULL;
     if (!g_file_test (src, G_FILE_TEST_IS_REGULAR)) return FALSE;
 
     gchar* tmp = g_strconcat (dest, ".tmp", NULL);
@@ -120,13 +164,7 @@ static gboolean atomic_copy_file (const gchar* src, const gchar* dest) {
         g_free (tmp);
         return FALSE;
     }
-    if (g_rename (tmp, dest) != 0) {
-        slog (L_WARNING, "Could not rename '%s' to '%s'\n", tmp, dest);
-        g_remove (tmp);
-        g_free (tmp);
-        return FALSE;
-    }
-    g_free (tmp);
+    *out_tmp = tmp;
     return TRUE;
 }
 
@@ -134,15 +172,39 @@ gboolean latex_save_last_good_pdf (GuEditor* ec) {
     if (ec == NULL || ec->pdffile == NULL) return FALSE;
 
     gchar* last_good_pdf = latex_get_last_good_pdf (ec);
-    gboolean ok = atomic_copy_file (ec->pdffile, last_good_pdf);
-
     gchar* src_sync = latex_get_synctex_path_for_pdf (ec->pdffile);
     gchar* dst_sync = latex_get_synctex_path_for_pdf (last_good_pdf);
-    if (src_sync != NULL && dst_sync != NULL &&
+
+    gchar* tmp_pdf = NULL;
+    gchar* tmp_sync = NULL;
+    gboolean ok = copy_file_to_tmp (ec->pdffile, last_good_pdf, &tmp_pdf);
+    gboolean sync_ok = FALSE;
+    if (ok && src_sync != NULL && dst_sync != NULL &&
         g_file_test (src_sync, G_FILE_TEST_IS_REGULAR)) {
-        atomic_copy_file (src_sync, dst_sync);
+        sync_ok = copy_file_to_tmp (src_sync, dst_sync, &tmp_sync);
     }
 
+    /* Perform both renames back-to-back to minimize any PDF/SyncTeX mismatch window */
+    if (ok && tmp_pdf != NULL) {
+        if (g_rename (tmp_pdf, last_good_pdf) != 0) {
+            slog (L_WARNING, "Could not rename '%s' to '%s'\n",
+                  tmp_pdf, last_good_pdf);
+            g_remove (tmp_pdf);
+            ok = FALSE;
+        }
+    }
+    if (ok && sync_ok && tmp_sync != NULL) {
+        if (g_rename (tmp_sync, dst_sync) != 0) {
+            slog (L_WARNING, "Could not rename '%s' to '%s'\n",
+                  tmp_sync, dst_sync);
+            g_remove (tmp_sync);
+        }
+    } else if (tmp_sync != NULL) {
+        g_remove (tmp_sync);
+    }
+
+    g_free (tmp_sync);
+    g_free (tmp_pdf);
     g_free (src_sync);
     g_free (dst_sync);
     g_free (last_good_pdf);
@@ -164,6 +226,23 @@ gchar* latex_get_shadow_dir (GuEditor* root) {
     return shadow_dir;
 }
 
+void latex_remove_shadow_dir (GuEditor* root) {
+    gchar* shadow_dir = latex_get_shadow_dir (root);
+    if (shadow_dir != NULL) {
+        if (g_file_test (shadow_dir, G_FILE_TEST_IS_DIR)) {
+            remove_dir_contents_recursive (shadow_dir, TRUE);
+        }
+        g_free (shadow_dir);
+    }
+}
+
+static gchar* ext_shadow_id_for_dir (const gchar* dir_path) {
+    gchar* md5 = g_compute_checksum_for_string (G_CHECKSUM_MD5, dir_path, -1);
+    gchar* short_id = g_strndup (md5, 12);
+    g_free (md5);
+    return short_id;
+}
+
 gchar* latex_get_shadow_path (GuEditor* root, const gchar* child_filename) {
     if (root == NULL || root->filename == NULL || child_filename == NULL) {
         return NULL;
@@ -179,17 +258,25 @@ gchar* latex_get_shadow_path (GuEditor* root, const gchar* child_filename) {
 
     gchar* main_dir = g_path_get_dirname (main_canon);
     gchar* prefix = g_strdup_printf ("%s%s", main_dir, C_DIRSEP);
+    gchar* shadow_dir = latex_get_shadow_dir (root);
     gchar* result = NULL;
 
-    if (g_str_has_prefix (child_canon, prefix)) {
-        const gchar* rel = child_canon + strlen (prefix);
-        if (rel[0] != '\0') {
-            gchar* shadow_dir = latex_get_shadow_dir (root);
-            if (shadow_dir != NULL) {
+    if (shadow_dir != NULL) {
+        if (g_str_has_prefix (child_canon, prefix)) {
+            const gchar* rel = child_canon + strlen (prefix);
+            if (rel[0] != '\0') {
                 result = g_build_filename (shadow_dir, rel, NULL);
-                g_free (shadow_dir);
             }
+        } else {
+            gchar* child_dir = g_path_get_dirname (child_canon);
+            gchar* child_base = g_path_get_basename (child_canon);
+            gchar* ext_id = ext_shadow_id_for_dir (child_dir);
+            result = g_build_filename (shadow_dir, "_ext", ext_id, child_base, NULL);
+            g_free (ext_id);
+            g_free (child_base);
+            g_free (child_dir);
         }
+        g_free (shadow_dir);
     }
 
     g_free (prefix);
@@ -211,15 +298,36 @@ gchar* latex_map_shadow_to_source (GuEditor* root, const gchar* path) {
 
     if (canon_path != NULL && g_str_has_prefix (canon_path, shadow_prefix)) {
         const gchar* rel = canon_path + strlen (shadow_prefix);
-        gchar* main_canon = utils_canonical_path (root->filename);
-        if (main_canon != NULL && rel[0] != '\0') {
-            gchar* main_dir = g_path_get_dirname (main_canon);
-            gchar* joined = g_build_filename (main_dir, rel, NULL);
-            mapped = utils_canonical_path (joined);
-            g_free (joined);
-            g_free (main_dir);
+        if (g_str_has_prefix (rel, "_ext" C_DIRSEP)) {
+            const gchar* after_ext = rel + strlen ("_ext" C_DIRSEP);
+            const gchar* slash = strchr (after_ext, G_DIR_SEPARATOR);
+            if (slash != NULL && slash[1] != '\0') {
+                gchar* ext_id = g_strndup (after_ext, slash - after_ext);
+                gchar* origin_file = g_build_filename (shadow_dir, "_ext", ext_id, ".origin", NULL);
+                gchar* origin_dir = NULL;
+                if (g_file_get_contents (origin_file, &origin_dir, NULL, NULL)) {
+                    g_strstrip (origin_dir);
+                    if (origin_dir[0] != '\0') {
+                        gchar* joined = g_build_filename (origin_dir, slash + 1, NULL);
+                        mapped = utils_canonical_path (joined);
+                        g_free (joined);
+                    }
+                    g_free (origin_dir);
+                }
+                g_free (origin_file);
+                g_free (ext_id);
+            }
+        } else {
+            gchar* main_canon = utils_canonical_path (root->filename);
+            if (main_canon != NULL && rel[0] != '\0') {
+                gchar* main_dir = g_path_get_dirname (main_canon);
+                gchar* joined = g_build_filename (main_dir, rel, NULL);
+                mapped = utils_canonical_path (joined);
+                g_free (joined);
+                g_free (main_dir);
+            }
+            g_free (main_canon);
         }
-        g_free (main_canon);
     }
 
     g_free (shadow_prefix);
@@ -228,17 +336,24 @@ gchar* latex_map_shadow_to_source (GuEditor* root, const gchar* path) {
     return mapped;
 }
 
-/* Strip leading "./" in \input{./...} or \include{./...} only when the
- * target matches a dirty shadowed file, preserving line numbers 1:1. */
-static gchar* normalize_dot_slash_includes (const gchar* text,
-                                            GHashTable* dirty_rel_targets) {
-    if (text == NULL || dirty_rel_targets == NULL ||
-        g_hash_table_size (dirty_rel_targets) == 0) {
+/* Rewrite \input/\include targets for dirty shadowed files while preserving
+ * line numbers 1:1 and skipping LaTeX % comments.
+ *  - Strips leading "./" when the target matches an in-tree dirty shadow.
+ *  - Rewrites external dirty targets (outside main_dir) to _ext/<id>/<base>. */
+static gchar* normalize_include_targets (const gchar* text,
+                                         const gchar* main_dir,
+                                         const gchar* current_dir,
+                                         GHashTable* dirty_rel_targets,
+                                         GHashTable* dirty_ext_targets) {
+    if (text == NULL) return g_strdup ("");
+    gboolean has_rel = (dirty_rel_targets != NULL && g_hash_table_size (dirty_rel_targets) > 0);
+    gboolean has_ext = (dirty_ext_targets != NULL && g_hash_table_size (dirty_ext_targets) > 0);
+    if (!has_rel && !has_ext) {
         return g_strdup (text);
     }
 
     GError* err = NULL;
-    GRegex* regex = g_regex_new ("(\\\\(?:input|include)\\s*\\{\\s*)\\./([^}]+)(\\})",
+    GRegex* regex = g_regex_new ("(\\\\(?:input|include)\\s*\\{\\s*)([^}]+)(\\})",
                                  0, 0, &err);
     if (regex == NULL) {
         if (err) g_error_free (err);
@@ -253,10 +368,14 @@ static gchar* normalize_dot_slash_includes (const gchar* text,
         if (i > 0) g_string_append_c (out, '\n');
 
         const gchar* line = lines[i];
+        gchar* code_part = strip_latex_comment (line);
+        gsize code_len = strlen (code_part);
         GMatchInfo* mi = NULL;
-        if (!g_regex_match (regex, line, 0, &mi)) {
+
+        if (!g_regex_match (regex, code_part, 0, &mi)) {
             g_string_append (out, line);
             if (mi) g_match_info_free (mi);
+            g_free (code_part);
             continue;
         }
 
@@ -267,37 +386,68 @@ static gchar* normalize_dot_slash_includes (const gchar* text,
             g_match_info_fetch_pos (mi, 0, &s_all, &e_all);
             g_match_info_fetch_pos (mi, 2, &s_tgt, &e_tgt);
 
-            g_string_append_len (out, line + pos, s_all - pos);
+            g_string_append_len (out, code_part + pos, s_all - pos);
 
-            gchar* raw_target = g_strndup (line + s_tgt, e_tgt - s_tgt);
+            gchar* raw_target = g_strndup (code_part + s_tgt, e_tgt - s_tgt);
             gchar* trimmed = g_strdup (raw_target);
             g_strstrip (trimmed);
-            gchar* with_tex = g_str_has_suffix (trimmed, ".tex")
-                              ? g_strdup (trimmed)
-                              : g_strconcat (trimmed, ".tex", NULL);
+            gboolean replaced = FALSE;
 
-            if (g_hash_table_contains (dirty_rel_targets, trimmed) ||
-                g_hash_table_contains (dirty_rel_targets, with_tex)) {
-                gchar* prefix = g_match_info_fetch (mi, 1);
-                gchar* suffix = g_match_info_fetch (mi, 3);
-                g_string_append (out, prefix);
-                g_string_append (out, raw_target);
-                g_string_append (out, suffix);
-                g_free (prefix);
-                g_free (suffix);
-            } else {
-                g_string_append_len (out, line + s_all, e_all - s_all);
+            if (has_rel && g_str_has_prefix (trimmed, "./")) {
+                const gchar* stripped = trimmed + 2;
+                gchar* with_tex = g_str_has_suffix (stripped, ".tex")
+                                  ? g_strdup (stripped)
+                                  : g_strconcat (stripped, ".tex", NULL);
+                if (g_hash_table_contains (dirty_rel_targets, stripped) ||
+                    g_hash_table_contains (dirty_rel_targets, with_tex)) {
+                    gchar* prefix = g_match_info_fetch (mi, 1);
+                    gchar* suffix = g_match_info_fetch (mi, 3);
+                    g_string_append (out, prefix);
+                    g_string_append (out, stripped);
+                    g_string_append (out, suffix);
+                    g_free (prefix);
+                    g_free (suffix);
+                    replaced = TRUE;
+                }
+                g_free (with_tex);
             }
 
-            g_free (with_tex);
+            if (!replaced && has_ext && main_dir != NULL) {
+                gchar* resolved = resolve_latex_include_path (trimmed, main_dir,
+                                                              current_dir ? current_dir : main_dir);
+                if (resolved != NULL) {
+                    const gchar* ext_rel = g_hash_table_lookup (dirty_ext_targets, resolved);
+                    if (ext_rel != NULL) {
+                        gchar* prefix = g_match_info_fetch (mi, 1);
+                        gchar* suffix = g_match_info_fetch (mi, 3);
+                        g_string_append (out, prefix);
+                        g_string_append (out, ext_rel);
+                        g_string_append (out, suffix);
+                        g_free (prefix);
+                        g_free (suffix);
+                        replaced = TRUE;
+                    }
+                    g_free (resolved);
+                }
+            }
+
+            if (!replaced) {
+                g_string_append_len (out, code_part + s_all, e_all - s_all);
+            }
+
             g_free (trimmed);
             g_free (raw_target);
 
             pos = e_all;
             g_match_info_next (mi, NULL);
         }
-        g_string_append (out, line + pos);
+        g_string_append (out, code_part + pos);
+        /* Append untouched comment suffix (if any) */
+        if (strlen (line) > code_len) {
+            g_string_append (out, line + code_len);
+        }
         g_match_info_free (mi);
+        g_free (code_part);
     }
 
     g_strfreev (lines);
@@ -305,32 +455,47 @@ static gchar* normalize_dot_slash_includes (const gchar* text,
     return g_string_free (out, FALSE);
 }
 
+typedef struct {
+    gchar* shadow_path;
+    gchar* child_dir;
+    gchar* text;
+} DirtyShadowItem;
+
 gchar* latex_update_workfile_and_shadows (GuEditor* root) {
     if (root == NULL) return g_strdup ("");
 
     gchar* root_text = editor_grab_buffer (root);
     GHashTable* dirty_rel = g_hash_table_new_full (g_str_hash, g_str_equal,
                                                    g_free, NULL);
+    GHashTable* dirty_ext = g_hash_table_new_full (g_str_hash, g_str_equal,
+                                                   g_free, g_free);
     GList* dirty_shadows = NULL;
+    gchar* main_canon = NULL;
     gchar* main_dir = NULL;
     gchar* main_prefix = NULL;
 
     if (root->filename != NULL) {
-        gchar* main_canon = utils_canonical_path (root->filename);
+        main_canon = utils_canonical_path (root->filename);
         if (main_canon != NULL) {
             main_dir = g_path_get_dirname (main_canon);
             main_prefix = g_strdup_printf ("%s%s", main_dir, C_DIRSEP);
-            g_free (main_canon);
         }
     }
 
-    if (main_prefix != NULL && gummi != NULL && gummi->tabmanager != NULL) {
+    if (main_canon != NULL && gummi != NULL && gummi->tabmanager != NULL) {
         GList* tabs = g_tabs;
         for (; tabs != NULL; tabs = tabs->next) {
             GuTabContext* tc = GU_TAB_CONTEXT (tabs->data);
             GuEditor* ec = tc ? tc->editor : NULL;
-            if (ec == NULL || ec == root || ec->filename == NULL) continue;
-            if (tabmanager_get_compile_editor (ec) != root) continue;
+            if (ec == NULL || ec == root || ec->filename == NULL || ec->rootfile == NULL) {
+                continue;
+            }
+
+            /* Compare canonical rootfile directly instead of O(N^2) tab scans */
+            gchar* ec_root_canon = utils_canonical_path (ec->rootfile);
+            gboolean belongs = STR_EQU (ec_root_canon, main_canon);
+            g_free (ec_root_canon);
+            if (!belongs) continue;
 
             latex_ensure_cache_subdir (root->filename, ec->filename);
 
@@ -339,16 +504,33 @@ gchar* latex_update_workfile_and_shadows (GuEditor* root) {
 
             if (editor_buffer_changed (ec)) {
                 gchar* child_canon = utils_canonical_path (ec->filename);
-                if (child_canon != NULL && g_str_has_prefix (child_canon, main_prefix)) {
-                    g_hash_table_add (dirty_rel,
-                                      g_strdup (child_canon + strlen (main_prefix)));
+                gchar* child_dir = (child_canon != NULL) ? g_path_get_dirname (child_canon) : NULL;
+                if (child_canon != NULL) {
+                    if (g_str_has_prefix (child_canon, main_prefix)) {
+                        g_hash_table_add (dirty_rel,
+                                          g_strdup (child_canon + strlen (main_prefix)));
+                    } else {
+                        gchar* child_base = g_path_get_basename (child_canon);
+                        gchar* ext_id = ext_shadow_id_for_dir (child_dir);
+                        gchar* ext_rel = g_build_filename ("_ext", ext_id, child_base, NULL);
+                        gchar* shadow_parent = g_path_get_dirname (shadow_path);
+                        gchar* origin_file = g_build_filename (shadow_parent, ".origin", NULL);
+                        g_mkdir_with_parents (shadow_parent, DIR_PERMS);
+                        utils_set_file_contents (origin_file, child_dir, -1);
+                        g_free (origin_file);
+                        g_free (shadow_parent);
+                        g_hash_table_replace (dirty_ext, g_strdup (child_canon), ext_rel);
+                        g_free (ext_id);
+                        g_free (child_base);
+                    }
+                    g_free (child_canon);
                 }
-                g_free (child_canon);
 
-                Tuple2* pair = g_new0 (Tuple2, 1);
-                pair->first = shadow_path;
-                pair->second = editor_grab_buffer (ec);
-                dirty_shadows = g_list_append (dirty_shadows, pair);
+                DirtyShadowItem* item = g_new0 (DirtyShadowItem, 1);
+                item->shadow_path = shadow_path;
+                item->child_dir = child_dir;
+                item->text = editor_grab_buffer (ec);
+                dirty_shadows = g_list_append (dirty_shadows, item);
             } else {
                 if (g_file_test (shadow_path, G_FILE_TEST_EXISTS)) {
                     g_remove (shadow_path);
@@ -358,35 +540,40 @@ gchar* latex_update_workfile_and_shadows (GuEditor* root) {
         }
     }
 
-    /* Write dirty shadow buffers (normalizing ./ includes when shadowed) */
+    /* Write dirty shadow buffers */
     GList* it;
     for (it = dirty_shadows; it != NULL; it = it->next) {
-        Tuple2* pair = (Tuple2*)it->data;
-        gchar* shadow_path = (gchar*)pair->first;
-        gchar* child_text = (gchar*)pair->second;
-        gchar* shadow_parent = g_path_get_dirname (shadow_path);
+        DirtyShadowItem* item = (DirtyShadowItem*)it->data;
+        gchar* shadow_parent = g_path_get_dirname (item->shadow_path);
         g_mkdir_with_parents (shadow_parent, DIR_PERMS);
         g_free (shadow_parent);
 
-        gchar* normalized = normalize_dot_slash_includes (child_text, dirty_rel);
-        utils_set_file_contents (shadow_path, normalized, -1);
+        gchar* normalized = normalize_include_targets (item->text, main_dir,
+                                                       item->child_dir,
+                                                       dirty_rel, dirty_ext);
+        utils_set_file_contents (item->shadow_path, normalized, -1);
         g_free (normalized);
-        g_free (child_text);
-        g_free (shadow_path);
-        g_free (pair);
+        g_free (item->text);
+        g_free (item->child_dir);
+        g_free (item->shadow_path);
+        g_free (item);
     }
     g_list_free (dirty_shadows);
 
-    /* Write root workfile (also normalizing ./ includes to dirty shadows) */
-    if (!STR_EQU (root_text, "")) {
-        gchar* normalized_root = normalize_dot_slash_includes (root_text, dirty_rel);
+    /* Write root workfile; allow writing empty buffer when user edited it */
+    if (!STR_EQU (root_text, "") || editor_buffer_changed (root)) {
+        gchar* normalized_root = normalize_include_targets (root_text, main_dir,
+                                                            main_dir, dirty_rel,
+                                                            dirty_ext);
         utils_set_file_contents (root->workfile, normalized_root, -1);
         g_free (normalized_root);
     }
 
+    g_hash_table_destroy (dirty_ext);
     g_hash_table_destroy (dirty_rel);
     g_free (main_prefix);
     g_free (main_dir);
+    g_free (main_canon);
     return root_text;
 }
 
@@ -395,38 +582,45 @@ gchar* latex_set_compile_cmd (GuEditor* ec) {
     const gchar* method = config_get_string ("Compile", "steps");
     gchar* combined = NULL;
     gchar* texcmd = NULL;
+    gchar* cachedir = latex_get_cache_dir (ec);
 
     if (rubber_active()) {
-        texcmd = rubber_get_command (method, ec->workfile);
+        texcmd = rubber_get_command (method, ec->workfile, cachedir);
     }
     else if (latexmk_active()) {
-        texcmd = latexmk_get_command (method, ec->workfile, ec->basename);
+        texcmd = latexmk_get_command (method, ec->workfile, ec->basename, cachedir);
     }
     else {
-        texcmd = texlive_get_command (method, ec->workfile, ec->basename);
+        texcmd = texlive_get_command (method, ec->workfile, ec->basename, cachedir);
     }
 
     gchar* shadow_dir = latex_get_shadow_dir (ec);
     if (shadow_dir != NULL && g_file_test (shadow_dir, G_FILE_TEST_IS_DIR)) {
         const gchar* existing = g_getenv ("TEXINPUTS");
+        gchar* texinputs_val = NULL;
         if (existing != NULL && existing[0] != '\0') {
-            combined = g_strdup_printf ("%s TEXINPUTS=\"%s:%s:\" %s",
-                                        C_TEXSEC, shadow_dir, existing, texcmd);
+            texinputs_val = g_strdup_printf ("%s:%s:", shadow_dir, existing);
         } else {
-            combined = g_strdup_printf ("%s TEXINPUTS=\"%s:\" %s",
-                                        C_TEXSEC, shadow_dir, texcmd);
+            texinputs_val = g_strdup_printf ("%s:", shadow_dir);
         }
+        gchar* quoted_val = g_shell_quote (texinputs_val);
+        combined = g_strdup_printf ("%s TEXINPUTS=%s %s",
+                                    C_TEXSEC, quoted_val, texcmd);
+        g_free (quoted_val);
+        g_free (texinputs_val);
     } else {
         combined = g_strdup_printf ("%s %s", C_TEXSEC, texcmd);
     }
 
+    g_free (cachedir);
     g_free (shadow_dir);
     g_free (texcmd);
 
     return combined;
 }
 
-gchar* latex_analyse_log (gchar* log, gchar* filename, gchar* basename) {
+static gchar* latex_analyse_log (gchar* log, gchar* filename, gchar* basename,
+                                 const gchar* cachedir) {
     /* Rubber does not post the pdftex compilation output to tty, so we will
      * have to open the log file and retrieve it I guess */
     if (rubber_active()) {
@@ -435,10 +629,18 @@ gchar* latex_analyse_log (gchar* log, gchar* filename, gchar* basename) {
             logpath = g_strconcat (basename, ".log", NULL);
         }
         else {
-            logpath = g_strconcat (C_TMPDIR, C_DIRSEP,
-                                   g_path_get_basename(basename), ".log", NULL);
+            gchar* base = g_path_get_basename (basename);
+            gchar* dir = (cachedir != NULL) ? g_strdup (cachedir) : C_TMPDIR;
+            logpath = g_strconcat (dir, C_DIRSEP, base, ".log", NULL);
+            g_free (dir);
+            g_free (base);
         }
-        g_file_get_contents (logpath, &log, NULL, NULL);
+        gchar* file_log = NULL;
+        if (g_file_get_contents (logpath, &file_log, NULL, NULL)) {
+            g_free (log);
+            log = file_log;
+        }
+        g_free (logpath);
     }
     return log;
 }
@@ -450,15 +652,17 @@ void latex_analyse_errors (GuLatex* lc) {
     gchar* result = NULL;
     GError* err = NULL;
     GRegex* match_str = NULL;
-    GMatchInfo* match_info;
+    GMatchInfo* match_info = NULL;
+
+    if (lc == NULL || lc->compilelog == NULL) {
+        return;
+    }
 
     if (! (match_str = g_regex_new (":(\\d+):", G_REGEX_DOTALL, 0, &err))) {
         slog (L_ERROR, "g_regex_new (): %s\n", err->message);
         g_error_free (err);
         return;
     }
-
-    if (lc->compilelog == NULL) printf("null\n");
 
     if (g_regex_match (match_str, lc->compilelog, 0, &match_info)) {
         gint count = 0;
@@ -477,11 +681,10 @@ void latex_analyse_errors (GuLatex* lc) {
 }
 
 gboolean latex_update_pdffile (GuLatex* lc, GuEditor* ec) {
-    static glong cerrors = 0;
     gchar* basename = ec->basename;
     gchar* filename = ec->filename;
 
-    if (!lc->modified_since_compile) return cerrors == 0;
+    if (!lc->modified_since_compile) return lc->last_cerrors == 0;
 
     const gchar* typesetter = config_get_string ("Compile", "typesetter");
     if (!external_exists (typesetter)) {
@@ -491,21 +694,23 @@ gboolean latex_update_pdffile (GuLatex* lc, GuEditor* ec) {
 
     /* create compile command */
     gchar* curdir = g_path_get_dirname (ec->workfile);
-    gchar *command = latex_set_compile_cmd (ec);
+    gchar* cachedir = latex_get_cache_dir (ec);
+    gchar* command = latex_set_compile_cmd (ec);
 
     g_free (lc->compilelog);
+    lc->compilelog = NULL;
     memset (lc->errorlines, 0, BUFSIZ * sizeof(gint));
 
     /* run pdf compilation */
     Tuple2 cresult = utils_popen_r (command, curdir);
-    cerrors = (glong)cresult.first;
+    lc->last_cerrors = (glong)cresult.first;
     gchar* coutput = (gchar*)cresult.second;
 
-    lc->compilelog = latex_analyse_log (coutput, filename, basename);
+    lc->compilelog = latex_analyse_log (coutput, filename, basename, cachedir);
     lc->modified_since_compile = FALSE;
 
     /* find error line */
-    if (cerrors) {
+    if (lc->last_cerrors) {
         if (lc->compilelog != NULL && g_utf8_strlen (lc->compilelog, -1) != 0) {
             latex_analyse_errors (lc);
         }
@@ -514,23 +719,26 @@ gboolean latex_update_pdffile (GuLatex* lc, GuEditor* ec) {
         }
     }
 
+    g_free (cachedir);
     g_free (curdir);
     g_free (command);
 
-    return cerrors == 0;
+    return lc->last_cerrors == 0;
 }
 
 void latex_update_auxfile (GuEditor* ec) {
     gchar* dirname = g_path_get_dirname (ec->workfile);
+    gchar* cachedir = latex_get_cache_dir (ec);
     gchar* command = g_strdup_printf ("%s %s "
                                       "--draftmode "
                                       "-interaction=nonstopmode "
                                       "--output-directory=\"%s\" \"%s\"",
                                       C_TEXSEC,
                                       config_get_string ("Compile", "typesetter"),
-                                      C_TMPDIR,
+                                      cachedir,
                                       ec->workfile);
     Tuple2 res = utils_popen_r (command, dirname);
+    g_free (cachedir);
     g_free (dirname);
     g_free (res.second);
     g_free (command);
@@ -539,15 +747,16 @@ void latex_update_auxfile (GuEditor* ec) {
 int latex_remove_auxfile (GuEditor* ec) {
     gchar* auxfile = NULL;
     int res = -1;
-    // TODO: merge this into function with several other instances.
-    // for instance the lines in analyse_log
     if (ec->filename == NULL) {
         auxfile = g_strconcat (ec->basename, ".aux", NULL);
     }
     else {
-        auxfile = g_strconcat (C_TMPDIR, C_DIRSEP,
-                  g_path_get_basename(ec->basename), ".aux", NULL);
-        }
+        gchar* cachedir = latex_get_cache_dir (ec);
+        gchar* base = g_path_get_basename (ec->basename);
+        auxfile = g_strconcat (cachedir, C_DIRSEP, base, ".aux", NULL);
+        g_free (base);
+        g_free (cachedir);
+    }
 
     // TODO: extend for other build files
     if (g_file_test (auxfile, G_FILE_TEST_EXISTS)) {
@@ -763,13 +972,13 @@ void latex_ensure_cache_subdir (const gchar* main_file, const gchar* child_file)
     if (g_str_has_prefix (child_dir, main_prefix)) {
         const gchar* rel_dir = child_dir + strlen (main_prefix);
         if (rel_dir[0] != '\0') {
-            gchar* tmpdir = C_TMPDIR;
-            gchar* cache_sub = g_build_filename (tmpdir, rel_dir, NULL);
+            gchar* cachedir = latex_get_cache_dir_for_file (main_file);
+            gchar* cache_sub = g_build_filename (cachedir, rel_dir, NULL);
             if (!g_file_test (cache_sub, G_FILE_TEST_IS_DIR)) {
                 g_mkdir_with_parents (cache_sub, DIR_PERMS);
             }
             g_free (cache_sub);
-            g_free (tmpdir);
+            g_free (cachedir);
         }
     }
 
@@ -799,7 +1008,8 @@ void latex_export_pdffile (GuLatex* lc, GuEditor* ec, const gchar* path,
     GError* err = NULL;
     gint ret = 0;
 
-    if (!STR_EQU (path + strlen (path) -4, ".pdf"))
+    gsize plen = strlen (path);
+    if (plen < 4 || !STR_EQU (path + plen - 4, ".pdf"))
         savepath = g_strdup_printf ("%s.pdf", path);
     else
         savepath = g_strdup (path);
@@ -819,10 +1029,12 @@ void latex_export_pdffile (GuLatex* lc, GuEditor* ec, const gchar* path,
             src_pdf = last_good;
         }
     }
-    if (!utils_copy_file (src_pdf, savepath, &err)) {
+    if (src_pdf == NULL) {
+        slog (L_G_ERROR, _("Unable to export PDF file: no PDF available yet.\n"));
+    } else if (!utils_copy_file (src_pdf, savepath, &err)) {
         slog (L_G_ERROR, _("Unable to export PDF file: %s\n"),
-                            err->message);
-        g_error_free (err);
+                            err ? err->message : "unknown error");
+        if (err) g_error_free (err);
     }
     g_free (last_good);
 
@@ -833,14 +1045,18 @@ gboolean latex_run_makeindex (GuEditor* ec) {
     int retcode = 1;
 
     if (g_find_program_in_path ("makeindex")) {
-
+        gchar* cachedir = latex_get_cache_dir (ec);
+        gchar* base = g_path_get_basename (ec->basename);
         gchar* command = g_strdup_printf ("%s makeindex \"%s.idx\"",
                                           C_TEXSEC,
-                                          g_path_get_basename(ec->basename));
+                                          base);
 
-        Tuple2 res = utils_popen_r (command, C_TMPDIR);
+        Tuple2 res = utils_popen_r (command, cachedir);
         retcode = (glong)res.first;
+        g_free (res.second);
         g_free (command);
+        g_free (base);
+        g_free (cachedir);
     }
     if (retcode == 0) return TRUE;
     return FALSE;

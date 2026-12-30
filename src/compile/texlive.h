@@ -43,7 +43,7 @@ gboolean pdflatex_detected (void);
 gboolean xelatex_detected (void);
 gboolean lualatex_detected (void);
 
-gchar* texlive_get_command (const gchar* method, gchar* workfile, gchar* basename);
+gchar* texlive_get_command (const gchar* method, gchar* workfile, gchar* basename, const gchar* cachedir);
 gchar* texlive_get_flags (const gchar *method);
 
 #endif /* __GUMMI_COMPILE_TEXLIVE_H__ */

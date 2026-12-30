@@ -33,6 +33,9 @@
 
 #include <glib.h>
 #include <gtk/gtk.h>
+#ifndef WIN32
+#   include <sys/types.h>
+#endif
 
 #ifdef WIN32
 	#define DIR_PERMS (S_IRWXU)
@@ -159,6 +162,9 @@ gchar* utils_path_to_relative (const gchar* root, const gchar* target);
  * relative segments when the path exists), or NULL if path is NULL.
  */
 gchar* utils_canonical_path (const gchar* path);
+void utils_set_typesetter_pid (GPid pid);
+GPid utils_take_typesetter_pid (void);
+void utils_clear_typesetter_pid_if (GPid pid);
 
 /**
  * utils_subinstr:

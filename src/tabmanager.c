@@ -83,16 +83,23 @@ gchar* tabmanager_get_tabname (GuTabContext* tc) {
 }
 
 gint tabmanager_remove_tab (GuTabContext* tab) {
+    if (tab == NULL) return tabmanagergui_get_n_pages ();
     gint position = g_list_index (g_tabs, tab);
     gint total = tabmanagergui_get_n_pages ();
 
-    if (total == 0) return FALSE;
+    if (total == 0 || position < 0) return total;
 
     g_tabs = g_list_remove (g_tabs, tab);
-    tabmanager_set_active_tab (total - 2);
+    if (total == 1) {
+        tabmanager_set_active_tab (-1);
+    } else {
+        gint next_pos = (position >= total - 1) ? (total - 2) : position;
+        tabmanager_set_active_tab (next_pos);
+    }
 
     editor_destroy (tab->editor);
     gtk_notebook_remove_page (g_tabnotebook, position);
+    g_free (tab->page);
     g_free (tab);
     return (total - 1); // return number of remaining tabs
 }
@@ -101,13 +108,18 @@ gint tabmanager_remove_tab (GuTabContext* tab) {
 
 
 void tabmanager_set_active_tab (int position) {
-    if (position == -1) {
+    if (position < 0) {
         g_active_tab = NULL;
         g_active_editor = NULL;
     } else {
-        g_active_tab = GU_TAB_CONTEXT (g_list_nth_data (g_tabs, position));
-        g_active_editor =
-            GU_TAB_CONTEXT (g_list_nth_data (g_tabs, position))->editor;
+        GuTabContext* tc = GU_TAB_CONTEXT (g_list_nth_data (g_tabs, position));
+        if (tc != NULL) {
+            g_active_tab = tc;
+            g_active_editor = tc->editor;
+        } else {
+            g_active_tab = NULL;
+            g_active_editor = NULL;
+        }
     }
 }
 
@@ -191,6 +203,20 @@ gboolean tabmanager_has_tabs (void) {
         return FALSE;
     }
     return TRUE;
+}
+
+gboolean tabmanager_has_editor (GuEditor* editor) {
+    if (editor == NULL || gummi == NULL || gummi->tabmanager == NULL) {
+        return FALSE;
+    }
+    GList* it;
+    for (it = g_tabs; it != NULL; it = it->next) {
+        GuTabContext* tc = GU_TAB_CONTEXT (it->data);
+        if (tc != NULL && tc->editor == editor) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 gint tabmanager_find_tab_by_filename (const gchar* filename) {

@@ -122,7 +122,7 @@ cleanup:
     g_free (text);
 }
 
-void iofunctions_save_file (GuIOFunc* io, gchar* filename, gchar *text) {
+void iofunctions_save_file (GuIOFunc* io, GuEditor* ec, gchar* filename, gchar *text) {
     gchar* status = NULL;
 
     status = g_strdup_printf (_("Saving %s..."), filename);
@@ -136,8 +136,12 @@ void iofunctions_save_file (GuIOFunc* io, gchar* filename, gchar *text) {
 
     g_signal_emit_by_name (io->sig_hook, "document-write", savecontext);
 
-    gtk_text_buffer_set_modified
-                (GTK_TEXT_BUFFER(gummi_get_active_editor()->buffer), FALSE);
+    if (ec == NULL) {
+        ec = gummi_get_active_editor ();
+    }
+    if (ec != NULL && ec->buffer != NULL) {
+        gtk_text_buffer_set_modified (GTK_TEXT_BUFFER (ec->buffer), FALSE);
+    }
 }
 
 void iofunctions_real_save_file (GObject* hook, GObject* savecontext) {
@@ -185,10 +189,9 @@ gboolean iofunctions_has_swapfile (const gchar* filename) {
     if (filename == NULL) return FALSE;
 
     gchar* swapfile = iofunctions_get_swapfile (filename);
-    if (utils_path_exists (swapfile)) {
-        return TRUE;
-    }
-    return FALSE;
+    gboolean exists = utils_path_exists (swapfile);
+    g_free (swapfile);
+    return exists;
 }
 
 void iofunctions_start_autosave (void) {
@@ -229,12 +232,18 @@ char* iofunctions_decode_text (gchar* text) {
         gchar* out = (gchar*)g_malloc (out_size);
         gchar* process = out;
         /* TODO: replace these calls to the non-raw glib functions */
-        GIConv cd = g_iconv_open ("UTF-8//IGNORE", "ISO−8859-1");
-
-        if (-1 == g_iconv (cd, &text, &in_size, &process, &out_size)) {
+        GIConv cd = g_iconv_open ("UTF-8//IGNORE", "ISO-8859-1");
+        if (cd == (GIConv)-1) {
             slog (L_G_ERROR, _("Can not convert text to UTF-8!\n"));
             g_free (out);
             out = NULL;
+        } else {
+            if ((gsize)-1 == g_iconv (cd, &text, &in_size, &process, &out_size)) {
+                slog (L_G_ERROR, _("Can not convert text to UTF-8!\n"));
+                g_free (out);
+                out = NULL;
+            }
+            g_iconv_close (cd);
         }
         result = out;
     }
@@ -276,8 +285,7 @@ gboolean iofunctions_autosave_cb (void *user) {
             focus = gtk_window_get_focus (gummi_get_gui ()->mainwindow);
             text = editor_grab_buffer (ec);
             gtk_widget_grab_focus (focus);
-            iofunctions_save_file (gummi->io, ec->filename, text);
-            gtk_text_buffer_set_modified (GTK_TEXT_BUFFER (ec->buffer), FALSE);
+            iofunctions_save_file (gummi->io, ec, ec->filename, text);
             slog (L_DEBUG, "Autosaving document: %s\n", ec->filename);
             gui_set_filename_display (tab, TRUE, TRUE);
        }

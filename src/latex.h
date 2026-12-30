@@ -44,6 +44,7 @@ struct _GuLatex {
     gint errorlines[BUFSIZ];
     gchar* compilelog;
     gboolean modified_since_compile;
+    glong last_cerrors;
 
     int tex_version;
 
@@ -56,7 +57,10 @@ gchar* latex_update_workfile_and_shadows (GuEditor* root);
 gboolean latex_update_pdffile (GuLatex* lc, GuEditor* ec);
 gchar* latex_get_last_good_pdf (GuEditor* ec);
 gboolean latex_save_last_good_pdf (GuEditor* ec);
+gchar* latex_get_cache_dir_for_file (const gchar* filename);
+gchar* latex_get_cache_dir (GuEditor* ec);
 gchar* latex_get_shadow_dir (GuEditor* root);
+void latex_remove_shadow_dir (GuEditor* root);
 gchar* latex_get_shadow_path (GuEditor* root, const gchar* child_filename);
 gchar* latex_map_shadow_to_source (GuEditor* root, const gchar* path);
 void latex_update_auxfile (GuEditor* ec);

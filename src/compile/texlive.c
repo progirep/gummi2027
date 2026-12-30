@@ -111,10 +111,9 @@ gboolean lualatex_detected (void) {
     return lua_detected;
 }
 
-gchar* texlive_get_command (const gchar* method, gchar* workfile, gchar* basename) {
-
-    const gchar* outdir = g_strdup_printf("-output-directory=\"%s\"", C_TMPDIR);
-
+gchar* texlive_get_command (const gchar* method, gchar* workfile, gchar* basename, const gchar* cachedir) {
+    gchar* tmpdir = (cachedir != NULL) ? g_strdup (cachedir) : C_TMPDIR;
+    gchar* outdir = g_strdup_printf("-output-directory=\"%s\"", tmpdir);
 
     gchar *typesetter = NULL;
     gchar *texcmd = NULL;
@@ -125,8 +124,10 @@ gchar* texlive_get_command (const gchar* method, gchar* workfile, gchar* basenam
 
     gchar *flags = texlive_get_flags("texpdf");
 
-    gchar *dviname = g_strdup_printf("%s.dvi", g_path_get_basename (basename));
-    gchar *psname = g_strdup_printf("%s.ps", g_path_get_basename (basename));
+    gchar *base = g_path_get_basename (basename);
+    gchar *dviname = g_strdup_printf("%s.dvi", base);
+    gchar *psname = g_strdup_printf("%s.ps", base);
+    g_free (base);
 
     #ifdef WIN32
     gchar *script = g_build_filename (GUMMI_LIBS, "latex_dvi.cmd", NULL);
@@ -143,13 +144,16 @@ gchar* texlive_get_command (const gchar* method, gchar* workfile, gchar* basenam
     } else if (STR_EQU (method, "texdvipdf")) {
         texcmd = g_strdup_printf("%s pdf "
                 "\"%s\" \"%s\" \"%s\" \"%s\" \"%s\"", script,
-                flags, outdir, workfile, C_TMPDIR, dviname);
+                flags, outdir, workfile, tmpdir, dviname);
     } else {
         texcmd = g_strdup_printf("%s ps "
                 "\"%s\" \"%s\" \"%s\" \"%s\" \"%s\" \"%s\"", script,
-                flags, outdir, workfile, C_TMPDIR, dviname, psname);
+                flags, outdir, workfile, tmpdir, dviname, psname);
     }
 
+    g_free(flags);
+    g_free(outdir);
+    g_free(tmpdir);
     g_free(script);
     g_free(dviname);
     g_free(psname);

@@ -70,6 +70,8 @@ GuMotion* motion_init (void) {
     g_mutex_init(&m->state_mutex);
     g_cond_init(&m->compile_cv);
     m->keep_running = FALSE;
+    m->signal_pending = FALSE;
+    m->pause = config_get_boolean ("Compile", "pause");
     m->is_compiling = FALSE;
     m->pending_rebuild = FALSE;
     m->needs_rebuild = FALSE;
@@ -80,50 +82,74 @@ GuMotion* motion_init (void) {
 }
 
 void motion_start_compile_thread (GuMotion* m) {
+    g_mutex_lock (&m->signal_mutex);
     m->keep_running = TRUE;
+    m->signal_pending = FALSE;
+    g_mutex_unlock (&m->signal_mutex);
     m->compile_thread = g_thread_new ("motion", motion_compile_thread, m);
 }
 
 void motion_stop_compile_thread (GuMotion* m) {
     L_F_DEBUG;
+    if (m->compile_thread == NULL) return;
 
+    g_mutex_lock (&m->signal_mutex);
     m->keep_running = FALSE;
-    motion_do_compile(m);
-    g_thread_join(m->compile_thread);
+    m->signal_pending = TRUE;
+    g_cond_signal (&m->compile_cv);
+    g_mutex_unlock (&m->signal_mutex);
+
+    g_thread_join (m->compile_thread);
+    m->compile_thread = NULL;
 }
 
 void motion_pause_compile_thread (GuMotion* m) {
     L_F_DEBUG;
 
+    g_mutex_lock (&m->signal_mutex);
     m->pause = TRUE;
-    motion_do_compile(m);
+    m->signal_pending = TRUE;
+    g_cond_signal (&m->compile_cv);
+    g_mutex_unlock (&m->signal_mutex);
 }
 
 void motion_resume_compile_thread (GuMotion* m) {
     L_F_DEBUG;
 
+    g_mutex_lock (&m->signal_mutex);
     m->pause = FALSE;
-    motion_do_compile(m);
+    m->signal_pending = TRUE;
+    g_cond_signal (&m->compile_cv);
+    g_mutex_unlock (&m->signal_mutex);
+}
+
+gboolean motion_is_paused (GuMotion* m) {
+    if (m == NULL) return FALSE;
+    g_mutex_lock (&m->signal_mutex);
+    gboolean paused = m->pause;
+    g_mutex_unlock (&m->signal_mutex);
+    return paused;
 }
 
 void motion_kill_typesetter (GuMotion* m) {
-    if (*m->typesetter_pid) {
+    GPid pid = utils_take_typesetter_pid ();
+    if (pid > 0) {
         /* Kill children spawned by typesetter command/script, don't know
          * how to do this programatically yet(glib doesn't not provides any
          * function for killing a process), so use pkill for now. For
          * win32 there's currently nothing we can do about it. */
 #ifndef WIN32
-        gchar* command = g_strdup_printf("pkill -15 -P %d", *m->typesetter_pid);
-        system(command);
+        gchar* command = g_strdup_printf("pkill -15 -P %d", (int)pid);
+        (void)system(command);
         g_free(command);
 
         /* Make sure typesetter command is terminated */
-        if (kill(*m->typesetter_pid, 15)) {
+        if (kill(pid, 15) && errno != ESRCH) {
             slog(L_ERROR, "Could not kill process: %s\n",
                                     g_strerror(errno));
         }
 #else
-        if (!TerminateProcess(*m->typesetter_pid, 0)) {
+        if (!TerminateProcess(pid, 0)) {
             gchar *msg = g_win32_error_message(GetLastError());
             slog (L_ERROR, "Could not kill process: %s\n",
                                     msg ? msg : "(null)");
@@ -132,9 +158,7 @@ void motion_kill_typesetter (GuMotion* m) {
 
 #endif
 
-
-        slog(L_DEBUG, "Typeseter[pid=%d]: Killed\n", *m->typesetter_pid);
-        *m->typesetter_pid = 0;
+        slog(L_DEBUG, "Typesetter[pid=%d]: Killed\n", (int)pid);
 
         /* XXX: Ugly hack: delay compile signal */
         motion_start_timer (m);
@@ -145,12 +169,22 @@ gboolean motion_do_compile (gpointer user) {
     L_F_DEBUG;
     GuMotion* mc = GU_MOTION (user);
 
-    if (!g_mutex_trylock (&mc->signal_mutex)) goto ret;
-    g_cond_signal (&mc->compile_cv);
+    g_mutex_lock (&mc->signal_mutex);
+    if (!mc->pause && mc->keep_running) {
+        mc->signal_pending = TRUE;
+        g_cond_signal (&mc->compile_cv);
+    }
     g_mutex_unlock (&mc->signal_mutex);
 
-ret:
     return (config_value_as_str_equals ("Compile", "scheme", "real_time"));
+}
+
+static void clear_compile_snapshot (GuEditor* snap) {
+    g_free (snap->filename);
+    g_free (snap->basename);
+    g_free (snap->workfile);
+    g_free (snap->pdffile);
+    memset (snap, 0, sizeof (*snap));
 }
 
 gpointer motion_compile_thread (gpointer data) {
@@ -162,38 +196,51 @@ gpointer motion_compile_thread (gpointer data) {
     gboolean precompile_ok = FALSE;
     gboolean compile_ok = FALSE;
     gboolean rerun = FALSE;
-    gchar *editortext;
+    gboolean keep_running = TRUE;
+    gboolean paused = FALSE;
+    gchar *editortext = NULL;
+    GuEditor snap;
 
     latex = gummi_get_latex ();
 
     while (TRUE) {
-        if (!g_mutex_trylock (&mc->compile_mutex)) continue;
-        slog (L_DEBUG, "Compile thread sleeping...\n");
-        g_cond_wait (&mc->compile_cv, &mc->compile_mutex);
+        g_mutex_lock (&mc->signal_mutex);
+        while (!mc->signal_pending && mc->keep_running) {
+            slog (L_DEBUG, "Compile thread sleeping...\n");
+            g_cond_wait (&mc->compile_cv, &mc->signal_mutex);
+        }
         slog (L_DEBUG, "Compile thread awoke.\n");
+        mc->signal_pending = FALSE;
+        keep_running = mc->keep_running;
+        paused = mc->pause;
+        g_mutex_unlock (&mc->signal_mutex);
 
-        if (!mc->keep_running) {
+        if (!keep_running) {
             g_mutex_lock (&mc->state_mutex);
             mc->is_compiling = FALSE;
             mc->pending_rebuild = FALSE;
             mc->needs_rebuild = FALSE;
             g_mutex_unlock (&mc->state_mutex);
-            g_mutex_unlock (&mc->compile_mutex);
             g_thread_exit (NULL);
         }
 
-        if (mc->pause) {
-            g_mutex_unlock (&mc->compile_mutex);
+        if (paused) {
             continue;
         }
 
-        if (!(active = gummi_get_active_editor ())) {
-            g_mutex_unlock (&mc->compile_mutex);
-            continue;
-        }
+        g_mutex_lock (&mc->compile_mutex);
+
+        gdk_threads_enter ();
+        active = gummi_get_active_editor ();
         editor = tabmanager_get_compile_editor (active);
         if (!editor) {
             editor = active;
+        }
+        gdk_threads_leave ();
+
+        if (!editor) {
+            g_mutex_unlock (&mc->compile_mutex);
+            continue;
         }
 
         g_mutex_lock (&mc->state_mutex);
@@ -206,24 +253,38 @@ gpointer motion_compile_thread (gpointer data) {
         do {
             rerun = FALSE;
 
-            if (!mc->keep_running) {
+            g_mutex_lock (&mc->signal_mutex);
+            keep_running = mc->keep_running;
+            paused = mc->pause;
+            g_mutex_unlock (&mc->signal_mutex);
+            if (!keep_running || paused) {
                 break;
             }
 
-            if (mc->pause) {
-                break;
-            }
-
+            memset (&snap, 0, sizeof (snap));
             gdk_threads_enter ();
+            if (!tabmanager_has_editor (editor)) {
+                gdk_threads_leave ();
+                break;
+            }
             editortext = latex_update_workfile_and_shadows (editor);
             precompile_ok = latex_precompile_check (editortext);
             g_free (editortext);
+            snap.filename = g_strdup (editor->filename);
+            snap.basename = g_strdup (editor->basename);
+            snap.workfile = g_strdup (editor->workfile);
+            snap.pdffile = g_strdup (editor->pdffile);
             gdk_threads_leave ();
 
             if (!precompile_ok) {
+                g_mutex_lock (&mc->signal_mutex);
+                keep_running = mc->keep_running;
+                paused = mc->pause;
+                g_mutex_unlock (&mc->signal_mutex);
+
                 g_mutex_lock (&mc->state_mutex);
                 mc->last_compile_error = TRUE;
-                rerun = mc->needs_rebuild && !mc->pause && mc->keep_running;
+                rerun = mc->needs_rebuild && !paused && keep_running;
                 if (rerun) {
                     mc->needs_rebuild = FALSE;
                     mc->pending_rebuild = FALSE;
@@ -236,21 +297,28 @@ gpointer motion_compile_thread (gpointer data) {
                 }
                 g_mutex_unlock (&mc->state_mutex);
 
-                gdk_threads_add_idle (on_document_error, "document_error");
-                previewgui_schedule_status_update ();
+                clear_compile_snapshot (&snap);
+                if (keep_running) {
+                    gdk_threads_add_idle (on_document_error, "document_error");
+                    previewgui_schedule_status_update ();
+                }
                 continue;
             }
 
-            compile_ok = latex_update_pdffile (latex, editor);
+            compile_ok = latex_update_pdffile (latex, &snap);
             if (compile_ok) {
-                latex_save_last_good_pdf (editor);
+                latex_save_last_good_pdf (&snap);
             }
+            clear_compile_snapshot (&snap);
 
-            *mc->typesetter_pid = 0;
+            g_mutex_lock (&mc->signal_mutex);
+            keep_running = mc->keep_running;
+            paused = mc->pause;
+            g_mutex_unlock (&mc->signal_mutex);
 
             g_mutex_lock (&mc->state_mutex);
             mc->last_compile_error = !compile_ok;
-            rerun = mc->needs_rebuild && !mc->pause && mc->keep_running;
+            rerun = mc->needs_rebuild && !paused && keep_running;
             if (rerun) {
                 mc->needs_rebuild = FALSE;
                 mc->pending_rebuild = FALSE;
@@ -263,7 +331,7 @@ gpointer motion_compile_thread (gpointer data) {
             }
             g_mutex_unlock (&mc->state_mutex);
 
-            if (mc->keep_running) {
+            if (keep_running) {
                 gdk_threads_add_idle (on_document_compiled, editor);
                 previewgui_schedule_status_update ();
             }
@@ -275,10 +343,12 @@ gpointer motion_compile_thread (gpointer data) {
         mc->needs_rebuild = FALSE;
         g_mutex_unlock (&mc->state_mutex);
 
-        *mc->typesetter_pid = 0;
         g_mutex_unlock (&mc->compile_mutex);
 
-        if (!mc->keep_running)
+        g_mutex_lock (&mc->signal_mutex);
+        keep_running = mc->keep_running;
+        g_mutex_unlock (&mc->signal_mutex);
+        if (!keep_running)
             g_thread_exit (NULL);
 
         previewgui_schedule_status_update ();

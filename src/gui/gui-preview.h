@@ -68,7 +68,8 @@ struct _LayeredRectangle {
 };
 
 enum GuPreviewFitModes {
-    FIT_BOTH = 0,       // Best Fit
+    FIT_UNSET = 0,      // Not yet initialized from config
+    FIT_BOTH,           // Best Fit
     FIT_WIDTH,          // Fit Page Width
     FIT_CROP,           // Crop margins (16px on each side, fit width per page)
     FIT_NUMERIC         // 50,85,100 .. 400 %

@@ -306,7 +306,7 @@ GuPreviewGui* previewgui_init (GtkBuilder * builder) {
     slog (L_DEBUG, "Preview detected screen DPI at %.1f\n", screen_dpi);
 
     int i;
-    for (i=0; i < N_ZOOM_SIZES; i++) {
+    for (i = ZOOM_50; i < N_ZOOM_SIZES; i++) {
         list_sizes[i] *= poppler_scale;
     }
 
@@ -676,7 +676,7 @@ gboolean on_document_compiled (gpointer data) {
     previewgui_update_status_label (pc);
 
     // Make sure the editor still exists and matches the active document root
-    if (active != NULL && editor == active_compile) {
+    if (tabmanager_has_editor (editor) && active != NULL && editor == active_compile) {
         editor_apply_errortags (editor, latex->errorlines);
         gui_buildlog_set_text (latex->compilelog);
 
@@ -711,7 +711,12 @@ gboolean on_document_compiled (gpointer data) {
                         sync_file = editor->workfile;
                     } else if (editor_buffer_changed (active)) {
                         shadow_file = latex_get_shadow_path (editor, active->filename);
-                        sync_file = (shadow_file != NULL) ? shadow_file : active->filename;
+                        if (shadow_file != NULL &&
+                            g_file_test (shadow_file, G_FILE_TEST_IS_REGULAR)) {
+                            sync_file = shadow_file;
+                        } else {
+                            sync_file = active->filename;
+                        }
                     } else {
                         sync_file = active->filename;
                     }
@@ -1139,20 +1144,23 @@ static void update_drawarea_size(GuPreviewGui *pc) {
 
     // If the document should be fit, we set the requested size to 1 so
     // scrollbars will not appear.
-    switch (g_active_tab->fit_mode) {
-        case FIT_NUMERIC:
-            width = pc->width_scaled + 2*get_document_margin(pc);
-            height = pc->height_scaled + 2*get_document_margin(pc);
-            break;
-        case FIT_WIDTH:
-        case FIT_CROP:
-            height = pc->height_scaled + 2*get_document_margin(pc);
-            break;
-        case FIT_BOTH:
-            if (is_continuous(pc)) {
+    if (g_active_tab != NULL) {
+        switch (g_active_tab->fit_mode) {
+            case FIT_NUMERIC:
+                width = pc->width_scaled + 2*get_document_margin(pc);
                 height = pc->height_scaled + 2*get_document_margin(pc);
-            }
-            break;
+                break;
+            case FIT_WIDTH:
+            case FIT_CROP:
+                height = pc->height_scaled + 2*get_document_margin(pc);
+                break;
+            case FIT_UNSET:
+            case FIT_BOTH:
+                if (is_continuous(pc)) {
+                    height = pc->height_scaled + 2*get_document_margin(pc);
+                }
+                break;
+        }
     }
 
     gtk_widget_set_size_request (pc->drawarea, width, height);
@@ -1307,8 +1315,9 @@ static void load_document(GuPreviewGui* pc, gboolean update) {
     g_free(pc->pages);
 
     pc->n_pages = poppler_document_get_n_pages (pc->doc);
-    gtk_label_set_text (GTK_LABEL (pc->page_label),
-            g_strdup_printf (_("of %d"), pc->n_pages));
+    gchar* page_text = g_strdup_printf (_("of %d"), pc->n_pages);
+    gtk_label_set_text (GTK_LABEL (pc->page_label), page_text);
+    g_free (page_text);
 
     pc->pages = g_new0(GuPreviewPage, pc->n_pages);
 
@@ -1354,7 +1363,10 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
     synctex_clear_sync_nodes(pc);
 
     // Restore scale and fit mode
-    if (!g_active_tab->fit_mode) {
+    if (g_active_tab == NULL) {
+        return;
+    }
+    if (g_active_tab->fit_mode == FIT_UNSET) {
 
         const gchar* conf_zoom = config_get_string ("Preview", "zoom_mode");
 
@@ -1396,6 +1408,10 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
             iter_next   = gtk_tree_model_iter_next (pc->model_sizes, &iter);
             iter_count += 1;
         }
+        if (g_active_tab->fit_mode == FIT_UNSET) {
+            g_active_tab->fit_mode = FIT_BOTH;
+            g_active_tab->zoom_mode = ZOOM_FIT_BOTH;
+        }
     }
 
     // TODO: further cleanup above and below please!
@@ -1403,6 +1419,7 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
     g_signal_handler_block(pc->combo_sizes, pc->combo_sizes_changed_handler);
 
     switch (g_active_tab->fit_mode) {
+        case FIT_UNSET:
         case FIT_BOTH:
             set_fit_mode (pc, FIT_BOTH);
             gtk_combo_box_set_active (pc->combo_sizes, ZOOM_FIT_BOTH);
@@ -1531,7 +1548,9 @@ static gboolean synctex_run_parser(GuPreviewGui* pc, GtkTextIter *sync_to, gchar
     gint column = gtk_text_iter_get_line_offset(sync_to);
     slog(L_DEBUG, "Syncing to %s, line %i, column %i\n", tex_file, line, column);
 
-    synctex_scanner_p sync_scanner = synctex_scanner_new_with_output_file(pdf_path, C_TMPDIR, 1);
+    gchar* sync_dir = g_path_get_dirname (pdf_path);
+    synctex_scanner_p sync_scanner = synctex_scanner_new_with_output_file(pdf_path, sync_dir, 1);
+    g_free (sync_dir);
     if (sync_scanner == NULL) {
         return FALSE;
     }
@@ -1584,7 +1603,11 @@ static void synctex_filter_results(GuPreviewGui* pc, GtkTextIter *sync_to) {
             break;
         }
 
-        gchar *word = g_strconcat("\\b", gtk_text_iter_get_text(&wordStart, &wordEnd), "\\b", NULL);
+        gchar *raw_word = gtk_text_iter_get_text (&wordStart, &wordEnd);
+        gchar *escaped_word = g_regex_escape_string (raw_word, -1);
+        gchar *word = g_strconcat("\\b", escaped_word, "\\b", NULL);
+        g_free (escaped_word);
+        g_free (raw_word);
 
         //gchar *pattern g_strconcat
 
@@ -1603,17 +1626,19 @@ static void synctex_filter_results(GuPreviewGui* pc, GtkTextIter *sync_to) {
             selection.y2 = sn->y;               // upper right corner
 
             PopplerPage* ppage = poppler_document_get_page(pc->doc, sn->page);
-            gchar *node_text = poppler_page_get_selected_text(ppage,
-                        POPPLER_SELECTION_WORD, &selection);
+            if (ppage != NULL) {
+                gchar *node_text = poppler_page_get_selected_text(ppage,
+                            POPPLER_SELECTION_WORD, &selection);
 
-            //slog(L_DEBUG, "Node contains text\"%s\"\n", node_text);
+                //slog(L_DEBUG, "Node contains text\"%s\"\n", node_text);
 
-            if (g_regex_match_simple(word, node_text, 0, 0)) {
-                sn->score += 1;
+                if (node_text != NULL && g_regex_match_simple(word, node_text, 0, 0)) {
+                    sn->score += 1;
+                }
+
+                g_free(node_text);
+                g_object_unref(ppage);
             }
-
-            g_free(node_text);
-            g_object_unref(ppage);
 
             nl = nl->next;
         }
@@ -1818,17 +1843,15 @@ void previewgui_goto_page (GuPreviewGui* pc, int page) {
     if (!is_continuous(pc)) {
         update_scaled_size(pc);
         update_drawarea_size(pc);
+        previewgui_goto_xy(pc, gtk_adjustment_get_value(pc->hadj),
+                               gtk_adjustment_get_value(pc->vadj));
     } else {
         for (i=0; i < page; i++) {
             y += get_disp_page_height(pc, i) + get_page_margin(pc);
         }
+        previewgui_goto_xy(pc, gtk_adjustment_get_value(pc->hadj),
+                               page_offset_y(pc, page, y));
     }
-
-    //previewgui_goto_xy(pc, page_offset_x(pc, page, 0),
-    //                       page_offset_y(pc, page, y));
-    // We do not want to scroll horizontally.
-    previewgui_goto_xy(pc, gtk_adjustment_get_value(pc->hadj),
-                           gtk_adjustment_get_value(pc->vadj));
 
     if (!is_continuous(pc)) {
         gtk_widget_queue_draw (pc->drawarea);
@@ -1864,7 +1887,7 @@ void previewgui_scroll_to_page (GuPreviewGui* pc, int page) {
 
 void previewgui_goto_xy (GuPreviewGui* pc, gdouble x, gdouble y) {
 
-    if (isnan(x) || isnan(y)) {
+    if (!isfinite(x) || !isfinite(y)) {
         return;
     }
 
@@ -1885,7 +1908,7 @@ void previewgui_goto_xy (GuPreviewGui* pc, gdouble x, gdouble y) {
 
 void previewgui_scroll_to_xy (GuPreviewGui* pc, gdouble x, gdouble y) {
 
-    if (isnan(x) || isnan(y)) {
+    if (!isfinite(x) || !isfinite(y)) {
         return;
     }
     //L_F_DEBUG;
@@ -2140,10 +2163,13 @@ void on_preview_pause_toggled (GtkWidget *widget, void * user) {
 
     config_set_boolean ("Compile", "pause", value);
 
-    if (value) // toggled --> PAUSE
+    if (value) { // toggled --> PAUSE
         previewgui_stop_preview (gui->previewgui);
-    else // untoggled --> RESUME
+        motion_pause_compile_thread (gummi->motion);
+    } else { // untoggled --> RESUME
+        motion_resume_compile_thread (gummi->motion);
         previewgui_start_preview (gui->previewgui);
+    }
 
     previewgui_update_status_label (gui->previewgui);
 }
@@ -2552,14 +2578,20 @@ gboolean on_button_pressed (GtkWidget* w, GdkEventButton* e, void* user) {
 
     if (e->button == 1 && (e->state & GDK_CONTROL_MASK)) {
         const gchar* pdf_path = previewgui_get_pdf_path (pc);
+        gdouble pscale = (page >= 0 && page < pc->n_pages)
+                         ? get_page_scale (pc, page) : 0.0;
 
         slog(L_DEBUG, "Ctrl-click to %i, %i\n", x, y);
 
+        gchar* sync_dir = (pdf_path != NULL) ? g_path_get_dirname (pdf_path) : NULL;
         synctex_scanner_p sync_scanner =
-            synctex_scanner_new_with_output_file(pdf_path, C_TMPDIR, 1);
+            (pdf_path != NULL && sync_dir != NULL && page >= 0 &&
+             page < pc->n_pages && pscale > 0.0)
+            ? synctex_scanner_new_with_output_file(pdf_path, sync_dir, 1)
+            : NULL;
+        g_free (sync_dir);
 
         if (sync_scanner != NULL) {
-            gdouble pscale = get_page_scale (pc, page);
             gdouble pad = get_page_margin_pad (pc);
             gdouble pdf_x = (x - pad) / pscale + get_page_origin_x (pc, page);
             gdouble pdf_y = (y - pad) / pscale + get_page_origin_y (pc, page);
@@ -2660,15 +2692,18 @@ gboolean on_resize (GtkWidget* w, GdkRectangle* r, void* user) {
     if (!pc->uri || !utils_uri_path_exists (pc->uri)) return FALSE;
 
     LayeredRectangle fov = get_fov(pc);
-    gdouble x_rel = (gdouble) (fov.x + fov.width/2) / pc->width_scaled;
-    gdouble y_rel = (gdouble) (fov.y + fov.height/2) / pc->height_scaled;
+    gboolean has_size = (pc->width_scaled > 0.0 && pc->height_scaled > 0.0);
+    gdouble x_rel = has_size ? (gdouble) (fov.x + fov.width/2) / pc->width_scaled : 0.0;
+    gdouble y_rel = has_size ? (gdouble) (fov.y + fov.height/2) / pc->height_scaled : 0.0;
 
     update_fit_scale(pc);
     update_page_positions(pc);
 
-    fov = get_fov(pc);
-    previewgui_goto_xy (pc, x_rel*pc->width_scaled - fov.width/2,
-                            y_rel*pc->height_scaled - fov.height/2);
+    if (has_size && pc->width_scaled > 0.0 && pc->height_scaled > 0.0) {
+        fov = get_fov(pc);
+        previewgui_goto_xy (pc, x_rel*pc->width_scaled - fov.width/2,
+                                y_rel*pc->height_scaled - fov.height/2);
+    }
 
     return FALSE;
 }
@@ -2682,7 +2717,9 @@ gboolean on_scroll (GtkWidget* w, GdkEventScroll* e, void* user) {
 
     if (GDK_CONTROL_MASK & e->state) {
 
-        gdouble old_scale = pc->scale;
+        gdouble old_scale = is_crop_mode (pc)
+                            ? get_page_scale (pc, pc->current_page)
+                            : pc->scale;
         gdouble new_scale = -1;
         gint    new_index = -1;
         int i;

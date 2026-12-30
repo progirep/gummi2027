@@ -57,14 +57,15 @@ gboolean rubber_detected (void) {
     return rub_detected;
 }
 
-gchar* rubber_get_command (const gchar* method, gchar* workfile) {
+gchar* rubber_get_command (const gchar* method, gchar* workfile, const gchar* cachedir) {
+    gchar* tmpdir = (cachedir != NULL) ? g_strdup (cachedir) : C_TMPDIR;
+    gchar* outdir = g_strdup_printf ("--into=\"%s\"", tmpdir);
+    gchar* flags = rubber_get_flags (method);
+    gchar* rubcmd = g_strdup_printf("rubber %s %s \"%s\"", flags, outdir, workfile);
 
-    const gchar* outdir = g_strdup_printf ("--into=\"%s\"", C_TMPDIR);
-    const gchar* flags = rubber_get_flags (method);
-    gchar* rubcmd;
-
-    rubcmd = g_strdup_printf("rubber %s %s \"%s\"", flags, outdir, workfile);
-
+    g_free (flags);
+    g_free (outdir);
+    g_free (tmpdir);
     return rubcmd;
 }
 

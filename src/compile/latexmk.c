@@ -57,20 +57,25 @@ gboolean latexmk_detected (void) {
     return lmk_detected;
 }
 
-gchar* latexmk_get_command (const gchar* method, gchar* workfile, gchar* basename) {
+gchar* latexmk_get_command (const gchar* method, gchar* workfile, gchar* basename, const gchar* cachedir) {
+    gchar* tmpdir = (cachedir != NULL) ? g_strdup (cachedir) : C_TMPDIR;
+    gchar* wfdir = g_path_get_dirname (workfile);
     gchar* outdir = g_strdup("");
 
     // reroute output files to our temp directory
-    if (!STR_EQU (C_TMPDIR, g_path_get_dirname (workfile))) {
-        gchar* base;
-        base = g_path_get_basename (basename);
-        outdir = g_strdup_printf ("-jobname=\"%s/%s\"", C_TMPDIR, base);
+    if (!STR_EQU (tmpdir, wfdir)) {
+        gchar* base = g_path_get_basename (basename);
+        g_free (outdir);
+        outdir = g_strdup_printf ("-jobname=\"%s/%s\"", tmpdir, base);
+        g_free (base);
     }
 
-    const gchar* flags = latexmk_get_flags (method);
-    gchar* lmkcmd;
-
-    lmkcmd = g_strdup_printf("latexmk %s %s \"%s\"", flags, outdir, workfile);
+    gchar* flags = latexmk_get_flags (method);
+    gchar* lmkcmd = g_strdup_printf("latexmk %s %s \"%s\"", flags, outdir, workfile);
+    g_free (flags);
+    g_free (outdir);
+    g_free (wfdir);
+    g_free (tmpdir);
     return lmkcmd;
 }
 

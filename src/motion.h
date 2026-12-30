@@ -50,6 +50,7 @@ struct _GuMotion {
     pid_t* typesetter_pid;
 
     gboolean keep_running;
+    gboolean signal_pending;
     gboolean pause;
     gboolean errormode;
     gboolean is_compiling;
@@ -63,6 +64,7 @@ void motion_start_compile_thread (GuMotion* m);
 void motion_stop_compile_thread (GuMotion* m);
 void motion_pause_compile_thread (GuMotion* m);
 void motion_resume_compile_thread (GuMotion* m);
+gboolean motion_is_paused (GuMotion* m);
 gboolean motion_do_compile (gpointer user);
 void motion_force_compile (GuMotion *mc);
 void motion_mark_dirty (GuMotion *mc);

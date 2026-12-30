@@ -212,24 +212,34 @@ void editor_fileinfo_update (GuEditor* ec, const gchar* filename) {
     if (filename) {
         gchar* fname = NULL;
         if (!g_path_is_absolute (filename)) {
-            fname = g_strdup_printf ("%s%c%s", g_get_current_dir(),
-                                     G_DIR_SEPARATOR, filename);
+            gchar* cwd = g_get_current_dir ();
+            fname = g_build_filename (cwd, filename, NULL);
+            g_free (cwd);
         } else {
             fname = g_strdup (filename);
         }
 
         gchar* base = g_path_get_basename (fname);
         gchar* dir = g_path_get_dirname (fname);
+        gchar* cachedir = latex_get_cache_dir_for_file (fname);
+        if (!g_file_test (cachedir, G_FILE_TEST_IS_DIR)) {
+            g_mkdir_with_parents (cachedir, DIR_PERMS);
+        }
+
         ec->filename = g_strdup (fname);
         ec->basename = g_strdup_printf ("%s%c.%s", dir, G_DIR_SEPARATOR, base);
         ec->workfile = g_strdup_printf ("%s.swp", ec->basename);
-        ec->pdffile =  g_strdup_printf ("%s%c.%s.pdf", C_TMPDIR,
+        ec->pdffile =  g_strdup_printf ("%s%c.%s.pdf", cachedir,
                                        G_DIR_SEPARATOR, base);
         // Get last modified time
         struct stat attr;
-        stat(fname, &attr);
-        ec->last_modtime = attr.st_mtime;
+        if (stat (fname, &attr) == 0) {
+            ec->last_modtime = attr.st_mtime;
+        } else {
+            ec->last_modtime = 0;
+        }
 
+        g_free (cachedir);
         g_free (fname);
         g_free (base);
         g_free (dir);
@@ -256,32 +266,29 @@ void editor_fileinfo_cleanup (GuEditor* ec) {
     gchar* auxfile = NULL;
     gchar* logfile = NULL;
     gchar* syncfile = NULL;
+    gchar* cachedir = latex_get_cache_dir (ec);
 
     if (ec->filename) {
-        gchar* dirname = g_path_get_dirname (ec->filename);
         gchar* basename = g_path_get_basename (ec->filename);
-        auxfile = g_strdup_printf ("%s%c.%s.aux", C_TMPDIR,
+        auxfile = g_strdup_printf ("%s%c.%s.aux", cachedir,
                 G_DIR_SEPARATOR, basename);
-        logfile = g_strdup_printf ("%s%c.%s.log", C_TMPDIR,
+        logfile = g_strdup_printf ("%s%c.%s.log", cachedir,
                 G_DIR_SEPARATOR, basename);
-        syncfile = g_strdup_printf ("%s%c.%s.synctex.gz", C_TMPDIR,
+        syncfile = g_strdup_printf ("%s%c.%s.synctex.gz", cachedir,
                 G_DIR_SEPARATOR, basename);
         g_free (basename);
-        g_free (dirname);
     } else {
-        gchar* dirname = g_path_get_dirname (ec->workfile);
-        gchar* basename = g_path_get_basename (ec->workfile);
         auxfile = g_strdup_printf ("%s.aux", ec->fdname);
         logfile = g_strdup_printf ("%s.log", ec->fdname);
         syncfile = g_strdup_printf ("%s.synctex.gz", ec->fdname);
-        g_free (basename);
-        g_free (dirname);
     }
 
     // TODO: make a loop or maybe make register of created files? proc?
 
-    close (ec->workfd);
-    ec->workfd = -1;
+    if (ec->workfd != -1) {
+        close (ec->workfd);
+        ec->workfd = -1;
+    }
 
     g_remove (auxfile);
     g_remove (logfile);
@@ -303,11 +310,24 @@ void editor_fileinfo_cleanup (GuEditor* ec) {
             g_free (last_good_pdf);
         }
     }
+    if (ec->filename != NULL) {
+        latex_remove_shadow_dir (ec);
+    }
     g_remove (ec->fdname);
     g_remove (ec->workfile);
     g_remove (ec->pdffile);
     g_remove (ec->basename);
 
+    /* Remove per-document cache subdirectory if it is now empty */
+    if (ec->filename != NULL && cachedir != NULL) {
+        gchar* tmpdir = C_TMPDIR;
+        if (!STR_EQU (cachedir, tmpdir)) {
+            g_rmdir (cachedir);
+        }
+        g_free (tmpdir);
+    }
+
+    g_free (cachedir);
     g_free (auxfile);
     g_free (logfile);
     g_free (syncfile);

@@ -139,6 +139,9 @@ void on_menu_recent_activate (GtkWidget *widget, void *user) {
     const gchar* name = gtk_menu_item_get_label (GTK_MENU_ITEM (widget));
     gchar* tstr;
     gint index = name[0] - '0' -1;
+    if (index < 0 || index >= RECENT_FILES_NUM) {
+        return;
+    }
 
     if (utils_path_exists (gui->recent_list[index])) {
         gui_open_file (gui->recent_list[index]);
@@ -202,12 +205,16 @@ gboolean on_menu_quit_activate (void) {
         gint ret = check_for_save (g_active_editor);
         if (GTK_RESPONSE_YES == ret)
             gui_save_file (g_active_tab, FALSE);
-        else if (GTK_RESPONSE_CANCEL == ret || GTK_RESPONSE_DELETE_EVENT == ret)
+        else if (GTK_RESPONSE_CANCEL == ret || GTK_RESPONSE_DELETE_EVENT == ret) {
+            if (!config_get_boolean ("Compile", "pause")) {
+                motion_resume_compile_thread (gummi->motion);
+            }
             return TRUE;
+        }
     }
 
     // stop compile thread
-    if (length > 0) motion_stop_compile_thread (gummi->motion);
+    motion_stop_compile_thread (gummi->motion);
 
     // save current window size/position to persistent config
     if (gtk_window_is_maximized (gui->mainwindow)) {
@@ -406,9 +413,11 @@ void on_menu_cleanup_activate (GtkWidget *widget, void *user) {
 G_MODULE_EXPORT
 void on_menu_purgecache_activate (GtkWidget *widget, void *user) {
     motion_kill_typesetter (gummi->motion);
+    gdk_threads_leave ();
     g_mutex_lock (&gummi->motion->compile_mutex);
     gint removed = latex_purge_cache ();
     g_mutex_unlock (&gummi->motion->compile_mutex);
+    gdk_threads_enter ();
 
     previewgui_clear_cache (gui->previewgui);
 
@@ -443,14 +452,16 @@ void on_menu_runbibtex_activate (GtkWidget *widget, void *user) {
 G_MODULE_EXPORT
 void on_menu_docstat_activate (GtkWidget *widget, void *user) {
     gint i = 0;
-    gchar* output = 0;
-    gchar* cmd = 0;
+    gchar* cmd = NULL;
     gchar** matched = NULL;
     GError* err = NULL;
-    GMatchInfo* match_info;
-    GRegex* regexs[TEXCOUNT_OUTPUT_LINES];
+    GMatchInfo* match_info = NULL;
+    GRegex* regexs[TEXCOUNT_OUTPUT_LINES] = { 0 };
     gchar* res[TEXCOUNT_OUTPUT_LINES] = { 0 };
 
+    if (g_active_editor == NULL || g_active_editor->fdname == NULL) {
+        return;
+    }
 
     /* TODO: can we deprecate this? */
     const gchar* terms[] = {
@@ -480,41 +491,46 @@ void on_menu_docstat_activate (GtkWidget *widget, void *user) {
          * segfaults */
         gchar* tmpfile = g_strdup_printf ("%s.state", g_active_editor->fdname);
         if (!utils_copy_file (g_active_editor->workfile, tmpfile, &err)) {
-            slog (L_G_ERROR, "utils_copy_file (): %s\n", err->message);
+            slog (L_G_ERROR, "utils_copy_file (): %s\n", err ? err->message : "unknown error");
             g_free (tmpfile);
-            g_error_free (err);
+            if (err) g_error_free (err);
             goto cleanup;
         }
 
-        cmd = g_strdup_printf ("texcount '%s'", tmpfile);
+        gchar* quoted_tmp = g_shell_quote (tmpfile);
+        cmd = g_strdup_printf ("texcount %s", quoted_tmp);
+        g_free (quoted_tmp);
         Tuple2 result = utils_popen_r (cmd, NULL);
 
         for (i = 0; i < TEXCOUNT_OUTPUT_LINES; ++i)
             if (! (regexs[i] = g_regex_new (terms_regex[i], 0, 0, &err))) {
-                slog (L_G_ERROR, "utils_copy_file (): %s\n", err->message);
+                slog (L_G_ERROR, "g_regex_new (): %s\n", err ? err->message : "unknown error");
                 g_free (tmpfile);
-                g_error_free (err);
+                g_free (result.second);
+                if (err) g_error_free (err);
                 goto cleanup;
             }
 
         for (i = 0; i < TEXCOUNT_OUTPUT_LINES; ++i) {
-            if (g_regex_match (regexs[i], result.second, 0, &match_info)) {
-                matched = g_match_info_fetch_all (match_info);
-                if (NULL == matched[1]) {
-                    slog (L_WARNING, "can't extract info: %s\n", terms[i]);
-                    res[i] = g_strdup ("N/A");
-                } else {
-                    res[i] = g_strdup (matched[1]);
+            if (result.second != NULL) {
+                match_info = NULL;
+                if (g_regex_match (regexs[i], result.second, 0, &match_info)) {
+                    matched = g_match_info_fetch_all (match_info);
+                    if (NULL == matched[1]) {
+                        slog (L_WARNING, "can't extract info: %s\n", terms[i]);
+                        res[i] = g_strdup ("N/A");
+                    } else {
+                        res[i] = g_strdup (matched[1]);
+                    }
+                    g_strfreev (matched);
                 }
-                g_strfreev (matched);
-                g_match_info_free (match_info);
+                if (match_info != NULL) g_match_info_free (match_info);
             }
         }
         g_free (result.second);
         g_free (tmpfile);
     }
     else {
-        cmd = NULL;
         slog (L_G_ERROR, "The 'texcount' utility could not be found.\n");
         return;
     }
@@ -534,15 +550,13 @@ void on_menu_docstat_activate (GtkWidget *widget, void *user) {
     gtk_label_set_text (GTK_LABEL (gtk_builder_get_object (gui->builder,
                     "stats_filename")), tabmanagergui_get_labeltext (g_active_tab->page));
     gtk_widget_show (gui->docstatswindow);
-    return;
 
 cleanup:
     for (i = 0; i < TEXCOUNT_OUTPUT_LINES; ++i) {
-        g_regex_unref (regexs[i]);
+        if (regexs[i] != NULL) g_regex_unref (regexs[i]);
         g_free (res[i]);
     }
     g_free (cmd);
-    g_free (output);
 }
 
 G_MODULE_EXPORT

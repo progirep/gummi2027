@@ -73,7 +73,30 @@
 static gint slog_debug = 0;
 static GtkWindow* parent = 0;
 GThread* main_thread = 0;
+static GMutex typesetter_pid_mutex;
 extern pid_t typesetter_pid;
+
+void utils_set_typesetter_pid (GPid pid) {
+    g_mutex_lock (&typesetter_pid_mutex);
+    typesetter_pid = pid;
+    g_mutex_unlock (&typesetter_pid_mutex);
+}
+
+GPid utils_take_typesetter_pid (void) {
+    g_mutex_lock (&typesetter_pid_mutex);
+    GPid pid = typesetter_pid;
+    typesetter_pid = 0;
+    g_mutex_unlock (&typesetter_pid_mutex);
+    return pid;
+}
+
+void utils_clear_typesetter_pid_if (GPid pid) {
+    g_mutex_lock (&typesetter_pid_mutex);
+    if (typesetter_pid == pid) {
+        typesetter_pid = 0;
+    }
+    g_mutex_unlock (&typesetter_pid_mutex);
+}
 
 
 void slog_init (gint debug) {
@@ -135,6 +158,7 @@ void slog (gint level, const gchar *fmt, ...) {
     }
 
     if (!L_IS_TYPE (level, L_INFO) &&
+        !L_IS_TYPE (level, L_WARNING) &&
         !L_IS_TYPE (level, L_DEBUG) &&
         !L_IS_TYPE (level, L_ERROR) &&
         !L_IS_TYPE (level, L_G_INFO) &&
@@ -322,16 +346,15 @@ Tuple2 utils_popen_r (const gchar* cmd, const gchar* chdir) {
     gchar buf[BUFSIZ];
     int pout = 0;
     gchar* ret = NULL;
-    gchar* rot = NULL;
-    glong len = 0;
+    gssize len = 0;
     gint status = 0;
     int n_args = 0;
     gchar** args = NULL;
     GError* error = NULL;
+    GPid child_pid = 0;
 
     g_assert (cmd != NULL);
 
-    /* XXX: Set process pid, ugly... */
     if (!g_shell_parse_argv(cmd, &n_args, &args, &error)) {
         slog(L_G_FATAL, "%s", error->message);
         /* Not reached */
@@ -339,37 +362,39 @@ Tuple2 utils_popen_r (const gchar* cmd, const gchar* chdir) {
 
     if (!g_spawn_async_with_pipes (chdir, args, NULL,
                 G_SPAWN_SEARCH_PATH | G_SPAWN_DO_NOT_REAP_CHILD,
-                NULL, NULL, &typesetter_pid, NULL, &pout, NULL, &error)) {
+                NULL, NULL, &child_pid, NULL, &pout, NULL, &error)) {
+        g_strfreev (args);
         slog(L_G_FATAL, "%s", error->message);
         /* Not reached */
     }
+    g_strfreev (args);
+    utils_set_typesetter_pid (child_pid);
 
-    // TODO: replace with GIOChannel implementation:
-    while ((len = read (pout, buf, BUFSIZ)) > 0) {
-        buf[len - (len == BUFSIZ)] = 0;
-        rot = g_strdup (ret);
-        g_free (ret);
-        if (ret)
-            ret = g_strconcat (rot, buf, NULL);
-        else
-            ret = g_strdup (buf);
-        g_free (rot);
+    GString* output = g_string_new (NULL);
+    while ((len = read (pout, buf, sizeof (buf))) > 0) {
+        g_string_append_len (output, buf, len);
     }
+    ret = g_string_free (output, FALSE);
 
     // close the file descriptor:
     close(pout);
 
     #ifdef WIN32 // TODO: check this
-        status = WaitForSingleObject(typesetter_pid, INFINITE);
+        status = WaitForSingleObject(child_pid, INFINITE);
     #else
-        waitpid(typesetter_pid, &status, 0);
+        waitpid(child_pid, &status, 0);
     #endif
+    utils_clear_typesetter_pid_if (child_pid);
 
     // See bug 446:
     if (ret) {
         if (!g_utf8_validate (ret, -1, NULL)) {
-            ret = g_convert_with_fallback (ret, -1, "UTF-8",
+            gchar* converted = g_convert_with_fallback (ret, -1, "UTF-8",
                     "ISO-8859-1", NULL, NULL, NULL, NULL);
+            if (converted != NULL) {
+                g_free (ret);
+                ret = converted;
+            }
         }
     }
 

@@ -336,13 +336,15 @@ void gui_set_filename_display (GuTabContext* tc, gboolean title, gboolean label)
 }
 
 void gui_set_window_title (const gchar* filename, const gchar* text) {
-    gchar* dirname;
     gchar* title;
 
     if (filename != NULL) {
-        dirname = g_strdup_printf("(%s)", g_path_get_dirname (filename));
+        gchar* dir = g_path_get_dirname (filename);
+        gchar* dirname = g_strdup_printf("(%s)", dir);
         title = g_strdup_printf ("%s %s - %s", text, dirname,
                                                  C_PACKAGE_NAME);
+        g_free (dirname);
+        g_free (dir);
     }
     else {
         title = g_strdup_printf ("%s - %s", text, C_PACKAGE_NAME);
@@ -502,7 +504,8 @@ void gui_save_file (GuTabContext* tab, gboolean saveas) {
     if (saveas || !(filename = tab->editor->filename)) {
         if ((filename = get_save_filename (TYPE_LATEX))) {
             new = TRUE;
-            if (!STR_EQU (filename + strlen (filename) -4, ".tex")) {
+            gsize flen = strlen (filename);
+            if (flen < 4 || !STR_EQU (filename + flen - 4, ".tex")) {
                 prev = filename;
                 filename = g_strdup_printf ("%s.tex", filename);
                 g_free (prev);
@@ -519,25 +522,25 @@ void gui_save_file (GuTabContext* tab, gboolean saveas) {
     GtkWidget* focus = NULL;
 
     // check whether the file has been changed by (some) external program
-    double lastmod;
     struct stat attr;
-    stat(filename, &attr);
-    lastmod = difftime (tab->editor->last_modtime, attr.st_mtime);
-
-    if (lastmod != 0.0 && tab->editor->last_modtime != 0.0 ) {
-        // ask the user whether he want to save or reload
-        ret = utils_save_reload_dialog (
-                _("The content of the file has been changed externally. "
-                  "Saving will remove any external modifications."));
-        if (ret == GTK_RESPONSE_YES) {
-            tabmanager_set_content (A_LOAD, filename, NULL);
-            // resets modtime
-            stat(filename, &attr);
-            tab->editor->last_modtime = attr.st_mtime;
-            goto cleanup;
-        } else if (ret != GTK_RESPONSE_NO) {
-            // cancel means: do nothing
-            goto cleanup;
+    if (stat (filename, &attr) == 0 && tab->editor->last_modtime != 0.0) {
+        double lastmod = difftime (tab->editor->last_modtime, attr.st_mtime);
+        if (lastmod != 0.0) {
+            // ask the user whether he want to save or reload
+            ret = utils_save_reload_dialog (
+                    _("The content of the file has been changed externally. "
+                      "Saving will remove any external modifications."));
+            if (ret == GTK_RESPONSE_YES) {
+                tabmanager_set_content (A_LOAD, filename, NULL);
+                // resets modtime
+                if (stat (filename, &attr) == 0) {
+                    tab->editor->last_modtime = attr.st_mtime;
+                }
+                goto cleanup;
+            } else if (ret != GTK_RESPONSE_NO) {
+                // cancel means: do nothing
+                goto cleanup;
+            }
         }
     }
 
@@ -545,11 +548,14 @@ void gui_save_file (GuTabContext* tab, gboolean saveas) {
     text = editor_grab_buffer (tab->editor);
     gtk_widget_grab_focus (focus);
 
-    iofunctions_save_file (gummi->io, filename, text);
+    iofunctions_save_file (gummi->io, tab->editor, filename, text);
 
     if (config_get_boolean ("File", "autoexport")) {
         pdfname = g_strdup (filename);
-        pdfname[strlen (pdfname) -4] = 0;
+        gsize plen = strlen (pdfname);
+        if (plen >= 4 && STR_EQU (pdfname + plen - 4, ".tex")) {
+            pdfname[plen - 4] = 0;
+        }
         latex_export_pdffile (gummi->latex, tab->editor, pdfname, FALSE);
     }
     if (new) tabmanager_update_tab (filename);
@@ -557,8 +563,9 @@ void gui_save_file (GuTabContext* tab, gboolean saveas) {
     gtk_widget_grab_focus (GTK_WIDGET (tab->editor->view));
 
     // Resets modtime
-    stat(filename, &attr);
-    tab->editor->last_modtime = attr.st_mtime;
+    if (stat (filename, &attr) == 0) {
+        tab->editor->last_modtime = attr.st_mtime;
+    }
 
     if (tab->editor->rootfile != NULL) {
         motion_force_compile (gummi->motion);
@@ -948,14 +955,17 @@ gchar* get_save_filename (GuFilterType type) {
     file_dialog_set_filter (chooser, type);
     gtk_file_chooser_set_current_folder (chooser, g_get_home_dir ());
 
-    if (g_active_editor->filename) {
+    if (g_active_editor != NULL && g_active_editor->filename != NULL) {
         gchar* dirname = g_path_get_dirname (g_active_editor->filename);
         gchar* basename = g_path_get_basename (g_active_editor->filename);
 
         gtk_file_chooser_set_current_folder (chooser, dirname);
 
         if (TYPE_PDF == type) {
-            basename[strlen (basename) -4] = 0;
+            gsize blen = strlen (basename);
+            if (blen >= 4) {
+                basename[blen - 4] = 0;
+            }
             gchar* path = g_strdup_printf ("%s.pdf", basename);
             gtk_file_chooser_set_current_name (chooser, path);
             g_free (path);
@@ -966,12 +976,15 @@ gchar* get_save_filename (GuFilterType type) {
         g_free (basename);
     }
     else {
-        gchar *unsaved = g_strdup_printf (_("Unsaved Document"));
+        gchar *unsaved = NULL;
         if (type == TYPE_PDF)
-            unsaved = g_strconcat (unsaved, ".pdf", NULL);
-        if (type == TYPE_LATEX)
-            unsaved = g_strconcat (unsaved, ".tex", NULL);
+            unsaved = g_strconcat (_("Unsaved Document"), ".pdf", NULL);
+        else if (type == TYPE_LATEX)
+            unsaved = g_strconcat (_("Unsaved Document"), ".tex", NULL);
+        else
+            unsaved = g_strdup (_("Unsaved Document"));
         gtk_file_chooser_set_current_name (chooser, unsaved);
+        g_free (unsaved);
     }
 
     if (gtk_dialog_run (GTK_DIALOG (chooser)) == GTK_RESPONSE_OK)
@@ -1113,7 +1126,9 @@ void check_preview_timer (void) {
 
     gtk_text_buffer_set_modified (g_e_buffer, TRUE);
     gummi->latex->modified_since_compile = TRUE;
-    motion_mark_dirty (gummi->motion);
+    if (!config_get_boolean ("Compile", "pause")) {
+        motion_mark_dirty (gummi->motion);
+    }
     if (gui != NULL && gui->previewgui != NULL) {
         previewgui_update_status_label (gui->previewgui);
     }
