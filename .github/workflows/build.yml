@@ -40,8 +40,12 @@ jobs:
 
       - name: Configure and build
         run: |
+          set -euo pipefail
+          VERSION="2027.1-${{ github.run_number }}"
+          SHORT_SHA="$(git rev-parse --short HEAD)"
           ./autogen.sh
           ./configure --prefix=/usr
+          printf '\n#define GUMMI_BUILD_VERSION "%s (%s)"\n' "$VERSION" "$SHORT_SHA" >> config.h
           make -j"$(nproc)"
 
       - name: Package .deb

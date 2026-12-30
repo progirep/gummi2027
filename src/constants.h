@@ -32,10 +32,18 @@
 #ifndef __GUMMI_CONSTANTS_H__
 #define __GUMMI_CONSTANTS_H__
 
+#ifdef HAVE_CONFIG_H
+#   include "config.h"
+#endif
+
 // Gummi defs:
 #define C_PACKAGE "gummi"
 #define C_PACKAGE_NAME "Gummi2027"
-#define C_PACKAGE_VERSION "2027.1"
+#ifdef GUMMI_BUILD_VERSION
+#   define C_PACKAGE_VERSION GUMMI_BUILD_VERSION
+#else
+#   define C_PACKAGE_VERSION "2027.1"
+#endif
 #define C_PACKAGE_COMMENTS \
     "Simple LaTeX Editor for GTK+\n\n" \
     "Modification of the original Gummi tool made with Google Antigravity.\n" \
