@@ -1977,6 +1977,25 @@ active document to be saved. </property>
                                   </packing>
                                 </child>
                                 <child>
+                                  <object class="GtkToolItem" id="preview_status_item">
+                                    <property name="visible">True</property>
+                                    <property name="can-focus">False</property>
+                                    <child>
+                                      <object class="GtkLabel" id="preview_status_label">
+                                        <property name="visible">True</property>
+                                        <property name="can-focus">False</property>
+                                        <property name="margin-right">6</property>
+                                        <property name="valign">center</property>
+                                        <property name="label" translatable="yes">Up to date</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                  <packing>
+                                    <property name="expand">False</property>
+                                    <property name="homogeneous">False</property>
+                                  </packing>
+                                </child>
+                                <child>
                                   <object class="GtkToggleToolButton" id="preview_pause">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>

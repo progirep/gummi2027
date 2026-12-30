@@ -103,6 +103,7 @@ struct _GuPreviewGui {
     GtkWidget* page_label;
     GtkWidget* page_input;
     GtkToggleToolButton* preview_pause;
+    GtkWidget* status_label;
 
     GtkWidget* errorpanel;
 
@@ -195,6 +196,8 @@ void previewgui_set_page_layout(GuPreviewGui* pc, PopplerPageLayout pageLayout);
 
 void previewgui_start_errormode (GuPreviewGui *pc, const gchar *msg);
 void previewgui_stop_errormode (GuPreviewGui *pc);
+void previewgui_update_status_label (GuPreviewGui *pc);
+void previewgui_schedule_status_update (void);
 gboolean on_document_compiled (gpointer data);
 gboolean on_document_error (gpointer data);
 

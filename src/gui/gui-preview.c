@@ -130,6 +130,7 @@ static void set_fit_mode (GuPreviewGui* pc, enum GuPreviewFitModes fit_mode);
 static gboolean on_page_input_lost_focus (GtkWidget *widget, GdkEvent *event,
                                           gpointer user_data);
 static gboolean focus_active_editor_idle (gpointer user_data);
+static gboolean update_status_label_idle (gpointer user_data);
 static void on_combo_sizes_popup_shown (GObject *object, GParamSpec *pspec,
                                         gpointer user_data);
 static const gchar* previewgui_get_pdf_path (GuPreviewGui* pc);
@@ -184,6 +185,39 @@ GuPreviewGui* previewgui_init (GtkBuilder * builder) {
     p->page_input = GTK_WIDGET (gtk_builder_get_object (builder, "page_input"));
     p->preview_pause =
         GTK_TOGGLE_TOOL_BUTTON (gtk_builder_get_object (builder, "preview_pause"));
+    p->status_label =
+        GTK_WIDGET (gtk_builder_get_object (builder, "preview_status_label"));
+
+    if (p->status_label != NULL) {
+        GtkCssProvider* status_css = gtk_css_provider_new ();
+        const gchar* css_data =
+            ".gummi-status-ok {\n"
+            "   background-color: #2e9e44;\n"
+            "   color: #ffffff;\n"
+            "   border-radius: 4px;\n"
+            "   padding: 2px 8px;\n"
+            "   font-weight: bold;\n"
+            "}\n"
+            ".gummi-status-building {\n"
+            "   background-color: #f0b429;\n"
+            "   color: #1f1f1f;\n"
+            "   border-radius: 4px;\n"
+            "   padding: 2px 8px;\n"
+            "   font-weight: bold;\n"
+            "}\n"
+            ".gummi-status-error {\n"
+            "   background-color: #d64545;\n"
+            "   color: #ffffff;\n"
+            "   border-radius: 4px;\n"
+            "   padding: 2px 8px;\n"
+            "   font-weight: bold;\n"
+            "}\n";
+        gtk_css_provider_load_from_data (status_css, css_data, -1, NULL);
+        GtkStyleContext* ctx = gtk_widget_get_style_context (p->status_label);
+        gtk_style_context_add_provider (ctx, GTK_STYLE_PROVIDER (status_css),
+                                        GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+        g_object_unref (status_css);
+    }
 
     p->page_layout_single_page = GTK_RADIO_MENU_ITEM
         (gtk_builder_get_object (builder, "page_layout_single_page"));
@@ -278,6 +312,8 @@ GuPreviewGui* previewgui_init (GtkBuilder * builder) {
     if (config_get_boolean ("Compile", "pause")) {
         gtk_toggle_tool_button_set_active (p->preview_pause, TRUE);
     }
+
+    previewgui_update_status_label (p);
 
     slog (L_INFO, "Using libpoppler %s\n", poppler_get_version ());
     return p;
@@ -541,6 +577,62 @@ void previewgui_stop_errormode (GuPreviewGui *pc) {
     pc->errormode = FALSE;
 }
 
+void previewgui_update_status_label (GuPreviewGui *pc) {
+    if (pc == NULL || pc->status_label == NULL) return;
+
+    if (config_get_boolean ("Compile", "pause")) {
+        gtk_widget_hide (pc->status_label);
+        return;
+    }
+
+    gboolean is_compiling = FALSE;
+    gboolean needs_rebuild = FALSE;
+    gboolean last_error = FALSE;
+    if (gummi != NULL && gummi->motion != NULL) {
+        motion_get_compile_state (gummi->motion, &is_compiling,
+                                  &needs_rebuild, &last_error);
+    }
+
+    const gchar* text = _("Up to date");
+    const gchar* css_class = "gummi-status-ok";
+
+    if (is_compiling) {
+        css_class = "gummi-status-building";
+        if (last_error && needs_rebuild) {
+            text = _("Error & rebuilding twice");
+        } else if (last_error) {
+            text = _("Error & rebuilding");
+        } else if (needs_rebuild) {
+            text = _("Rebuilding (twice)");
+        } else {
+            text = _("Rebuilding");
+        }
+    } else if (last_error) {
+        css_class = "gummi-status-error";
+        text = _("Error");
+    }
+
+    GtkStyleContext* ctx = gtk_widget_get_style_context (pc->status_label);
+    gtk_style_context_remove_class (ctx, "gummi-status-ok");
+    gtk_style_context_remove_class (ctx, "gummi-status-building");
+    gtk_style_context_remove_class (ctx, "gummi-status-error");
+    gtk_style_context_add_class (ctx, css_class);
+
+    gtk_label_set_text (GTK_LABEL (pc->status_label), text);
+    gtk_widget_show (pc->status_label);
+}
+
+static gboolean update_status_label_idle (gpointer user_data) {
+    if (gui != NULL && gui->previewgui != NULL) {
+        previewgui_update_status_label (gui->previewgui);
+    }
+    return G_SOURCE_REMOVE;
+}
+
+void previewgui_schedule_status_update (void) {
+    g_idle_add (update_status_label_idle, NULL);
+}
+
 gboolean on_document_compiled (gpointer data) {
     GuPreviewGui* pc = gui->previewgui;
     GuEditor* editor = GU_EDITOR(data);
@@ -548,38 +640,83 @@ gboolean on_document_compiled (gpointer data) {
     GuEditor* active = gummi_get_active_editor();
     GuEditor* active_compile = tabmanager_get_compile_editor(active);
 
+    previewgui_update_status_label (pc);
+
     // Make sure the editor still exists and matches the active document root
     if (active != NULL && editor == active_compile) {
         editor_apply_errortags (editor, latex->errorlines);
         gui_buildlog_set_text (latex->compilelog);
 
-        if (latex->errorlines[0]) {
-            previewgui_start_errormode (pc, "compile_error");
-        } else {
-            if (!pc->uri) {
-                // NOTE: g_filename_{to|from}_uri functions (correctly)
-                // encode special characters like space with % + hexvalue
-                // but we don't do that elsewhere so use custom concat for now
-                gchar* uri = g_strconcat ("file://", editor->pdffile, NULL);
-                //gchar* uri = g_filename_to_uri (editor->pdffile, NULL, NULL);
+        gchar* last_good = latex_get_last_good_pdf (editor);
+        gboolean has_last_good = (last_good != NULL &&
+                                  g_file_test (last_good, G_FILE_TEST_IS_REGULAR));
 
+        if (latex->errorlines[0]) {
+            if (!pc->uri && has_last_good) {
+                gchar* uri = g_strconcat ("file://", last_good, NULL);
                 previewgui_set_pdffile (pc, uri);
-                g_free(uri);
+                g_free (uri);
+            }
+            if (pc->uri != NULL && utils_uri_path_exists (pc->uri)) {
+                if (pc->errormode) previewgui_stop_errormode (pc);
             } else {
-                gchar* sync_file = (active == editor) ? editor->workfile
-                                                      : active->filename;
-                previewgui_refresh (gui->previewgui,
-                        active->sync_to_last_edit ?
-                        &(active->last_edit) : NULL, sync_file);
+                previewgui_start_errormode (pc, "compile_error");
+            }
+        } else {
+            const gchar* display_pdf = has_last_good ? last_good : editor->pdffile;
+            gchar* display_uri = (display_pdf != NULL)
+                                 ? g_strconcat ("file://", display_pdf, NULL)
+                                 : NULL;
+
+            if (display_uri != NULL) {
+                if (!pc->uri || !STR_EQU (pc->uri, display_uri)) {
+                    previewgui_set_pdffile (pc, display_uri);
+                } else {
+                    gchar* sync_file = NULL;
+                    gchar* shadow_file = NULL;
+                    if (active == editor) {
+                        sync_file = editor->workfile;
+                    } else if (editor_buffer_changed (active)) {
+                        shadow_file = latex_get_shadow_path (editor, active->filename);
+                        sync_file = (shadow_file != NULL) ? shadow_file : active->filename;
+                    } else {
+                        sync_file = active->filename;
+                    }
+
+                    previewgui_refresh (gui->previewgui,
+                            active->sync_to_last_edit ?
+                            &(active->last_edit) : NULL, sync_file);
+                    g_free (shadow_file);
+                }
+                g_free (display_uri);
             }
             if (pc->errormode) previewgui_stop_errormode (pc);
         }
+        g_free (last_good);
     }
     return FALSE;
 }
 
 gboolean on_document_error (gpointer data) {
-    previewgui_start_errormode (gui->previewgui, (const gchar*) data);
+    GuPreviewGui* pc = gui->previewgui;
+    previewgui_update_status_label (pc);
+
+    GuEditor* active = gummi_get_active_editor ();
+    GuEditor* compile_editor = tabmanager_get_compile_editor (active);
+    gchar* last_good = latex_get_last_good_pdf (compile_editor);
+    if (!pc->uri && last_good != NULL &&
+        g_file_test (last_good, G_FILE_TEST_IS_REGULAR)) {
+        gchar* uri = g_strconcat ("file://", last_good, NULL);
+        previewgui_set_pdffile (pc, uri);
+        g_free (uri);
+    }
+    g_free (last_good);
+
+    if (pc->uri != NULL && utils_uri_path_exists (pc->uri)) {
+        if (pc->errormode) previewgui_stop_errormode (pc);
+    } else {
+        previewgui_start_errormode (pc, (const gchar*) data);
+    }
     return FALSE;
 }
 
@@ -1035,25 +1172,23 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
 
 void previewgui_refresh (GuPreviewGui* pc, GtkTextIter *sync_to, gchar* tex_file) {
     //L_F_DEBUG;
-    // We lock the mutex to prevent previewing incomplete PDF file, i.e
-    // compiling. Also prevent PDF from changing (compiling) when previewing */
-    if (!g_mutex_trylock (&gummi->motion->compile_mutex)) return;
-
-    // This line is very important, if no pdf exist, preview will fail */
-    if (!pc->uri || !utils_uri_path_exists (pc->uri)) goto unlock;
+    // The preview always reads from the atomically replaced last-good PDF copy,
+    // so it is safe to refresh even while a second compile pass is already running.
+    // This line is very important, if no pdf exist, preview will fail.
+    if (!pc->uri || !utils_uri_path_exists (pc->uri)) return;
 
     // If no document had been loaded successfully before, force call of set_pdffile
     if (pc->doc == NULL) {
         previewgui_set_pdffile (pc, pc->uri);
-        goto unlock;
+        return;
     }
 
     previewgui_cleanup_fds (pc);
 
     pc->doc = poppler_document_new_from_file (pc->uri, NULL, NULL);
 
-    /* release mutex and return when poppler doc is damaged or missing */
-    if (pc->doc == NULL) goto unlock;
+    /* return when poppler doc is damaged or missing */
+    if (pc->doc == NULL) return;
 
     load_document(pc, TRUE);
     update_page_positions(pc);
@@ -1094,9 +1229,6 @@ void previewgui_refresh (GuPreviewGui* pc, GtkTextIter *sync_to, gchar* tex_file
     }
 
     gtk_widget_queue_draw (pc->drawarea);
-
-unlock:
-    g_mutex_unlock (&gummi->motion->compile_mutex);
 }
 
 static const gchar* previewgui_get_pdf_path (GuPreviewGui* pc) {
@@ -1564,12 +1696,14 @@ void previewgui_reset (GuPreviewGui* pc) {
     pc->uri = NULL;
 
     gummi->latex->modified_since_compile = TRUE;
+    motion_reset_compile_state (gummi->motion);
     previewgui_stop_preview (pc);
     motion_do_compile (gummi->motion);
 
     if (config_get_boolean ("Compile", "pause") == FALSE) {
         previewgui_start_preview (pc);
     }
+    previewgui_update_status_label (pc);
 }
 
 void previewgui_clear_cache (GuPreviewGui* pc) {
@@ -1587,6 +1721,9 @@ void previewgui_clear_cache (GuPreviewGui* pc) {
     previewgui_cleanup_fds (pc);
     g_free (pc->uri);
     pc->uri = NULL;
+
+    motion_reset_compile_state (gummi->motion);
+    previewgui_update_status_label (pc);
 
     if (pc->page_label != NULL) {
         gtk_label_set_text (GTK_LABEL (pc->page_label), _("of 0"));
@@ -1676,6 +1813,8 @@ void on_preview_pause_toggled (GtkWidget *widget, void * user) {
         previewgui_stop_preview (gui->previewgui);
     else // untoggled --> RESUME
         previewgui_start_preview (gui->previewgui);
+
+    previewgui_update_status_label (gui->previewgui);
 }
 
 static gboolean focus_active_editor_idle (gpointer user_data) {
@@ -2057,18 +2196,20 @@ gboolean on_button_pressed (GtkWidget* w, GdkEventButton* e, void* user) {
 
                     if (file != NULL) {
                         GuEditor* compile_editor = tabmanager_get_compile_editor (gummi_get_active_editor ());
-                        gchar* resolved = NULL;
+                        gchar* resolved = latex_map_shadow_to_source (compile_editor, file);
 
-                        if (g_path_is_absolute (file)) {
-                            resolved = utils_canonical_path (file);
-                        } else if (compile_editor != NULL && compile_editor->filename != NULL) {
-                            gchar* base_dir = g_path_get_dirname (compile_editor->filename);
-                            gchar* joined = g_build_filename (base_dir, file, NULL);
-                            resolved = utils_canonical_path (joined);
-                            g_free (joined);
-                            g_free (base_dir);
-                        } else {
-                            resolved = utils_canonical_path (file);
+                        if (resolved == NULL) {
+                            if (g_path_is_absolute (file)) {
+                                resolved = utils_canonical_path (file);
+                            } else if (compile_editor != NULL && compile_editor->filename != NULL) {
+                                gchar* base_dir = g_path_get_dirname (compile_editor->filename);
+                                gchar* joined = g_build_filename (base_dir, file, NULL);
+                                resolved = utils_canonical_path (joined);
+                                g_free (joined);
+                                g_free (base_dir);
+                            } else {
+                                resolved = utils_canonical_path (file);
+                            }
                         }
 
                         gint target_pos = tabmanager_find_tab_by_filename (resolved);

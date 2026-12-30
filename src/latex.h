@@ -52,7 +52,13 @@ struct _GuLatex {
 GuLatex* latex_init (void);
 gboolean latex_precompile_check (gchar* editortext);
 gchar* latex_update_workfile (GuEditor* ec);
+gchar* latex_update_workfile_and_shadows (GuEditor* root);
 gboolean latex_update_pdffile (GuLatex* lc, GuEditor* ec);
+gchar* latex_get_last_good_pdf (GuEditor* ec);
+gboolean latex_save_last_good_pdf (GuEditor* ec);
+gchar* latex_get_shadow_dir (GuEditor* root);
+gchar* latex_get_shadow_path (GuEditor* root, const gchar* child_filename);
+gchar* latex_map_shadow_to_source (GuEditor* root, const gchar* path);
 void latex_update_auxfile (GuEditor* ec);
 void latex_export_pdffile (GuLatex* lc, GuEditor* ec, const gchar* path,
         gboolean prompt_overrite);

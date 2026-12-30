@@ -286,6 +286,23 @@ void editor_fileinfo_cleanup (GuEditor* ec) {
     g_remove (auxfile);
     g_remove (logfile);
     g_remove (syncfile);
+    if (ec->pdffile != NULL) {
+        gchar* last_good_pdf = latex_get_last_good_pdf (ec);
+        if (last_good_pdf != NULL) {
+            gchar* last_good_sync = NULL;
+            if (g_str_has_suffix (last_good_pdf, ".pdf")) {
+                gchar* stem = g_strndup (last_good_pdf, strlen (last_good_pdf) - 4);
+                last_good_sync = g_strconcat (stem, ".synctex.gz", NULL);
+                g_free (stem);
+            }
+            g_remove (last_good_pdf);
+            if (last_good_sync != NULL) {
+                g_remove (last_good_sync);
+                g_free (last_good_sync);
+            }
+            g_free (last_good_pdf);
+        }
+    }
     g_remove (ec->fdname);
     g_remove (ec->workfile);
     g_remove (ec->pdffile);

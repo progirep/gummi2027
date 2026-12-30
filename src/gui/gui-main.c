@@ -1105,6 +1105,7 @@ void check_preview_timer (void) {
 
     gtk_text_buffer_set_modified (g_e_buffer, TRUE);
     gummi->latex->modified_since_compile = TRUE;
+    motion_mark_dirty (gummi->motion);
 
     gui_set_filename_display (g_active_tab, TRUE, TRUE);
 

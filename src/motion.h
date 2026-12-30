@@ -44,6 +44,7 @@ struct _GuMotion {
     guint key_press_timer;
     GMutex signal_mutex;
     GMutex compile_mutex;
+    GMutex state_mutex;
     GThread* compile_thread;
     GCond compile_cv;
     pid_t* typesetter_pid;
@@ -51,6 +52,9 @@ struct _GuMotion {
     gboolean keep_running;
     gboolean pause;
     gboolean errormode;
+    gboolean is_compiling;
+    gboolean needs_rebuild;
+    gboolean last_compile_error;
 };
 
 GuMotion* motion_init (void);
@@ -60,6 +64,11 @@ void motion_pause_compile_thread (GuMotion* m);
 void motion_resume_compile_thread (GuMotion* m);
 gboolean motion_do_compile (gpointer user);
 void motion_force_compile (GuMotion *mc);
+void motion_mark_dirty (GuMotion *mc);
+void motion_reset_compile_state (GuMotion *mc);
+void motion_get_compile_state (GuMotion *mc, gboolean* is_compiling,
+                               gboolean* needs_rebuild,
+                               gboolean* last_compile_error);
 gpointer motion_compile_thread (gpointer data);
 gboolean motion_idle_cb (gpointer user);
 void motion_start_timer (GuMotion* mc);

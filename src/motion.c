@@ -67,9 +67,12 @@ GuMotion* motion_init (void) {
     m->key_press_timer = 0;
     g_mutex_init(&m->signal_mutex);
     g_mutex_init(&m->compile_mutex);
+    g_mutex_init(&m->state_mutex);
     g_cond_init(&m->compile_cv);
-    m->keep_running = TRUE;
     m->keep_running = FALSE;
+    m->is_compiling = FALSE;
+    m->needs_rebuild = FALSE;
+    m->last_compile_error = FALSE;
     m->typesetter_pid = &typesetter_pid;
 
     return m;
@@ -156,6 +159,8 @@ gpointer motion_compile_thread (gpointer data) {
     GuEditor* editor = NULL;
     GuLatex* latex = NULL;
     gboolean precompile_ok = FALSE;
+    gboolean compile_ok = FALSE;
+    gboolean rerun = FALSE;
     gchar *editortext;
 
     latex = gummi_get_latex ();
@@ -166,15 +171,11 @@ gpointer motion_compile_thread (gpointer data) {
         g_cond_wait (&mc->compile_cv, &mc->compile_mutex);
         slog (L_DEBUG, "Compile thread awoke.\n");
 
-        if (!(active = gummi_get_active_editor ())) {
-            g_mutex_unlock (&mc->compile_mutex);
-            continue;
-        }
-        editor = tabmanager_get_compile_editor (active);
-        if (!editor) {
-            editor = active;
-        }
         if (!mc->keep_running) {
+            g_mutex_lock (&mc->state_mutex);
+            mc->is_compiling = FALSE;
+            mc->needs_rebuild = FALSE;
+            g_mutex_unlock (&mc->state_mutex);
             g_mutex_unlock (&mc->compile_mutex);
             g_thread_exit (NULL);
         }
@@ -184,19 +185,87 @@ gpointer motion_compile_thread (gpointer data) {
             continue;
         }
 
-        gdk_threads_enter ();
-        editortext = latex_update_workfile (editor);
-        precompile_ok = latex_precompile_check (editortext);
-        g_free (editortext);
-        gdk_threads_leave ();
-
-        if (!precompile_ok) {
-            gdk_threads_add_idle (on_document_error, "document_error");
+        if (!(active = gummi_get_active_editor ())) {
             g_mutex_unlock (&mc->compile_mutex);
             continue;
         }
+        editor = tabmanager_get_compile_editor (active);
+        if (!editor) {
+            editor = active;
+        }
 
-        latex_update_pdffile (latex, editor);
+        g_mutex_lock (&mc->state_mutex);
+        mc->is_compiling = TRUE;
+        mc->needs_rebuild = FALSE;
+        g_mutex_unlock (&mc->state_mutex);
+        previewgui_schedule_status_update ();
+
+        do {
+            rerun = FALSE;
+
+            if (!mc->keep_running) {
+                break;
+            }
+
+            if (mc->pause) {
+                break;
+            }
+
+            gdk_threads_enter ();
+            editortext = latex_update_workfile_and_shadows (editor);
+            precompile_ok = latex_precompile_check (editortext);
+            g_free (editortext);
+            gdk_threads_leave ();
+
+            if (!precompile_ok) {
+                g_mutex_lock (&mc->state_mutex);
+                mc->last_compile_error = TRUE;
+                rerun = mc->needs_rebuild && !mc->pause && mc->keep_running;
+                if (rerun) {
+                    mc->needs_rebuild = FALSE;
+                    mc->is_compiling = TRUE;
+                    latex->modified_since_compile = TRUE;
+                } else {
+                    mc->is_compiling = FALSE;
+                    mc->needs_rebuild = FALSE;
+                }
+                g_mutex_unlock (&mc->state_mutex);
+
+                gdk_threads_add_idle (on_document_error, "document_error");
+                previewgui_schedule_status_update ();
+                continue;
+            }
+
+            compile_ok = latex_update_pdffile (latex, editor);
+            if (compile_ok) {
+                latex_save_last_good_pdf (editor);
+            }
+
+            *mc->typesetter_pid = 0;
+
+            g_mutex_lock (&mc->state_mutex);
+            mc->last_compile_error = !compile_ok;
+            rerun = mc->needs_rebuild && !mc->pause && mc->keep_running;
+            if (rerun) {
+                mc->needs_rebuild = FALSE;
+                mc->is_compiling = TRUE;
+                latex->modified_since_compile = TRUE;
+            } else {
+                mc->is_compiling = FALSE;
+                mc->needs_rebuild = FALSE;
+            }
+            g_mutex_unlock (&mc->state_mutex);
+
+            if (mc->keep_running) {
+                gdk_threads_add_idle (on_document_compiled, editor);
+                previewgui_schedule_status_update ();
+            }
+        } while (rerun);
+
+        g_mutex_lock (&mc->state_mutex);
+        mc->is_compiling = FALSE;
+        mc->needs_rebuild = FALSE;
+        g_mutex_unlock (&mc->state_mutex);
 
         *mc->typesetter_pid = 0;
         g_mutex_unlock (&mc->compile_mutex);
@@ -204,15 +273,61 @@ gpointer motion_compile_thread (gpointer data) {
         if (!mc->keep_running)
             g_thread_exit (NULL);
 
-        gdk_threads_add_idle (on_document_compiled, editor);
+        previewgui_schedule_status_update ();
         continue;
     }
+}
+
+void motion_mark_dirty (GuMotion *mc) {
+    gboolean schedule = FALSE;
+    if (mc == NULL) return;
+
+    g_mutex_lock (&mc->state_mutex);
+    if (mc->is_compiling) {
+        if (!mc->needs_rebuild) {
+            mc->needs_rebuild = TRUE;
+            schedule = TRUE;
+        }
+    }
+    g_mutex_unlock (&mc->state_mutex);
+
+    if (schedule) {
+        previewgui_schedule_status_update ();
+    }
+}
+
+void motion_reset_compile_state (GuMotion *mc) {
+    if (mc == NULL) return;
+
+    g_mutex_lock (&mc->state_mutex);
+    mc->last_compile_error = FALSE;
+    mc->needs_rebuild = FALSE;
+    g_mutex_unlock (&mc->state_mutex);
+
+    previewgui_schedule_status_update ();
+}
+
+void motion_get_compile_state (GuMotion *mc, gboolean* is_compiling,
+                               gboolean* needs_rebuild,
+                               gboolean* last_compile_error) {
+    if (mc == NULL) {
+        if (is_compiling) *is_compiling = FALSE;
+        if (needs_rebuild) *needs_rebuild = FALSE;
+        if (last_compile_error) *last_compile_error = FALSE;
+        return;
+    }
+    g_mutex_lock (&mc->state_mutex);
+    if (is_compiling) *is_compiling = mc->is_compiling;
+    if (needs_rebuild) *needs_rebuild = mc->needs_rebuild;
+    if (last_compile_error) *last_compile_error = mc->last_compile_error;
+    g_mutex_unlock (&mc->state_mutex);
 }
 
 void motion_force_compile (GuMotion *mc) {
     /* sort-of signal to force a compile run after certain actions that
      * don't trigger the regular editor content change signals */
     gummi->latex->modified_since_compile = TRUE;
+    motion_mark_dirty (mc);
     motion_do_compile (mc);
 }
 
