@@ -136,6 +136,8 @@ void editor_destroy (GuEditor* ec) {
     }
 
     editor_fileinfo_cleanup (ec);
+    g_free (ec->rootfile);
+    ec->rootfile = NULL;
     g_free(ec);
 }
 
@@ -696,6 +698,9 @@ void editor_scroll_to_cursor (GuEditor* ec) {
 void editor_scroll_to_line (GuEditor* ec, gint line) {
     if (ec == NULL) {
         return;
+    }
+    if (line < 0) {
+        line = 0;
     }
     GtkTextIter iter;
     gtk_text_buffer_get_iter_at_line(ec_buffer, &iter, line);

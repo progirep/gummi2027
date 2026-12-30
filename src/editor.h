@@ -53,6 +53,7 @@ struct _GuEditor {
     gchar* workfile;
     gchar* bibfile;
     gchar* projfile;
+    gchar* rootfile;
     time_t last_modtime;
 
     /* GUI related members */

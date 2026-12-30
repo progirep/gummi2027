@@ -230,6 +230,227 @@ int latex_remove_auxfile (GuEditor* ec) {
     return res;
 }
 
+static gint remove_dir_contents_recursive (const gchar* dirpath, gboolean remove_self) {
+    GDir* dir = g_dir_open (dirpath, 0, NULL);
+    if (dir == NULL) {
+        return -1;
+    }
+
+    gint removed = 0;
+    const gchar* name = NULL;
+    while ((name = g_dir_read_name (dir)) != NULL) {
+        gchar* child = g_build_filename (dirpath, name, NULL);
+        if (g_file_test (child, G_FILE_TEST_IS_SYMLINK)) {
+            if (g_remove (child) == 0) removed++;
+        } else if (g_file_test (child, G_FILE_TEST_IS_DIR)) {
+            gint sub = remove_dir_contents_recursive (child, TRUE);
+            if (sub > 0) removed += sub;
+        } else {
+            if (g_remove (child) == 0) removed++;
+        }
+        g_free (child);
+    }
+    g_dir_close (dir);
+
+    if (remove_self) {
+        if (g_rmdir (dirpath) == 0) removed++;
+    }
+    return removed;
+}
+
+gint latex_purge_cache (void) {
+    gchar* tmpdir = C_TMPDIR;
+    gint removed = 0;
+
+    if (g_file_test (tmpdir, G_FILE_TEST_IS_DIR)) {
+        removed = remove_dir_contents_recursive (tmpdir, FALSE);
+    } else {
+        g_mkdir_with_parents (tmpdir, DIR_PERMS);
+    }
+
+    g_free (tmpdir);
+    return removed;
+}
+
+static gchar* resolve_latex_include_path (const gchar* raw_target,
+                                          const gchar* main_dir,
+                                          const gchar* current_dir) {
+    gchar* trimmed = g_strdup (raw_target);
+    g_strstrip (trimmed);
+
+    if (trimmed[0] == '\0' || trimmed[0] == '\\') {
+        g_free (trimmed);
+        return NULL;
+    }
+
+    const gchar* base_dirs[2] = { main_dir, current_dir };
+    gchar* found = NULL;
+    gboolean has_tex_ext = g_str_has_suffix (trimmed, ".tex");
+
+    if (g_path_is_absolute (trimmed)) {
+        if (g_file_test (trimmed, G_FILE_TEST_IS_REGULAR)) {
+            found = utils_canonical_path (trimmed);
+        } else if (!has_tex_ext) {
+            gchar* with_ext = g_strconcat (trimmed, ".tex", NULL);
+            if (g_file_test (with_ext, G_FILE_TEST_IS_REGULAR)) {
+                found = utils_canonical_path (with_ext);
+            }
+            g_free (with_ext);
+        }
+    } else {
+        gint i;
+        for (i = 0; i < 2 && found == NULL; i++) {
+            if (base_dirs[i] == NULL) continue;
+            if (i == 1 && STR_EQU (base_dirs[0], base_dirs[1])) continue;
+
+            gchar* candidate = g_build_filename (base_dirs[i], trimmed, NULL);
+            if (g_file_test (candidate, G_FILE_TEST_IS_REGULAR)) {
+                found = utils_canonical_path (candidate);
+            } else if (!has_tex_ext) {
+                gchar* with_ext = g_strconcat (candidate, ".tex", NULL);
+                if (g_file_test (with_ext, G_FILE_TEST_IS_REGULAR)) {
+                    found = utils_canonical_path (with_ext);
+                }
+                g_free (with_ext);
+            }
+            g_free (candidate);
+        }
+    }
+
+    g_free (trimmed);
+    return found;
+}
+
+static gchar* strip_latex_comment (const gchar* line) {
+    const gchar* p = line;
+    while (*p != '\0') {
+        if (*p == '\\' && *(p + 1) != '\0') {
+            p += 2;
+            continue;
+        }
+        if (*p == '%') {
+            return g_strndup (line, p - line);
+        }
+        p++;
+    }
+    return g_strdup (line);
+}
+
+static void collect_included_files_recursive (const gchar* file_path,
+                                              const gchar* main_dir,
+                                              GRegex* regex,
+                                              GHashTable* visited,
+                                              GList** out_list) {
+    gchar* content = NULL;
+    GError* err = NULL;
+
+    if (!g_file_get_contents (file_path, &content, NULL, &err)) {
+        slog (L_WARNING, "Could not read '%s' while scanning includes: %s\n",
+              file_path, err ? err->message : "unknown error");
+        if (err) g_error_free (err);
+        return;
+    }
+
+    gchar* current_dir = g_path_get_dirname (file_path);
+    gchar** lines = g_strsplit (content, "\n", -1);
+    gint i;
+
+    for (i = 0; lines[i] != NULL; i++) {
+        gchar* uncommented = strip_latex_comment (lines[i]);
+        GMatchInfo* match_info = NULL;
+
+        if (g_regex_match (regex, uncommented, 0, &match_info)) {
+            while (g_match_info_matches (match_info)) {
+                gchar* raw_target = g_match_info_fetch (match_info, 1);
+                gchar* resolved = resolve_latex_include_path (raw_target,
+                                                              main_dir,
+                                                              current_dir);
+                g_free (raw_target);
+
+                if (resolved != NULL) {
+                    if (!g_hash_table_contains (visited, resolved)) {
+                        g_hash_table_add (visited, g_strdup (resolved));
+                        *out_list = g_list_append (*out_list, resolved);
+                        collect_included_files_recursive (resolved,
+                                                          main_dir,
+                                                          regex,
+                                                          visited,
+                                                          out_list);
+                    } else {
+                        g_free (resolved);
+                    }
+                }
+                g_match_info_next (match_info, NULL);
+            }
+        }
+
+        if (match_info) g_match_info_free (match_info);
+        g_free (uncommented);
+    }
+
+    g_strfreev (lines);
+    g_free (current_dir);
+    g_free (content);
+}
+
+GList* latex_find_included_files (const gchar* main_file) {
+    GList* includes = NULL;
+    if (main_file == NULL) return NULL;
+
+    gchar* canonical_main = utils_canonical_path (main_file);
+    if (canonical_main == NULL) return NULL;
+
+    GError* err = NULL;
+    GRegex* regex = g_regex_new ("\\\\(?:input|include)\\s*\\{([^}]+)\\}",
+                                 0, 0, &err);
+    if (regex == NULL) {
+        slog (L_ERROR, "g_regex_new (): %s\n", err ? err->message : "error");
+        if (err) g_error_free (err);
+        g_free (canonical_main);
+        return NULL;
+    }
+
+    GHashTable* visited = g_hash_table_new_full (g_str_hash, g_str_equal,
+                                                 g_free, NULL);
+    g_hash_table_add (visited, g_strdup (canonical_main));
+
+    gchar* main_dir = g_path_get_dirname (canonical_main);
+    collect_included_files_recursive (canonical_main, main_dir, regex,
+                                      visited, &includes);
+
+    g_free (main_dir);
+    g_hash_table_destroy (visited);
+    g_regex_unref (regex);
+    g_free (canonical_main);
+
+    return includes;
+}
+
+void latex_ensure_cache_subdir (const gchar* main_file, const gchar* child_file) {
+    if (main_file == NULL || child_file == NULL) return;
+
+    gchar* main_dir = g_path_get_dirname (main_file);
+    gchar* child_dir = g_path_get_dirname (child_file);
+    gchar* main_prefix = g_strdup_printf ("%s%s", main_dir, C_DIRSEP);
+
+    if (g_str_has_prefix (child_dir, main_prefix)) {
+        const gchar* rel_dir = child_dir + strlen (main_prefix);
+        if (rel_dir[0] != '\0') {
+            gchar* tmpdir = C_TMPDIR;
+            gchar* cache_sub = g_build_filename (tmpdir, rel_dir, NULL);
+            if (!g_file_test (cache_sub, G_FILE_TEST_IS_DIR)) {
+                g_mkdir_with_parents (cache_sub, DIR_PERMS);
+            }
+            g_free (cache_sub);
+            g_free (tmpdir);
+        }
+    }
+
+    g_free (main_prefix);
+    g_free (child_dir);
+    g_free (main_dir);
+}
+
 gboolean latex_precompile_check (gchar* editortext) {
     /* both documentclass and documentstyle appear to be valid.
      * http://pangea.stanford.edu/computing/unix/formatting/parts.php

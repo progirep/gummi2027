@@ -129,6 +129,10 @@ static void set_fit_mode (GuPreviewGui* pc, enum GuPreviewFitModes fit_mode);
 
 static gboolean on_page_input_lost_focus (GtkWidget *widget, GdkEvent *event,
                                           gpointer user_data);
+static gboolean focus_active_editor_idle (gpointer user_data);
+static void on_combo_sizes_popup_shown (GObject *object, GParamSpec *pspec,
+                                        gpointer user_data);
+static const gchar* previewgui_get_pdf_path (GuPreviewGui* pc);
 
 static gboolean on_button_pressed (GtkWidget* w, GdkEventButton* e, void* user);
 
@@ -207,6 +211,9 @@ GuPreviewGui* previewgui_init (GtkBuilder * builder) {
             "focus-out-event", G_CALLBACK(on_page_input_lost_focus), p);
     p->combo_sizes_changed_handler = g_signal_connect (p->combo_sizes,
             "changed", G_CALLBACK (on_combo_sizes_changed), p);
+    gtk_widget_set_focus_on_click (GTK_WIDGET (p->combo_sizes), FALSE);
+    g_signal_connect (p->combo_sizes,
+            "notify::popup-shown", G_CALLBACK (on_combo_sizes_popup_shown), p);
     g_signal_connect (p->page_prev,
             "clicked", G_CALLBACK (on_prev_page_clicked), p);
     g_signal_connect (p->page_next,
@@ -538,9 +545,11 @@ gboolean on_document_compiled (gpointer data) {
     GuPreviewGui* pc = gui->previewgui;
     GuEditor* editor = GU_EDITOR(data);
     GuLatex* latex = gummi_get_latex();
+    GuEditor* active = gummi_get_active_editor();
+    GuEditor* active_compile = tabmanager_get_compile_editor(active);
 
-    // Make sure the editor still exists after compile
-    if (editor == gummi_get_active_editor()) {
+    // Make sure the editor still exists and matches the active document root
+    if (active != NULL && editor == active_compile) {
         editor_apply_errortags (editor, latex->errorlines);
         gui_buildlog_set_text (latex->compilelog);
 
@@ -557,9 +566,11 @@ gboolean on_document_compiled (gpointer data) {
                 previewgui_set_pdffile (pc, uri);
                 g_free(uri);
             } else {
+                gchar* sync_file = (active == editor) ? editor->workfile
+                                                      : active->filename;
                 previewgui_refresh (gui->previewgui,
-                        editor->sync_to_last_edit ?
-                        &(editor->last_edit) : NULL, editor->workfile);
+                        active->sync_to_last_edit ?
+                        &(active->last_edit) : NULL, sync_file);
             }
             if (pc->errormode) previewgui_stop_errormode (pc);
         }
@@ -1088,9 +1099,22 @@ unlock:
     g_mutex_unlock (&gummi->motion->compile_mutex);
 }
 
+static const gchar* previewgui_get_pdf_path (GuPreviewGui* pc) {
+    if (pc == NULL || pc->uri == NULL) return NULL;
+    if (g_str_has_prefix (pc->uri, "file://")) {
+        return pc->uri + 7;
+    }
+    return pc->uri;
+}
+
 static gboolean synctex_run_parser(GuPreviewGui* pc, GtkTextIter *sync_to, gchar* tex_file) {
 
     if (sync_to == NULL || tex_file == NULL) {
+        return FALSE;
+    }
+
+    const gchar* pdf_path = previewgui_get_pdf_path (pc);
+    if (pdf_path == NULL) {
         return FALSE;
     }
 
@@ -1099,7 +1123,10 @@ static gboolean synctex_run_parser(GuPreviewGui* pc, GtkTextIter *sync_to, gchar
     gint column = gtk_text_iter_get_line_offset(sync_to);
     slog(L_DEBUG, "Syncing to %s, line %i, column %i\n", tex_file, line, column);
 
-    synctex_scanner_p sync_scanner = synctex_scanner_new_with_output_file(pc->uri, C_TMPDIR, 1);
+    synctex_scanner_p sync_scanner = synctex_scanner_new_with_output_file(pdf_path, C_TMPDIR, 1);
+    if (sync_scanner == NULL) {
+        return FALSE;
+    }
 
     synctex_clear_sync_nodes(pc);
 
@@ -1545,6 +1572,30 @@ void previewgui_reset (GuPreviewGui* pc) {
     }
 }
 
+void previewgui_clear_cache (GuPreviewGui* pc) {
+    if (pc == NULL) return;
+
+    synctex_clear_sync_nodes (pc);
+    previewgui_invalidate_renderings (pc);
+    g_free (pc->pages);
+    pc->pages = NULL;
+    pc->n_pages = 0;
+    pc->current_page = 0;
+    pc->next_page = -1;
+    pc->prev_page = -1;
+
+    previewgui_cleanup_fds (pc);
+    g_free (pc->uri);
+    pc->uri = NULL;
+
+    if (pc->page_label != NULL) {
+        gtk_label_set_text (GTK_LABEL (pc->page_label), _("of 0"));
+    }
+    if (pc->drawarea != NULL) {
+        gtk_widget_queue_draw (pc->drawarea);
+    }
+}
+
 
 void previewgui_cleanup_fds (GuPreviewGui* pc) {
     //L_F_DEBUG;
@@ -1627,9 +1678,28 @@ void on_preview_pause_toggled (GtkWidget *widget, void * user) {
         previewgui_start_preview (gui->previewgui);
 }
 
+static gboolean focus_active_editor_idle (gpointer user_data) {
+    if (g_active_editor != NULL && g_active_editor->view != NULL &&
+        GTK_IS_WIDGET (g_active_editor->view)) {
+        gtk_widget_grab_focus (GTK_WIDGET (g_active_editor->view));
+    }
+    return G_SOURCE_REMOVE;
+}
+
+static void on_combo_sizes_popup_shown (GObject *object, GParamSpec *pspec,
+                                        gpointer user_data) {
+    gboolean shown = FALSE;
+    g_object_get (object, "popup-shown", &shown, NULL);
+    if (!shown) {
+        g_idle_add (focus_active_editor_idle, NULL);
+    }
+}
+
 G_MODULE_EXPORT
 void on_combo_sizes_changed (GtkWidget* widget, void* user) {
     //L_F_DEBUG;
+    if (g_active_tab == NULL) return;
+
     gint new_zoom_mode = gtk_combo_box_get_active (GTK_COMBO_BOX (widget));
 
     switch (new_zoom_mode) {
@@ -1652,6 +1722,8 @@ void on_combo_sizes_changed (GtkWidget* widget, void* user) {
                     gtk_adjustment_get_page_size (gui->previewgui->vadj) / 2);
             break;
         }
+
+    g_idle_add (focus_active_editor_idle, NULL);
 }
 
 static void paint_page (cairo_t *cr, GuPreviewGui* pc, gint page, gint x, gint y) {
@@ -1940,6 +2012,8 @@ static void draw2page (GuPreviewGui* pc, gint dx, gint dy, gint *pp, gint *px, g
             if (*py > pheight) {
                 *py -= pheight;
                 *pp += 1;
+            } else {
+                break;
             }
         }
     } else {
@@ -1963,35 +2037,81 @@ gboolean on_button_pressed (GtkWidget* w, GdkEventButton* e, void* user) {
     gint y;
     draw2page(pc, e->x, e->y, &page, &x, &y);
 
-    if (e->state & GDK_CONTROL_MASK) {
-
+    if (e->button == 1 && (e->state & GDK_CONTROL_MASK)) {
+        const gchar* pdf_path = previewgui_get_pdf_path (pc);
 
         slog(L_DEBUG, "Ctrl-click to %i, %i\n", x, y);
 
-        synctex_scanner_p sync_scanner = synctex_scanner_new_with_output_file(pc->uri, C_TMPDIR, 1);
+        synctex_scanner_p sync_scanner =
+            synctex_scanner_new_with_output_file(pdf_path, C_TMPDIR, 1);
 
-        if(synctex_edit_query(sync_scanner, page+1, x/pc->scale, y/pc->scale)>0) {
-            synctex_node_p node;
-            /*
-             * SyncTeX can return several nodes. It seems best to use the last one, as
-             * this one rarely is below (usually slightly above) the edited line.
-             */
+        if (sync_scanner != NULL) {
+            if (synctex_edit_query(sync_scanner, page+1, x/pc->scale, y/pc->scale) > 0) {
+                synctex_node_p node;
 
-            if ((node = synctex_scanner_next_result(sync_scanner))) {
+                if ((node = synctex_scanner_next_result(sync_scanner))) {
+                    const gchar *file = synctex_scanner_get_name(sync_scanner, synctex_node_tag(node));
+                    gint line = synctex_node_line(node);
 
-                const gchar *file = synctex_scanner_get_name(sync_scanner, synctex_node_tag(node));
-                gint line = synctex_node_line(node);
+                    slog(L_DEBUG, "File \"%s\", Line %i\n", file, line);
 
-                slog(L_DEBUG, "File \"%s\", Line %i\n", file, line);
+                    if (file != NULL) {
+                        GuEditor* compile_editor = tabmanager_get_compile_editor (gummi_get_active_editor ());
+                        gchar* resolved = NULL;
 
-                // FIXME: Go to the editor containing the file "file"!
-                editor_scroll_to_line(gummi_get_active_editor(), line-1);
+                        if (g_path_is_absolute (file)) {
+                            resolved = utils_canonical_path (file);
+                        } else if (compile_editor != NULL && compile_editor->filename != NULL) {
+                            gchar* base_dir = g_path_get_dirname (compile_editor->filename);
+                            gchar* joined = g_build_filename (base_dir, file, NULL);
+                            resolved = utils_canonical_path (joined);
+                            g_free (joined);
+                            g_free (base_dir);
+                        } else {
+                            resolved = utils_canonical_path (file);
+                        }
 
+                        gint target_pos = tabmanager_find_tab_by_filename (resolved);
+                        if (target_pos < 0 && resolved != NULL &&
+                            g_file_test (resolved, G_FILE_TEST_IS_REGULAR)) {
+                            gboolean prev_batch = gummi->tabmanager->loading_batch;
+                            gummi->tabmanager->loading_batch = TRUE;
+                            tabmanager_create_tab (A_LOAD, resolved, NULL);
+                            gummi->tabmanager->loading_batch = prev_batch;
+                            target_pos = tabmanager_find_tab_by_filename (resolved);
+                            if (target_pos >= 0 && compile_editor != NULL &&
+                                compile_editor->filename != NULL) {
+                                GuTabContext* new_tc =
+                                    GU_TAB_CONTEXT (g_list_nth_data (g_tabs, target_pos));
+                                if (new_tc != NULL && new_tc->editor != NULL) {
+                                    g_free (new_tc->editor->rootfile);
+                                    new_tc->editor->rootfile =
+                                        utils_canonical_path (compile_editor->filename);
+                                }
+                            }
+                        }
+
+                        if (target_pos >= 0) {
+                            tabmanagergui_set_current_page (target_pos);
+                            tabmanager_set_active_tab (target_pos);
+                            GuEditor* target_editor = gummi_get_active_editor ();
+                            editor_scroll_to_line (target_editor, line - 1);
+                            if (target_editor != NULL && target_editor->view != NULL) {
+                                gtk_widget_grab_focus (GTK_WIDGET (target_editor->view));
+                            }
+                        } else {
+                            editor_scroll_to_line (gummi_get_active_editor (), line - 1);
+                        }
+
+                        g_free (resolved);
+                    } else {
+                        editor_scroll_to_line (gummi_get_active_editor (), line - 1);
+                    }
+                }
             }
+
+            synctex_scanner_free(sync_scanner);
         }
-
-        synctex_scanner_free(sync_scanner);
-
     }
 
     pc->prev_x = e->x;

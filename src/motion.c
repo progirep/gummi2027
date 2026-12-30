@@ -152,6 +152,7 @@ ret:
 gpointer motion_compile_thread (gpointer data) {
     L_F_DEBUG;
     GuMotion* mc = GU_MOTION (data);
+    GuEditor* active = NULL;
     GuEditor* editor = NULL;
     GuLatex* latex = NULL;
     gboolean precompile_ok = FALSE;
@@ -165,9 +166,13 @@ gpointer motion_compile_thread (gpointer data) {
         g_cond_wait (&mc->compile_cv, &mc->compile_mutex);
         slog (L_DEBUG, "Compile thread awoke.\n");
 
-        if (!(editor = gummi_get_active_editor ())) {
+        if (!(active = gummi_get_active_editor ())) {
             g_mutex_unlock (&mc->compile_mutex);
             continue;
+        }
+        editor = tabmanager_get_compile_editor (active);
+        if (!editor) {
+            editor = active;
         }
         if (!mc->keep_running) {
             g_mutex_unlock (&mc->compile_mutex);

@@ -138,7 +138,7 @@ static const gchar* get_infodetails (int id) {
         "The selected compilation program could not be located.\n"
         "Please restore the program or select an alternative\n"
         "typesetter command from the Preferences menu. The\n"
-        "live preview function will not resume until Gummi\n"
+        "live preview function will not resume until Gummi2027\n"
         "is restarted.\n");
         case 4: return ("");
         default: return "This should not have happened, bug!";

@@ -62,6 +62,9 @@ gboolean latex_typesetter_active (gchar* typesetter);
 gboolean latex_method_active (gchar* method);
 gboolean latex_run_makeindex (GuEditor* ec);
 int latex_remove_auxfile (GuEditor* ec);
+gint latex_purge_cache (void);
+GList* latex_find_included_files (const gchar* main_file);
+void latex_ensure_cache_subdir (const gchar* main_file, const gchar* child_file);
 
 gboolean latex_can_synctex (void);
 gboolean latex_use_synctex (void);

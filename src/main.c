@@ -76,7 +76,7 @@ int main (int argc, char *argv[]) {
     if (error) g_error("%s\n", error->message);
 
     if (showversion) {
-        printf("Gummi %s\n", C_PACKAGE_VERSION);
+        printf("Gummi2027 %s\n", C_PACKAGE_VERSION);
         return 0;
     }
 

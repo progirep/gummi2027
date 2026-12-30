@@ -52,6 +52,7 @@ struct _GuTabmanager {
     GuEditor* active_editor;
     GuTabContext* active_tab;
     GList* tabs;
+    gboolean loading_batch;
 };
 
 GuTabmanager* tabmanager_init (void);
@@ -69,6 +70,8 @@ void tabmanager_create_tab (OpenAct act, const gchar* filename, gchar* opt);
 void tabmanager_update_tab (const gchar* filename);
 gboolean tabmanager_has_tabs ();
 gboolean tabmanager_check_exists (const gchar* filename);
+gint tabmanager_find_tab_by_filename (const gchar* filename);
+GuEditor* tabmanager_get_compile_editor (GuEditor* editor);
 
 void tabmanager_set_content (OpenAct act, const gchar* filename, gchar* opt);
 

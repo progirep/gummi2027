@@ -173,6 +173,7 @@ void previewgui_scroll_to_xy (GuPreviewGui* pc, gdouble x, gdouble y);
 void previewgui_save_position (GuPreviewGui* pc);
 void previewgui_restore_position (GuPreviewGui* pc);
 void previewgui_reset (GuPreviewGui* pc);
+void previewgui_clear_cache (GuPreviewGui* pc);
 void previewgui_cleanup_fds (GuPreviewGui* pc);
 void previewgui_start_preview (GuPreviewGui* pc);
 void previewgui_drawarea_resize (GuPreviewGui* pc);

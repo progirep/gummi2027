@@ -105,7 +105,8 @@ typedef enum _GuFilterType {
     TYPE_PDF,
     TYPE_IMAGE,
     TYPE_BIBLIO,
-    TYPE_PROJECT
+    TYPE_PROJECT,
+    TYPE_LATEX_MAIN
 } GuFilterType;
 
 /* Main GUI */
@@ -120,6 +121,7 @@ void gui_set_window_title (const gchar* filename, const gchar* text);
 
 
 void gui_open_file (const gchar* filename);
+void gui_open_main_file (const gchar* filename);
 void gui_save_file (GuTabContext* tab, gboolean saveas);
 void gui_set_hastabs_sensitive (gboolean enable);
 

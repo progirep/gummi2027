@@ -111,7 +111,7 @@ GummiGui* gui_init (GtkBuilder* builder) {
     g->menu_rightpane =
         GTK_CHECK_MENU_ITEM (gtk_builder_get_object (builder, "menu_rightpane"));
     g->statusid =
-        gtk_statusbar_get_context_id (GTK_STATUSBAR (g->statusbar), "Gummi");
+        gtk_statusbar_get_context_id (GTK_STATUSBAR (g->statusbar), "Gummi2027");
     g->recent[0] =
         GTK_MENU_ITEM (gtk_builder_get_object (builder, "menu_recent1"));
     g->recent[1] =
@@ -282,19 +282,29 @@ void on_menu_autosync_toggled (GtkCheckMenuItem *menu_autosync, void* user) {
 G_MODULE_EXPORT
 void on_tab_notebook_switch_page (GtkNotebook *notebook, GtkWidget *nbpage, int pagenr, void *data) {
     slog (L_DEBUG, "Switched to environment at page %d\n", pagenr);
-    /* Kill typesetter command */
-    motion_kill_typesetter(gummi->motion);
+    GuEditor* prev_compile = tabmanager_get_compile_editor (g_active_editor);
 
     /* set the active tab/editor pointers */
     tabmanager_set_active_tab (pagenr);
 
+    GuEditor* new_compile = tabmanager_get_compile_editor (g_active_editor);
+
     /* update the title of the mainwindow */
     gui_set_filename_display (g_active_tab, TRUE, FALSE);
 
-    /* clear the build log output window */
-    gui_buildlog_set_text ("");
+    if (gummi->tabmanager->loading_batch) {
+        return;
+    }
 
-    previewgui_reset (gui->previewgui);
+    if (new_compile != prev_compile || !gui->previewgui->uri) {
+        /* Kill typesetter command */
+        motion_kill_typesetter(gummi->motion);
+
+        /* clear the build log output window */
+        gui_buildlog_set_text ("");
+
+        previewgui_reset (gui->previewgui);
+    }
 }
 
 G_MODULE_EXPORT
@@ -384,6 +394,91 @@ void gui_open_file (const gchar* filename) {
 	}
 }
 
+void gui_open_main_file (const gchar* filename) {
+    if (!g_file_test (filename, G_FILE_TEST_EXISTS)) {
+        slog (L_G_ERROR, "Failed to open main file '%s': No such file or "
+                "directory\n", filename);
+        return;
+    }
+
+    gchar* main_path = utils_canonical_path (filename);
+    if (main_path == NULL) {
+        return;
+    }
+
+    gboolean prev_batch = gummi->tabmanager->loading_batch;
+    gummi->tabmanager->loading_batch = TRUE;
+
+    gint main_pos = tabmanager_find_tab_by_filename (main_path);
+    if (main_pos >= 0) {
+        tabmanagergui_set_current_page (main_pos);
+        tabmanager_set_active_tab (main_pos);
+    } else {
+        tabmanager_create_tab (A_LOAD, main_path, NULL);
+        main_pos = tabmanager_find_tab_by_filename (main_path);
+    }
+
+    GuTabContext* main_tab = GU_TAB_CONTEXT (g_list_nth_data (g_tabs, main_pos));
+    if (main_tab != NULL && main_tab->editor != NULL) {
+        g_free (main_tab->editor->rootfile);
+        main_tab->editor->rootfile = g_strdup (main_path);
+        tablabel_set_bold_text (main_tab->page);
+    }
+
+    GList* includes = latex_find_included_files (main_path);
+    gint opened_count = 0;
+    GList* it;
+    for (it = includes; it != NULL; it = it->next) {
+        const gchar* child_path = (const gchar*)it->data;
+        latex_ensure_cache_subdir (main_path, child_path);
+
+        gint child_pos = tabmanager_find_tab_by_filename (child_path);
+        if (child_pos < 0) {
+            tabmanager_create_tab (A_LOAD, child_path, NULL);
+            child_pos = tabmanager_find_tab_by_filename (child_path);
+            opened_count++;
+        }
+
+        if (child_pos >= 0) {
+            GuTabContext* child_tab = GU_TAB_CONTEXT (g_list_nth_data (g_tabs, child_pos));
+            if (child_tab != NULL && child_tab->editor != NULL) {
+                g_free (child_tab->editor->rootfile);
+                child_tab->editor->rootfile = g_strdup (main_path);
+            }
+        }
+    }
+    g_list_free_full (includes, g_free);
+
+    if (!gtk_widget_get_sensitive (GTK_WIDGET (gui->rightpane))) {
+        gui_set_hastabs_sensitive (TRUE);
+    }
+
+    main_pos = tabmanager_find_tab_by_filename (main_path);
+    if (main_pos >= 0) {
+        tabmanagergui_set_current_page (main_pos);
+        tabmanager_set_active_tab (main_pos);
+        gui_set_filename_display (g_active_tab, TRUE, TRUE);
+    }
+
+    gummi->tabmanager->loading_batch = prev_batch;
+
+    if (!prev_batch) {
+        previewgui_reset (gui->previewgui);
+    }
+
+    if (g_active_editor && g_active_editor->view) {
+        gtk_widget_grab_focus (GTK_WIDGET (g_active_editor->view));
+    }
+
+    gchar* main_base = g_path_get_basename (main_path);
+    gchar* msg = g_strdup_printf (_("Opened main file '%s' (%d included file(s) opened)"),
+                                  main_base, opened_count);
+    statusbar_set_message (msg);
+    g_free (msg);
+    g_free (main_base);
+    g_free (main_path);
+}
+
 void gui_save_file (GuTabContext* tab, gboolean saveas) {
     gboolean new = FALSE;
     gchar* filename = NULL;
@@ -451,6 +546,10 @@ void gui_save_file (GuTabContext* tab, gboolean saveas) {
     // Resets modtime
     stat(filename, &attr);
     tab->editor->last_modtime = attr.st_mtime;
+
+    if (tab->editor->rootfile != NULL) {
+        motion_force_compile (gummi->motion);
+    }
 
 cleanup:
     if (new) g_free (filename);
@@ -783,7 +882,8 @@ gchar* get_open_filename (GuFilterType type) {
         "shouldn't happen",
         _("Select an image to insert"),
         _("Select bibliography file"),
-        _("Select project file")
+        _("Select project file"),
+        _("Open LaTeX main document")
     };
 
     chooser = GTK_FILE_CHOOSER (gtk_file_chooser_dialog_new (
@@ -874,6 +974,7 @@ void file_dialog_set_filter (GtkFileChooser* dialog, GuFilterType type) {
     switch (type) {
         case TYPE_LATEX:
         case TYPE_LATEX_SAVEAS:
+        case TYPE_LATEX_MAIN:
             gtk_file_filter_set_name (filter, _("LaTeX files"));
             gtk_file_filter_add_pattern (filter, "*.tex");
             gtk_file_chooser_add_filter (dialog, filter);
@@ -912,7 +1013,7 @@ void file_dialog_set_filter (GtkFileChooser* dialog, GuFilterType type) {
             gtk_file_chooser_set_filter (dialog, filter);
             break;
         case TYPE_PROJECT:
-            gtk_file_filter_set_name (filter, _("Gummi project files"));
+            gtk_file_filter_set_name (filter, _("Gummi2027 project files"));
             gtk_file_filter_add_pattern (filter, "*.gummi");
             gtk_file_chooser_add_filter (dialog, filter);
             gtk_file_chooser_set_filter (dialog, filter);

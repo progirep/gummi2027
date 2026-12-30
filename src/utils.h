@@ -153,6 +153,14 @@ Tuple2 utils_popen_r (const gchar* cmd, const gchar* chdir);
 gchar* utils_path_to_relative (const gchar* root, const gchar* target);
 
 /**
+ * utils_canonical_path:
+ *
+ * Returns: A newly allocated canonical absolute path (resolving symlinks and
+ * relative segments when the path exists), or NULL if path is NULL.
+ */
+gchar* utils_canonical_path (const gchar* path);
+
+/**
  * utils_subinstr:
  *
  * Returns: A gboolean that states whether or the string in the first

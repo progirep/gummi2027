@@ -488,3 +488,18 @@ slist* slist_remove (slist* head, slist* node) {
     }
     return head;
 }
+
+gchar* utils_canonical_path (const gchar* path) {
+    if (path == NULL) return NULL;
+
+#ifndef WIN32
+    char* resolved = realpath (path, NULL);
+    if (resolved != NULL) {
+        gchar* result = g_strdup (resolved);
+        free (resolved);
+        return result;
+    }
+#endif
+
+    return g_canonicalize_filename (path, NULL);
+}

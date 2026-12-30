@@ -101,6 +101,20 @@ void on_menu_open_activate (GtkWidget *widget, void* user) {
 }
 
 G_MODULE_EXPORT
+void on_menu_open_main_activate (GtkWidget *widget, void* user) {
+    gchar *filename = NULL;
+
+    if ((filename = get_open_filename (TYPE_LATEX_MAIN))) {
+        gui_open_main_file (filename);
+    }
+    g_free (filename);
+
+    if (g_active_editor) {
+        gtk_widget_grab_focus (GTK_WIDGET (g_active_editor->view));
+    }
+}
+
+G_MODULE_EXPORT
 void on_menu_save_activate (GtkWidget *widget, void* user) {
     gui_save_file (g_active_tab, FALSE);
 }
@@ -218,7 +232,7 @@ gboolean on_menu_quit_activate (void) {
                     (gummi->tabmanager->tabs, i))->editor);
 
     printf ("   ___ \n"
-            "  {o,o}    Thanks for using Gummi!\n"
+            "  {o,o}    Thanks for using Gummi2027!\n"
             "  |)__)    I welcome your feedback at:\n"
             "  -\"-\"-    https://github.com/alexandervdm/gummi\n\n");
     return FALSE;
@@ -386,6 +400,27 @@ void on_menu_cleanup_activate (GtkWidget *widget, void *user) {
     }
     else {
         statusbar_set_message (_("Error removing build files.."));
+    }
+}
+
+G_MODULE_EXPORT
+void on_menu_purgecache_activate (GtkWidget *widget, void *user) {
+    motion_kill_typesetter (gummi->motion);
+    g_mutex_lock (&gummi->motion->compile_mutex);
+    gint removed = latex_purge_cache ();
+    g_mutex_unlock (&gummi->motion->compile_mutex);
+
+    previewgui_clear_cache (gui->previewgui);
+
+    if (removed > 0) {
+        gchar* msg = g_strdup_printf (_("Cache purged (%d item(s) removed)."),
+                                      removed);
+        statusbar_set_message (msg);
+        g_free (msg);
+    } else if (removed == 0) {
+        statusbar_set_message (_("Cache is already empty."));
+    } else {
+        statusbar_set_message (_("Error purging cache.."));
     }
 }
 

@@ -41,6 +41,7 @@ GuTabmanager* tabmanager_init (void) {
     tm->tabs = NULL;
     tm->active_editor = NULL;
     tm->active_tab = NULL;
+    tm->loading_batch = FALSE;
 
     return tm;
 }
@@ -140,7 +141,9 @@ void tabmanager_create_tab (OpenAct act, const gchar* filename, gchar* opt) {
     gui_set_filename_display (g_active_tab, TRUE, TRUE);
     add_to_recent_list (editor->filename);
 
-    previewgui_reset (gui->previewgui);
+    if (!gummi->tabmanager->loading_batch) {
+        previewgui_reset (gui->previewgui);
+    }
 }
 
 void tabmanager_set_content (OpenAct act, const gchar* filename, gchar* opt) {
@@ -190,17 +193,58 @@ gboolean tabmanager_has_tabs () {
     return TRUE;
 }
 
-gboolean tabmanager_check_exists (const gchar* filename) {
-    GList *editors;
-    GuEditor* ec;
-    gint ectotal, i;
+gint tabmanager_find_tab_by_filename (const gchar* filename) {
+    if (filename == NULL) return -1;
 
-    editors = gummi_get_all_editors ();
-    ectotal = g_list_length (editors);
+    gchar* target = utils_canonical_path (filename);
+    if (target == NULL) return -1;
 
-    for (i=0; i<ectotal; i++) {
-        ec = g_list_nth_data (editors, i);
-        if (STR_EQU (ec->filename, filename)) return TRUE;
+    GList* tabs = g_tabs;
+    gint index = 0;
+    while (tabs != NULL) {
+        GuEditor* ec = GU_TAB_CONTEXT (tabs->data)->editor;
+        if (ec != NULL) {
+            if (ec->filename != NULL) {
+                gchar* ec_canon = utils_canonical_path (ec->filename);
+                gboolean match = STR_EQU (ec_canon, target);
+                g_free (ec_canon);
+                if (match) {
+                    g_free (target);
+                    return index;
+                }
+            }
+            if (ec->workfile != NULL) {
+                gchar* wf_canon = utils_canonical_path (ec->workfile);
+                gboolean match = STR_EQU (wf_canon, target);
+                g_free (wf_canon);
+                if (match) {
+                    g_free (target);
+                    return index;
+                }
+            }
+        }
+        tabs = tabs->next;
+        index++;
     }
-    return FALSE;
+
+    g_free (target);
+    return -1;
+}
+
+GuEditor* tabmanager_get_compile_editor (GuEditor* editor) {
+    if (editor == NULL) return NULL;
+    if (editor->rootfile == NULL) return editor;
+
+    gint pos = tabmanager_find_tab_by_filename (editor->rootfile);
+    if (pos >= 0) {
+        GuTabContext* tc = GU_TAB_CONTEXT (g_list_nth_data (g_tabs, pos));
+        if (tc != NULL && tc->editor != NULL) {
+            return tc->editor;
+        }
+    }
+    return editor;
+}
+
+gboolean tabmanager_check_exists (const gchar* filename) {
+    return (tabmanager_find_tab_by_filename (filename) >= 0);
 }
