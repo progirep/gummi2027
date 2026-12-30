@@ -156,7 +156,7 @@ int main (int argc, char *argv[]) {
                               "No such file or directory\n", argv[i]);
                 exit(1);
             }
-            tabmanager_create_tab (A_LOAD, argv[i], NULL);
+            gui_open_main_file (argv[i]);
         }
     }
 

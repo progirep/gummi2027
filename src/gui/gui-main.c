@@ -418,14 +418,17 @@ void gui_open_main_file (const gchar* filename) {
         main_pos = tabmanager_find_tab_by_filename (main_path);
     }
 
+    GList* includes = latex_find_included_files (main_path);
+
     GuTabContext* main_tab = GU_TAB_CONTEXT (g_list_nth_data (g_tabs, main_pos));
     if (main_tab != NULL && main_tab->editor != NULL) {
         g_free (main_tab->editor->rootfile);
         main_tab->editor->rootfile = g_strdup (main_path);
-        tablabel_set_bold_text (main_tab->page);
+        if (includes != NULL) {
+            tablabel_set_bold_text (main_tab->page);
+        }
     }
 
-    GList* includes = latex_find_included_files (main_path);
     gint opened_count = 0;
     GList* it;
     for (it = includes; it != NULL; it = it->next) {
@@ -470,12 +473,14 @@ void gui_open_main_file (const gchar* filename) {
         gtk_widget_grab_focus (GTK_WIDGET (g_active_editor->view));
     }
 
-    gchar* main_base = g_path_get_basename (main_path);
-    gchar* msg = g_strdup_printf (_("Opened main file '%s' (%d included file(s) opened)"),
-                                  main_base, opened_count);
-    statusbar_set_message (msg);
-    g_free (msg);
-    g_free (main_base);
+    if (opened_count > 0) {
+        gchar* main_base = g_path_get_basename (main_path);
+        gchar* msg = g_strdup_printf (_("Opened main file '%s' (%d included file(s) opened)"),
+                                      main_base, opened_count);
+        statusbar_set_message (msg);
+        g_free (msg);
+        g_free (main_base);
+    }
     g_free (main_path);
 }
 

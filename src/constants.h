@@ -36,7 +36,10 @@
 #define C_PACKAGE "gummi"
 #define C_PACKAGE_NAME "Gummi2027"
 #define C_PACKAGE_VERSION "2027.1"
-#define C_PACKAGE_COMMENTS "Simple LaTeX Editor for GTK+"
+#define C_PACKAGE_COMMENTS \
+    "Simple LaTeX Editor for GTK+\n\n" \
+    "Modification of the original Gummi tool made with Google Antigravity.\n" \
+    "Modification started by Ruediger Ehlers."
 #define C_PACKAGE_COPYRIGHT "Copyright \xc2\xa9 2009\n\n"\
                             "Alexander van der Meij\n"\
                             "Wei-Ning Huang\n"\
