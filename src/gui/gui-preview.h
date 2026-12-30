@@ -37,6 +37,7 @@
 #define DOCUMENT_MARGIN (PAGE_MARGIN/2)
 #define PAGE_SHADOW_WIDTH 4
 #define PAGE_SHADOW_OFFSET 4
+#define CROP_MARGIN_PX 16
 
 #define ASCROLL_STEPS 25
 #define ASCROLL_CONST_C (1.5)
@@ -69,6 +70,7 @@ struct _LayeredRectangle {
 enum GuPreviewFitModes {
     FIT_BOTH = 0,       // Best Fit
     FIT_WIDTH,          // Fit Page Width
+    FIT_CROP,           // Crop margins (16px on each side, fit width per page)
     FIT_NUMERIC         // 50,85,100 .. 400 %
 };
 
@@ -81,6 +83,13 @@ struct _GuPreviewPage {
 
     double height;
     double width;
+
+    gboolean crop_valid;
+    double crop_x0;
+    double crop_y0;
+    double crop_x1;
+    double crop_y1;
+    double crop_scale;
 
     LayeredRectangle inner; // Position of the page itself
     LayeredRectangle outer; // Position of the page + border & shadow

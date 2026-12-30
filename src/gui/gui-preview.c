@@ -70,6 +70,7 @@
 enum {
     ZOOM_FIT_BOTH = 0,
     ZOOM_FIT_WIDTH,
+    ZOOM_CROP_MARGINS,
     ZOOM_50,
     ZOOM_70,
     ZOOM_85,
@@ -82,7 +83,7 @@ enum {
     N_ZOOM_SIZES
 };
 
-static gfloat list_sizes[] = {-1, -1, 0.50, 0.70, 0.85, 1.0, 1.25, 1.5, 2.0,
+static gfloat list_sizes[] = {-1, -1, -1, 0.50, 0.70, 0.85, 1.0, 1.25, 1.5, 2.0,
                               3.0, 4.0};
 
 extern Gummi* gummi;
@@ -118,6 +119,16 @@ inline static gboolean is_hscrollbar_visible (GuPreviewGui* pc);
 // Functions for simpler accessing of the array and struct data
 inline static gdouble get_page_height (GuPreviewGui* pc, int page);
 inline static gdouble get_page_width (GuPreviewGui* pc, int page);
+inline static gboolean is_crop_mode (GuPreviewGui* pc);
+static gdouble get_page_scale (GuPreviewGui* pc, int page);
+static gdouble get_disp_page_width (GuPreviewGui* pc, int page);
+static gdouble get_disp_page_height (GuPreviewGui* pc, int page);
+static gdouble get_page_origin_x (GuPreviewGui* pc, int page);
+static gdouble get_page_origin_y (GuPreviewGui* pc, int page);
+static gdouble get_page_margin_pad (GuPreviewGui* pc);
+static void ensure_all_crop_boxes (GuPreviewGui* pc);
+static gboolean update_crop_scales (GuPreviewGui* pc);
+static void previewgui_invalidate_renderings (GuPreviewGui* pc);
 
 inline static gint get_document_margin (GuPreviewGui* pc);
 inline static gint get_page_margin (GuPreviewGui* pc);
@@ -419,7 +430,18 @@ static gboolean previewgui_animated_scroll_step(gpointer data) {
 
 static void update_fit_scale(GuPreviewGui* pc) {
 
-    if (g_active_tab->fit_mode == FIT_NUMERIC) {
+    if (g_active_tab == NULL || g_active_tab->fit_mode == FIT_NUMERIC) {
+        return;
+    }
+    if (g_active_tab->fit_mode == FIT_CROP) {
+        ensure_all_crop_boxes (pc);
+        if (update_crop_scales (pc)) {
+            previewgui_invalidate_renderings (pc);
+            update_scaled_size (pc);
+            update_page_positions (pc);
+            update_drawarea_size (pc);
+            gtk_widget_queue_draw (pc->drawarea);
+        }
         return;
     }
     //L_F_DEBUG;
@@ -543,7 +565,7 @@ static gint page_offset_x (GuPreviewGui* pc, gint page, gdouble x) {
         return 0;
     }
 
-    return x + (pc->width_scaled - get_page_width(pc, page)*pc->scale) / 2;
+    return x + (pc->width_scaled - get_disp_page_width(pc, page)) / 2;
 }
 
 static gint page_offset_y (GuPreviewGui* pc, gint page, gdouble y) {
@@ -773,10 +795,10 @@ static void update_page_positions(GuPreviewGui* pc) {
 
         for (i=0; i<pc->n_pages; i++) {
             page_inner(pc, i).y = y;
-            page_inner(pc, i).width = get_page_width(pc, i)*pc->scale;
+            page_inner(pc, i).width = get_disp_page_width(pc, i);
             page_inner(pc, i).x = MAX((fov.width - page_inner(pc, i).width)/2,
                                        get_document_margin(pc));
-            page_inner(pc, i).height = get_page_height(pc, i)*pc->scale;
+            page_inner(pc, i).height = get_disp_page_height(pc, i);
             page_inner(pc, i).layer = 0;
 
             y += page_inner(pc, i).height + get_page_margin(pc);
@@ -794,8 +816,8 @@ static void update_page_positions(GuPreviewGui* pc) {
     } else {
 
         for (i=0; i<pc->n_pages; i++) {
-            page_inner(pc, i).height = get_page_height(pc, i)*pc->scale;
-            page_inner(pc, i).width = get_page_width(pc, i)*pc->scale;
+            page_inner(pc, i).height = get_disp_page_height(pc, i);
+            page_inner(pc, i).width = get_disp_page_width(pc, i);
             page_inner(pc, i).y = MAX((fov.height - page_inner(pc, i).height)/2,
                                        get_document_margin(pc));
             page_inner(pc, i).x = MAX((fov.width - page_inner(pc, i).width)/2,
@@ -856,7 +878,7 @@ static void update_current_page(GuPreviewGui* pc) {
 
     gint page;
     for (page=0; page < pc->n_pages; page++) {
-        offset_y += get_page_height(pc, page)*pc->scale + get_page_margin(pc);
+        offset_y += get_disp_page_height(pc, page) + get_page_margin(pc);
         if (offset_y >= view_start_y) {
             break;
         }
@@ -884,6 +906,187 @@ inline static gdouble get_page_width(GuPreviewGui* pc, int page) {
         return -1;
     }
     return (pc->pages + page)->width;
+}
+
+inline static gboolean is_crop_mode (GuPreviewGui* pc) {
+    return (g_active_tab != NULL && g_active_tab->fit_mode == FIT_CROP);
+}
+
+static gdouble get_page_scale (GuPreviewGui* pc, int page) {
+    if (is_crop_mode (pc) && page >= 0 && page < pc->n_pages &&
+        pc->pages[page].crop_valid && pc->pages[page].crop_scale > 0.0) {
+        return pc->pages[page].crop_scale;
+    }
+    return pc->scale;
+}
+
+static gdouble get_disp_page_width (GuPreviewGui* pc, int page) {
+    if (page < 0 || page >= pc->n_pages) {
+        return -1;
+    }
+    GuPreviewPage* p = pc->pages + page;
+    if (is_crop_mode (pc) && p->crop_valid && p->crop_scale > 0.0) {
+        return (p->crop_x1 - p->crop_x0) * p->crop_scale + 2 * CROP_MARGIN_PX;
+    }
+    return p->width * pc->scale;
+}
+
+static gdouble get_disp_page_height (GuPreviewGui* pc, int page) {
+    if (page < 0 || page >= pc->n_pages) {
+        return -1;
+    }
+    GuPreviewPage* p = pc->pages + page;
+    if (is_crop_mode (pc) && p->crop_valid && p->crop_scale > 0.0) {
+        return (p->crop_y1 - p->crop_y0) * p->crop_scale + 2 * CROP_MARGIN_PX;
+    }
+    return p->height * pc->scale;
+}
+
+static gdouble get_page_origin_x (GuPreviewGui* pc, int page) {
+    if (is_crop_mode (pc) && page >= 0 && page < pc->n_pages &&
+        pc->pages[page].crop_valid) {
+        return pc->pages[page].crop_x0;
+    }
+    return 0.0;
+}
+
+static gdouble get_page_origin_y (GuPreviewGui* pc, int page) {
+    if (is_crop_mode (pc) && page >= 0 && page < pc->n_pages &&
+        pc->pages[page].crop_valid) {
+        return pc->pages[page].crop_y0;
+    }
+    return 0.0;
+}
+
+static gdouble get_page_margin_pad (GuPreviewGui* pc) {
+    return is_crop_mode (pc) ? CROP_MARGIN_PX : 0.0;
+}
+
+static void compute_page_crop_box (PopplerPage* ppage, GuPreviewPage* page) {
+    if (ppage == NULL || page == NULL || page->width <= 0 || page->height <= 0) {
+        return;
+    }
+
+    gdouble max_dim = MAX (page->width, page->height);
+    gdouble scan_scale = 1.0;
+    if (max_dim > 1200.0) {
+        scan_scale = 1200.0 / max_dim;
+    }
+    if (scan_scale < 0.25) {
+        scan_scale = 0.25;
+    }
+
+    gint sw = MAX (1, (gint)ceil (page->width * scan_scale));
+    gint sh = MAX (1, (gint)ceil (page->height * scan_scale));
+
+    cairo_surface_t* surf = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, sw, sh);
+    cairo_t* cr = cairo_create (surf);
+    cairo_set_source_rgb (cr, 1.0, 1.0, 1.0);
+    cairo_paint (cr);
+    cairo_scale (cr, scan_scale, scan_scale);
+    poppler_page_render (ppage, cr);
+    cairo_destroy (cr);
+    cairo_surface_flush (surf);
+
+    const unsigned char* data = cairo_image_surface_get_data (surf);
+    gint stride = cairo_image_surface_get_stride (surf);
+
+    gint min_x = sw, min_y = sh, max_x = -1, max_y = -1;
+    gint y, x;
+    for (y = 0; y < sh; y++) {
+        const guint32* row = (const guint32*)(data + y * stride);
+        for (x = 0; x < sw; x++) {
+            guint32 pix = row[x];
+            guint8 r = (pix >> 16) & 0xff;
+            guint8 g = (pix >> 8) & 0xff;
+            guint8 b = pix & 0xff;
+            if (r < 250 || g < 250 || b < 250) {
+                if (x < min_x) min_x = x;
+                if (x > max_x) max_x = x;
+                if (y < min_y) min_y = y;
+                if (y > max_y) max_y = y;
+            }
+        }
+    }
+
+    cairo_surface_destroy (surf);
+
+    if (max_x < min_x || max_y < min_y) {
+        /* Blank page: keep full page bounds */
+        page->crop_x0 = 0.0;
+        page->crop_y0 = 0.0;
+        page->crop_x1 = page->width;
+        page->crop_y1 = page->height;
+    } else {
+        page->crop_x0 = MAX (0.0, (gdouble)min_x / scan_scale);
+        page->crop_y0 = MAX (0.0, (gdouble)min_y / scan_scale);
+        page->crop_x1 = MIN (page->width, (gdouble)(max_x + 1) / scan_scale);
+        page->crop_y1 = MIN (page->height, (gdouble)(max_y + 1) / scan_scale);
+        if (page->crop_x1 - page->crop_x0 < 1.0 ||
+            page->crop_y1 - page->crop_y0 < 1.0) {
+            page->crop_x0 = 0.0;
+            page->crop_y0 = 0.0;
+            page->crop_x1 = page->width;
+            page->crop_y1 = page->height;
+        }
+    }
+    page->crop_valid = TRUE;
+}
+
+static void ensure_all_crop_boxes (GuPreviewGui* pc) {
+    if (pc == NULL || pc->doc == NULL || pc->pages == NULL) return;
+
+    gint i;
+    for (i = 0; i < pc->n_pages; i++) {
+        if (!pc->pages[i].crop_valid) {
+            PopplerPage* ppage = poppler_document_get_page (pc->doc, i);
+            if (ppage != NULL) {
+                compute_page_crop_box (ppage, pc->pages + i);
+                g_object_unref (ppage);
+            }
+        }
+    }
+}
+
+static gboolean update_crop_scales (GuPreviewGui* pc) {
+    if (pc == NULL || pc->pages == NULL || pc->n_pages <= 0) return FALSE;
+
+    GdkWindow* viewport_window = gtk_viewport_get_view_window (pc->viewport);
+    if (viewport_window == NULL) return FALSE;
+
+    gint view_width = gdk_window_get_width (viewport_window);
+    gint spacing = 0;
+    GtkRequisition req;
+    gtk_widget_style_get (pc->scrollw, "scrollbar_spacing", &spacing, NULL);
+    gtk_widget_get_preferred_size (
+        gtk_scrolled_window_get_vscrollbar (GTK_SCROLLED_WINDOW (pc->scrollw)),
+        &req, NULL);
+    gint vscrollbar_width = spacing + req.width;
+
+    if (!gtk_widget_get_visible (
+            gtk_scrolled_window_get_vscrollbar (GTK_SCROLLED_WINDOW (pc->scrollw)))) {
+        view_width -= vscrollbar_width;
+    }
+
+    gdouble avail_page_w = MAX (2.0 * CROP_MARGIN_PX + 10.0,
+                                (gdouble)view_width - 2.0 * get_document_margin (pc));
+    gdouble target_content_w = MAX (10.0, avail_page_w - 2.0 * CROP_MARGIN_PX);
+
+    gboolean changed = FALSE;
+    gint i;
+    for (i = 0; i < pc->n_pages; i++) {
+        GuPreviewPage* p = pc->pages + i;
+        gdouble cw = p->crop_valid ? (p->crop_x1 - p->crop_x0) : p->width;
+        if (cw < 1.0) cw = p->width;
+        if (cw < 1.0) cw = 1.0;
+
+        gdouble new_scale = CLAMP (target_content_w / cw, 0.1, 8.0);
+        if (fabs (p->crop_scale - new_scale) > 1e-4) {
+            p->crop_scale = new_scale;
+            changed = TRUE;
+        }
+    }
+    return changed;
 }
 
 static void previewgui_invalidate_renderings(GuPreviewGui* pc) {
@@ -929,6 +1132,7 @@ static void update_drawarea_size(GuPreviewGui *pc) {
             height = pc->height_scaled + 2*get_document_margin(pc);
             break;
         case FIT_WIDTH:
+        case FIT_CROP:
             height = pc->height_scaled + 2*get_document_margin(pc);
             break;
         case FIT_BOTH:
@@ -1005,13 +1209,33 @@ static void set_fit_mode (GuPreviewGui* pc, enum GuPreviewFitModes fit_mode) {
 static void update_scaled_size(GuPreviewGui* pc) {
     //L_F_DEBUG;
 
+    if (is_crop_mode (pc)) {
+        if (is_continuous (pc)) {
+            pc->height_scaled = 0;
+            gint i;
+            for (i = 0; i < pc->n_pages; i++) {
+                pc->height_scaled += get_disp_page_height (pc, i);
+            }
+            if (pc->n_pages > 1) {
+                pc->height_scaled += (pc->n_pages - 1) * get_page_margin (pc);
+            }
+        } else {
+            pc->height_scaled = get_disp_page_height (pc, pc->current_page);
+        }
+
+        pc->width_scaled = 0;
+        gint i;
+        for (i = 0; i < pc->n_pages; i++) {
+            pc->width_scaled = MAX (pc->width_scaled, get_disp_page_width (pc, i));
+        }
+        return;
+    }
+
     if (is_continuous(pc)) {
         pc->height_scaled = pc->height_pages*pc->scale + (pc->n_pages-1) * get_page_margin(pc);
     } else {
         pc->height_scaled = get_page_height(pc, pc->current_page) * pc->scale;
     }
-
-
 
     pc->width_scaled = pc->width_pages*pc->scale;
 }
@@ -1075,13 +1299,21 @@ static void load_document(GuPreviewGui* pc, gboolean update) {
     pc->pages = g_new0(GuPreviewPage, pc->n_pages);
 
     int i;
+    gboolean crop_active = is_crop_mode (pc);
     for (i=0; i < pc->n_pages; i++) {
         PopplerPage *poppler = poppler_document_get_page(pc->doc, i);
 
         GuPreviewPage *page = pc->pages + i;
         poppler_page_get_size(poppler, &(page->width), &(page->height));
+        if (crop_active) {
+            compute_page_crop_box (poppler, page);
+        }
         g_object_unref(poppler);
         poppler = NULL;
+    }
+
+    if (crop_active) {
+        update_crop_scales (pc);
     }
 
     update_page_sizes(pc);
@@ -1133,11 +1365,14 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
 
                 // set fit_mode
                 switch (iter_count) {
-                    case FIT_BOTH:
+                    case ZOOM_FIT_BOTH:
                         g_active_tab->fit_mode = FIT_BOTH;
                         break;
-                    case FIT_WIDTH:
+                    case ZOOM_FIT_WIDTH:
                         g_active_tab->fit_mode = FIT_WIDTH;
+                        break;
+                    case ZOOM_CROP_MARGINS:
+                        g_active_tab->fit_mode = FIT_CROP;
                         break;
                     default:
                         g_active_tab->fit_mode = FIT_NUMERIC;
@@ -1164,6 +1399,15 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
         case FIT_WIDTH:
             set_fit_mode (pc, FIT_WIDTH);
             gtk_combo_box_set_active (pc->combo_sizes, ZOOM_FIT_WIDTH);
+            break;
+        case FIT_CROP:
+            ensure_all_crop_boxes (pc);
+            update_crop_scales (pc);
+            previewgui_invalidate_renderings (pc);
+            update_scaled_size (pc);
+            update_page_positions (pc);
+            update_drawarea_size (pc);
+            gtk_combo_box_set_active (pc->combo_sizes, ZOOM_CROP_MARGINS);
             break;
         case FIT_NUMERIC: // should compile on both gcc and clang
             set_fit_mode (pc, FIT_NUMERIC);
@@ -1474,17 +1718,19 @@ static void synctex_scroll_to_node (GuPreviewGui* pc, SyncNode* node) {
 
         int i;
         for (i=0; i < node->page; i++) {
-            node_y += get_page_height(pc, i)*pc->scale + get_page_margin(pc);
+            node_y += get_disp_page_height(pc, i) + get_page_margin(pc);
         }
     } else {
-        gdouble height = get_page_height(pc, pc->current_page) * pc->scale;
+        gdouble height = get_disp_page_height(pc, pc->current_page);
         node_y = MAX(get_document_margin(pc), (adjpage_height-height)/2);
     }
 
-    node_y += node->y * pc->scale;
-    node_x += node->x * pc->scale;
-    gdouble node_height = node->height * pc->scale;
-    gdouble node_width = node->width * pc->scale;
+    gdouble pscale = get_page_scale (pc, node->page);
+    gdouble pad = get_page_margin_pad (pc);
+    node_y += (node->y - get_page_origin_y (pc, node->page)) * pscale + pad;
+    node_x += (node->x - get_page_origin_x (pc, node->page)) * pscale + pad;
+    gdouble node_height = node->height * pscale;
+    gdouble node_width = node->width * pscale;
 
     gdouble view_x = gtk_adjustment_get_value(pc->hadj);
     gdouble view_width = adjpage_width;
@@ -1553,7 +1799,7 @@ void previewgui_goto_page (GuPreviewGui* pc, int page) {
         update_drawarea_size(pc);
     } else {
         for (i=0; i < page; i++) {
-            y += get_page_height(pc, i)*pc->scale + get_page_margin(pc);
+            y += get_disp_page_height(pc, i) + get_page_margin(pc);
         }
     }
 
@@ -1585,7 +1831,7 @@ void previewgui_scroll_to_page (GuPreviewGui* pc, int page) {
     gint i;
     gdouble y = 0;
     for (i=0; i < page; i++) {
-        y += get_page_height(pc, i)*pc->scale + get_page_margin(pc);
+        y += get_disp_page_height(pc, i) + get_page_margin(pc);
     }
 
     //previewgui_scroll_to_xy(pc, page_offset_x(pc, page, 0),
@@ -1682,13 +1928,48 @@ static cairo_surface_t* do_render (PopplerPage* ppage, gdouble scale,
     return r;
 }
 
+static cairo_surface_t* do_render_cropped (PopplerPage* ppage,
+                                           GuPreviewPage* p) {
+    gdouble scale = (p->crop_scale > 0.0) ? p->crop_scale : 1.0;
+    gdouble content_w = (p->crop_x1 - p->crop_x0) * scale;
+    gdouble content_h = (p->crop_y1 - p->crop_y0) * scale;
+    gint surf_w = MAX (1, (gint)ceil (content_w + 2.0 * CROP_MARGIN_PX));
+    gint surf_h = MAX (1, (gint)ceil (content_h + 2.0 * CROP_MARGIN_PX));
+
+    cairo_surface_t* r = cairo_image_surface_create (CAIRO_FORMAT_ARGB32,
+                                                     surf_w, surf_h);
+    cairo_t* c = cairo_create (r);
+
+    cairo_set_source_rgb (c, 1.0, 1.0, 1.0);
+    cairo_paint (c);
+
+    cairo_rectangle (c, CROP_MARGIN_PX, CROP_MARGIN_PX, content_w, content_h);
+    cairo_clip (c);
+
+    cairo_translate (c, CROP_MARGIN_PX - p->crop_x0 * scale,
+                        CROP_MARGIN_PX - p->crop_y0 * scale);
+    cairo_scale (c, scale, scale);
+    poppler_page_render (ppage, c);
+
+    cairo_set_operator (c, CAIRO_OPERATOR_DEST_OVER);
+    cairo_set_source_rgb (c, 1.0, 1.0, 1.0);
+    cairo_paint (c);
+    cairo_destroy (c);
+
+    return r;
+}
+
 static cairo_surface_t* get_page_rendering (GuPreviewGui* pc, int page) {
 
     GuPreviewPage *p = pc->pages + page;
 
     if (p->rendering == NULL) {
         PopplerPage* ppage = poppler_document_get_page(pc->doc, page);
-        p->rendering = do_render(ppage, pc->scale, p->width, p->height);
+        if (is_crop_mode (pc) && p->crop_valid && p->crop_scale > 0.0) {
+            p->rendering = do_render_cropped (ppage, p);
+        } else {
+            p->rendering = do_render(ppage, pc->scale, p->width, p->height);
+        }
         g_object_unref(ppage);
         pc->cache_size += page_inner(pc, page).width *
                 page_inner(pc, page).height * BYTES_PER_PIXEL;
@@ -1856,23 +2137,49 @@ void on_combo_sizes_changed (GtkWidget* widget, void* user) {
     gint new_zoom_mode = gtk_combo_box_get_active (GTK_COMBO_BOX (widget));
 
     switch (new_zoom_mode) {
-        case FIT_BOTH:
+        case ZOOM_FIT_BOTH:
             g_active_tab->fit_mode = FIT_BOTH;
             g_active_tab->zoom_mode = ZOOM_FIT_BOTH;
+            previewgui_invalidate_renderings (gui->previewgui);
             set_fit_mode (gui->previewgui, FIT_BOTH);
+            update_scaled_size (gui->previewgui);
+            update_page_positions (gui->previewgui);
+            update_drawarea_size (gui->previewgui);
+            gtk_widget_queue_draw (gui->previewgui->drawarea);
             break;
-        case FIT_WIDTH:
+        case ZOOM_FIT_WIDTH:
             g_active_tab->fit_mode = FIT_WIDTH;
             g_active_tab->zoom_mode = ZOOM_FIT_WIDTH;
+            previewgui_invalidate_renderings (gui->previewgui);
             set_fit_mode (gui->previewgui, FIT_WIDTH);
+            update_scaled_size (gui->previewgui);
+            update_page_positions (gui->previewgui);
+            update_drawarea_size (gui->previewgui);
+            gtk_widget_queue_draw (gui->previewgui->drawarea);
             break;
-        case 2 ... 10:
+        case ZOOM_CROP_MARGINS:
+            g_active_tab->fit_mode = FIT_CROP;
+            g_active_tab->zoom_mode = ZOOM_CROP_MARGINS;
+            ensure_all_crop_boxes (gui->previewgui);
+            update_crop_scales (gui->previewgui);
+            previewgui_invalidate_renderings (gui->previewgui);
+            update_scaled_size (gui->previewgui);
+            update_page_positions (gui->previewgui);
+            update_drawarea_size (gui->previewgui);
+            gtk_widget_queue_draw (gui->previewgui->drawarea);
+            break;
+        case ZOOM_50 ... ZOOM_400:
             g_active_tab->fit_mode = FIT_NUMERIC;
             g_active_tab->zoom_mode = new_zoom_mode;
+            previewgui_invalidate_renderings (gui->previewgui);
             set_fit_mode (gui->previewgui, FIT_NUMERIC);
             previewgui_set_scale (gui->previewgui, list_sizes[new_zoom_mode],
                     gtk_adjustment_get_page_size (gui->previewgui->hadj) / 2,
                     gtk_adjustment_get_page_size (gui->previewgui->vadj) / 2);
+            update_scaled_size (gui->previewgui);
+            update_page_positions (gui->previewgui);
+            update_drawarea_size (gui->previewgui);
+            gtk_widget_queue_draw (gui->previewgui->drawarea);
             break;
         }
 
@@ -1886,8 +2193,8 @@ static void paint_page (cairo_t *cr, GuPreviewGui* pc, gint page, gint x, gint y
 
     //slog (L_DEBUG, "printing page %i at (%i, %i)\n", page, x, y);
 
-    gdouble page_width = get_page_width(pc, page) * pc->scale;
-    gdouble page_height = get_page_height(pc, page) * pc->scale;
+    gdouble page_width = get_disp_page_width (pc, page);
+    gdouble page_height = get_disp_page_height (pc, page);
 
     // Paint shadow
     cairo_set_source_rgb (cr, 0.302, 0.302, 0.302);
@@ -1917,10 +2224,12 @@ static void paint_page (cairo_t *cr, GuPreviewGui* pc, gint page, gint x, gint y
         SyncNode *sn =  nl->data;
 
         if (sn->page == page) {
-            gint mark_x = sn->x * pc->scale;
-            gint mark_y = sn->y * pc->scale;
-            gint mark_width = sn->width * pc->scale;
-            gint mark_height = sn->height * pc->scale;
+            gdouble pscale = get_page_scale (pc, page);
+            gdouble pad = get_page_margin_pad (pc);
+            gint mark_x = (sn->x - get_page_origin_x (pc, page)) * pscale + pad;
+            gint mark_y = (sn->y - get_page_origin_y (pc, page)) * pscale + pad;
+            gint mark_width = sn->width * pscale;
+            gint mark_height = sn->height * pscale;
 
             cairo_set_line_width (cr, 1);
             if (sn->score < 0) {
@@ -2097,14 +2406,14 @@ gboolean on_draw (GtkWidget* w, cairo_t* cr, void* user) {
 
         int i;
         for (i=0; i < pc->n_pages; i++) {
-            offset_y += get_page_height(pc, i)*pc->scale + get_page_margin(pc);
+            offset_y += get_disp_page_height(pc, i) + get_page_margin(pc);
             if (offset_y >= view_start_y) {
                 break;
             }
         }
 
         // We added one offset to many...
-        offset_y -= get_page_height(pc, i)*pc->scale + get_page_margin(pc);
+        offset_y -= get_disp_page_height(pc, i) + get_page_margin(pc);
 
         for (; i < pc->n_pages; i++) {
 
@@ -2112,7 +2421,7 @@ gboolean on_draw (GtkWidget* w, cairo_t* cr, void* user) {
                 page_offset_x(pc, i, offset_x),
                 page_offset_y(pc, i, offset_y));
 
-            offset_y += get_page_height(pc, i)*pc->scale + get_page_margin(pc);
+            offset_y += get_disp_page_height(pc, i) + get_page_margin(pc);
 
             if (offset_y > view_end_y) {
                 break;
@@ -2121,7 +2430,7 @@ gboolean on_draw (GtkWidget* w, cairo_t* cr, void* user) {
 
     } else {    // "Page" Layout...
 
-        gdouble height = get_page_height(pc, pc->current_page) * pc->scale;
+        gdouble height = get_disp_page_height(pc, pc->current_page);
         gdouble offset_y = MAX(get_document_margin(pc), (page_height-height)/2);
 
         paint_page(cr, pc, pc->current_page,
@@ -2161,7 +2470,7 @@ static void draw2page (GuPreviewGui* pc, gint dx, gint dy, gint *pp, gint *px, g
 
         int i;
         for (i=0; i < pc->n_pages-1; i++) {
-            gint pheight = get_page_height(pc, i)*pc->scale + get_page_margin(pc);
+            gint pheight = get_disp_page_height(pc, i) + get_page_margin(pc);
             if (*py > pheight) {
                 *py -= pheight;
                 *pp += 1;
@@ -2170,9 +2479,14 @@ static void draw2page (GuPreviewGui* pc, gint dx, gint dy, gint *pp, gint *px, g
             }
         }
     } else {
-        gdouble height = get_page_height(pc, pc->current_page) * pc->scale;
+        gdouble height = get_disp_page_height(pc, pc->current_page);
         *py -= MAX(get_document_margin(pc), (adjpage_height-height)/2);
         *pp += pc->current_page;
+    }
+
+    /* Adjust horizontal offset for variable-width pages */
+    if (*pp >= 0 && *pp < pc->n_pages) {
+        *px -= (pc->width_scaled - get_disp_page_width (pc, *pp)) / 2;
     }
 
     //TODO Check if we still are inside a page...
@@ -2199,7 +2513,11 @@ gboolean on_button_pressed (GtkWidget* w, GdkEventButton* e, void* user) {
             synctex_scanner_new_with_output_file(pdf_path, C_TMPDIR, 1);
 
         if (sync_scanner != NULL) {
-            if (synctex_edit_query(sync_scanner, page+1, x/pc->scale, y/pc->scale) > 0) {
+            gdouble pscale = get_page_scale (pc, page);
+            gdouble pad = get_page_margin_pad (pc);
+            gdouble pdf_x = (x - pad) / pscale + get_page_origin_x (pc, page);
+            gdouble pdf_y = (y - pad) / pscale + get_page_origin_y (pc, page);
+            if (synctex_edit_query(sync_scanner, page+1, pdf_x, pdf_y) > 0) {
                 synctex_node_p node;
 
                 if ((node = synctex_scanner_next_result(sync_scanner))) {
@@ -2326,7 +2644,7 @@ gboolean on_scroll (GtkWidget* w, GdkEventScroll* e, void* user) {
         // we only go through the percentage entrys - the fit entrys are not
         // always uo to date...
         for (i=0; i<N_ZOOM_SIZES; i++) {
-            if (i == ZOOM_FIT_WIDTH || i == ZOOM_FIT_BOTH) {
+            if (i == ZOOM_FIT_WIDTH || i == ZOOM_FIT_BOTH || i == ZOOM_CROP_MARGINS) {
                 continue;
             }
             if (list_sizes[i] > old_scale && e->direction == GDK_SCROLL_UP) {
@@ -2345,11 +2663,20 @@ gboolean on_scroll (GtkWidget* w, GdkEventScroll* e, void* user) {
 
         if (new_index != -1) {
 
+            if (g_active_tab != NULL) {
+                g_active_tab->fit_mode = FIT_NUMERIC;
+                g_active_tab->zoom_mode = new_index;
+            }
+            previewgui_invalidate_renderings (pc);
             previewgui_set_scale(pc, list_sizes[new_index],
                 e->x - gtk_adjustment_get_value(pc->hadj),
                 e->y - gtk_adjustment_get_value(pc->vadj));
 
             set_fit_mode(pc, FIT_NUMERIC);
+            update_scaled_size (pc);
+            update_page_positions (pc);
+            update_drawarea_size (pc);
+            gtk_widget_queue_draw (pc->drawarea);
             g_signal_handler_block(pc->combo_sizes,
                                    pc->combo_sizes_changed_handler);
             gtk_combo_box_set_active(pc->combo_sizes, new_index);

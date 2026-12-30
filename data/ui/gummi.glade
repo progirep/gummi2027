@@ -741,6 +741,9 @@
         <col id="0" translatable="yes">Fit Page Width</col>
       </row>
       <row>
+        <col id="0" translatable="yes">Crop margins</col>
+      </row>
+      <row>
         <col id="0" translatable="yes">50%</col>
       </row>
       <row>
