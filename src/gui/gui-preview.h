@@ -80,6 +80,10 @@ typedef struct _GuPreviewPage GuPreviewPage;
 
 struct _GuPreviewPage {
     cairo_surface_t* rendering;
+    gboolean rendered_cropped;
+    gdouble rendered_scale;
+    gint rendered_w;
+    gint rendered_h;
 
     double height;
     double width;

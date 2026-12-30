@@ -1051,25 +1051,16 @@ static void ensure_all_crop_boxes (GuPreviewGui* pc) {
 static gboolean update_crop_scales (GuPreviewGui* pc) {
     if (pc == NULL || pc->pages == NULL || pc->n_pages <= 0) return FALSE;
 
-    GdkWindow* viewport_window = gtk_viewport_get_view_window (pc->viewport);
-    if (viewport_window == NULL) return FALSE;
-
-    gint view_width = gdk_window_get_width (viewport_window);
-    gint spacing = 0;
-    GtkRequisition req;
-    gtk_widget_style_get (pc->scrollw, "scrollbar_spacing", &spacing, NULL);
-    gtk_widget_get_preferred_size (
-        gtk_scrolled_window_get_vscrollbar (GTK_SCROLLED_WINDOW (pc->scrollw)),
-        &req, NULL);
-    gint vscrollbar_width = spacing + req.width;
-
-    if (!gtk_widget_get_visible (
-            gtk_scrolled_window_get_vscrollbar (GTK_SCROLLED_WINDOW (pc->scrollw)))) {
-        view_width -= vscrollbar_width;
+    gdouble view_width = (gdouble)gtk_widget_get_allocated_width (GTK_WIDGET (pc->viewport));
+    if (view_width < 2.0 * CROP_MARGIN_PX + 20.0) {
+        view_width = gtk_adjustment_get_page_size (pc->hadj);
+    }
+    if (view_width < 2.0 * CROP_MARGIN_PX + 20.0) {
+        return FALSE;
     }
 
     gdouble avail_page_w = MAX (2.0 * CROP_MARGIN_PX + 10.0,
-                                (gdouble)view_width - 2.0 * get_document_margin (pc));
+                                view_width - 2.0 * get_document_margin (pc));
     gdouble target_content_w = MAX (10.0, avail_page_w - 2.0 * CROP_MARGIN_PX);
 
     gboolean changed = FALSE;
@@ -1112,8 +1103,16 @@ static gboolean remove_page_rendering(GuPreviewGui* pc, gint page) {
 
     cairo_surface_destroy((pc->pages + page)->rendering);
     (pc->pages + page)->rendering = NULL;
-    pc->cache_size -= page_inner(pc, page).width *
-            page_inner(pc, page).height * BYTES_PER_PIXEL;
+    gint rw = (pc->pages + page)->rendered_w;
+    gint rh = (pc->pages + page)->rendered_h;
+    if (rw > 0 && rh > 0) {
+        pc->cache_size -= rw * rh * BYTES_PER_PIXEL;
+    } else {
+        pc->cache_size -= page_inner(pc, page).width *
+                page_inner(pc, page).height * BYTES_PER_PIXEL;
+    }
+    (pc->pages + page)->rendered_w = 0;
+    (pc->pages + page)->rendered_h = 0;
 
     return TRUE;
 }
@@ -1962,17 +1961,32 @@ static cairo_surface_t* do_render_cropped (PopplerPage* ppage,
 static cairo_surface_t* get_page_rendering (GuPreviewGui* pc, int page) {
 
     GuPreviewPage *p = pc->pages + page;
+    gboolean want_cropped = (is_crop_mode (pc) && p->crop_valid && p->crop_scale > 0.0);
+    gdouble want_scale = want_cropped ? p->crop_scale : pc->scale;
+    gint want_w = MAX (1, (gint)ceil (get_disp_page_width (pc, page)));
+    gint want_h = MAX (1, (gint)ceil (get_disp_page_height (pc, page)));
+
+    if (p->rendering != NULL &&
+        (p->rendered_cropped != want_cropped ||
+         fabs (p->rendered_scale - want_scale) > 1e-4 ||
+         p->rendered_w != want_w ||
+         p->rendered_h != want_h)) {
+        remove_page_rendering (pc, page);
+    }
 
     if (p->rendering == NULL) {
         PopplerPage* ppage = poppler_document_get_page(pc->doc, page);
-        if (is_crop_mode (pc) && p->crop_valid && p->crop_scale > 0.0) {
+        if (want_cropped) {
             p->rendering = do_render_cropped (ppage, p);
         } else {
             p->rendering = do_render(ppage, pc->scale, p->width, p->height);
         }
+        p->rendered_cropped = want_cropped;
+        p->rendered_scale = want_scale;
+        p->rendered_w = want_w;
+        p->rendered_h = want_h;
         g_object_unref(ppage);
-        pc->cache_size += page_inner(pc, page).width *
-                page_inner(pc, page).height * BYTES_PER_PIXEL;
+        pc->cache_size += want_w * want_h * BYTES_PER_PIXEL;
 
         // Trigger the garbage collector to be run - it will exit if nothing is TBD.
         g_idle_add( (GSourceFunc) run_garbage_collector, pc);
@@ -2205,17 +2219,21 @@ static void paint_page (cairo_t *cr, GuPreviewGui* pc, gint page, gint x, gint y
                          page_width - PAGE_SHADOW_OFFSET, PAGE_SHADOW_WIDTH);
     cairo_fill (cr);
 
-    // Paint border around page
-    cairo_set_line_width (cr, 0.5);
-    cairo_set_source_rgb (cr, 0, 0, 0);
-    cairo_rectangle (cr, x - 1, y - 1, page_width + 1, page_height + 1);
-    cairo_stroke (cr);
-
     cairo_surface_t* rendering = get_page_rendering(pc, page);
 
-    // Paint rendering
+    // Paint rendering clipped strictly to this page's rectangle so pages never overlap
+    cairo_save (cr);
+    cairo_rectangle (cr, x, y, page_width, page_height);
+    cairo_clip (cr);
     cairo_set_source_surface (cr, rendering, x, y);
     cairo_paint (cr);
+    cairo_restore (cr);
+
+    // Paint border around page on top
+    cairo_set_line_width (cr, 0.5);
+    cairo_set_source_rgb (cr, 0, 0, 0);
+    cairo_rectangle (cr, x - 0.5, y - 0.5, page_width + 1, page_height + 1);
+    cairo_stroke (cr);
 
 
     GSList *nl = pc->sync_nodes;
@@ -2410,6 +2428,9 @@ gboolean on_draw (GtkWidget* w, cairo_t* cr, void* user) {
             if (offset_y >= view_start_y) {
                 break;
             }
+        }
+        if (i >= pc->n_pages) {
+            return TRUE;
         }
 
         // We added one offset to many...
