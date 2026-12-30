@@ -53,6 +53,7 @@ struct _GuMotion {
     gboolean pause;
     gboolean errormode;
     gboolean is_compiling;
+    gboolean pending_rebuild;
     gboolean needs_rebuild;
     gboolean last_compile_error;
 };
@@ -67,6 +68,7 @@ void motion_force_compile (GuMotion *mc);
 void motion_mark_dirty (GuMotion *mc);
 void motion_reset_compile_state (GuMotion *mc);
 void motion_get_compile_state (GuMotion *mc, gboolean* is_compiling,
+                               gboolean* pending_rebuild,
                                gboolean* needs_rebuild,
                                gboolean* last_compile_error);
 gpointer motion_compile_thread (gpointer data);

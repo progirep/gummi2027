@@ -577,6 +577,8 @@ void previewgui_stop_errormode (GuPreviewGui *pc) {
     pc->errormode = FALSE;
 }
 
+static volatile gint status_update_pending = 0;
+
 void previewgui_update_status_label (GuPreviewGui *pc) {
     if (pc == NULL || pc->status_label == NULL) return;
 
@@ -586,30 +588,34 @@ void previewgui_update_status_label (GuPreviewGui *pc) {
     }
 
     gboolean is_compiling = FALSE;
+    gboolean pending_rebuild = FALSE;
     gboolean needs_rebuild = FALSE;
     gboolean last_error = FALSE;
     if (gummi != NULL && gummi->motion != NULL) {
         motion_get_compile_state (gummi->motion, &is_compiling,
-                                  &needs_rebuild, &last_error);
+                                  &pending_rebuild, &needs_rebuild,
+                                  &last_error);
     }
 
     const gchar* text = _("Up to date");
     const gchar* css_class = "gummi-status-ok";
 
-    if (is_compiling) {
+    if (is_compiling && needs_rebuild) {
         css_class = "gummi-status-building";
-        if (last_error && needs_rebuild) {
-            text = _("Error & rebuilding twice");
-        } else if (last_error) {
-            text = _("Error & rebuilding");
-        } else if (needs_rebuild) {
-            text = _("Rebuilding (twice)");
-        } else {
-            text = _("Rebuilding");
-        }
+        text = last_error ? _("Error & rebuilding twice")
+                          : _("Rebuilding (twice)");
+    } else if (is_compiling || pending_rebuild) {
+        css_class = "gummi-status-building";
+        text = last_error ? _("Error & rebuilding")
+                          : _("Rebuilding");
     } else if (last_error) {
         css_class = "gummi-status-error";
         text = _("Error");
+    }
+
+    const gchar* prev_text = gtk_label_get_text (GTK_LABEL (pc->status_label));
+    if (!STR_EQU (prev_text, text)) {
+        slog (L_DEBUG, "Preview status: %s\n", text);
     }
 
     GtkStyleContext* ctx = gtk_widget_get_style_context (pc->status_label);
@@ -620,9 +626,11 @@ void previewgui_update_status_label (GuPreviewGui *pc) {
 
     gtk_label_set_text (GTK_LABEL (pc->status_label), text);
     gtk_widget_show (pc->status_label);
+    gtk_widget_queue_draw (pc->status_label);
 }
 
 static gboolean update_status_label_idle (gpointer user_data) {
+    g_atomic_int_set (&status_update_pending, 0);
     if (gui != NULL && gui->previewgui != NULL) {
         previewgui_update_status_label (gui->previewgui);
     }
@@ -630,7 +638,10 @@ static gboolean update_status_label_idle (gpointer user_data) {
 }
 
 void previewgui_schedule_status_update (void) {
-    g_idle_add (update_status_label_idle, NULL);
+    if (g_atomic_int_compare_and_exchange (&status_update_pending, 0, 1)) {
+        gdk_threads_add_idle_full (G_PRIORITY_HIGH_IDLE,
+                                   update_status_label_idle, NULL, NULL);
+    }
 }
 
 gboolean on_document_compiled (gpointer data) {
@@ -1698,6 +1709,9 @@ void previewgui_reset (GuPreviewGui* pc) {
     gummi->latex->modified_since_compile = TRUE;
     motion_reset_compile_state (gummi->motion);
     previewgui_stop_preview (pc);
+    if (config_get_boolean ("Compile", "pause") == FALSE) {
+        motion_mark_dirty (gummi->motion);
+    }
     motion_do_compile (gummi->motion);
 
     if (config_get_boolean ("Compile", "pause") == FALSE) {

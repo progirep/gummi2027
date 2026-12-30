@@ -71,6 +71,7 @@ GuMotion* motion_init (void) {
     g_cond_init(&m->compile_cv);
     m->keep_running = FALSE;
     m->is_compiling = FALSE;
+    m->pending_rebuild = FALSE;
     m->needs_rebuild = FALSE;
     m->last_compile_error = FALSE;
     m->typesetter_pid = &typesetter_pid;
@@ -174,6 +175,7 @@ gpointer motion_compile_thread (gpointer data) {
         if (!mc->keep_running) {
             g_mutex_lock (&mc->state_mutex);
             mc->is_compiling = FALSE;
+            mc->pending_rebuild = FALSE;
             mc->needs_rebuild = FALSE;
             g_mutex_unlock (&mc->state_mutex);
             g_mutex_unlock (&mc->compile_mutex);
@@ -196,6 +198,7 @@ gpointer motion_compile_thread (gpointer data) {
 
         g_mutex_lock (&mc->state_mutex);
         mc->is_compiling = TRUE;
+        mc->pending_rebuild = FALSE;
         mc->needs_rebuild = FALSE;
         g_mutex_unlock (&mc->state_mutex);
         previewgui_schedule_status_update ();
@@ -223,10 +226,12 @@ gpointer motion_compile_thread (gpointer data) {
                 rerun = mc->needs_rebuild && !mc->pause && mc->keep_running;
                 if (rerun) {
                     mc->needs_rebuild = FALSE;
+                    mc->pending_rebuild = FALSE;
                     mc->is_compiling = TRUE;
                     latex->modified_since_compile = TRUE;
                 } else {
                     mc->is_compiling = FALSE;
+                    mc->pending_rebuild = FALSE;
                     mc->needs_rebuild = FALSE;
                 }
                 g_mutex_unlock (&mc->state_mutex);
@@ -248,10 +253,12 @@ gpointer motion_compile_thread (gpointer data) {
             rerun = mc->needs_rebuild && !mc->pause && mc->keep_running;
             if (rerun) {
                 mc->needs_rebuild = FALSE;
+                mc->pending_rebuild = FALSE;
                 mc->is_compiling = TRUE;
                 latex->modified_since_compile = TRUE;
             } else {
                 mc->is_compiling = FALSE;
+                mc->pending_rebuild = FALSE;
                 mc->needs_rebuild = FALSE;
             }
             g_mutex_unlock (&mc->state_mutex);
@@ -264,6 +271,7 @@ gpointer motion_compile_thread (gpointer data) {
 
         g_mutex_lock (&mc->state_mutex);
         mc->is_compiling = FALSE;
+        mc->pending_rebuild = FALSE;
         mc->needs_rebuild = FALSE;
         g_mutex_unlock (&mc->state_mutex);
 
@@ -288,6 +296,9 @@ void motion_mark_dirty (GuMotion *mc) {
             mc->needs_rebuild = TRUE;
             schedule = TRUE;
         }
+    } else if (!mc->pending_rebuild) {
+        mc->pending_rebuild = TRUE;
+        schedule = TRUE;
     }
     g_mutex_unlock (&mc->state_mutex);
 
@@ -301,6 +312,7 @@ void motion_reset_compile_state (GuMotion *mc) {
 
     g_mutex_lock (&mc->state_mutex);
     mc->last_compile_error = FALSE;
+    mc->pending_rebuild = FALSE;
     mc->needs_rebuild = FALSE;
     g_mutex_unlock (&mc->state_mutex);
 
@@ -308,16 +320,19 @@ void motion_reset_compile_state (GuMotion *mc) {
 }
 
 void motion_get_compile_state (GuMotion *mc, gboolean* is_compiling,
+                               gboolean* pending_rebuild,
                                gboolean* needs_rebuild,
                                gboolean* last_compile_error) {
     if (mc == NULL) {
         if (is_compiling) *is_compiling = FALSE;
+        if (pending_rebuild) *pending_rebuild = FALSE;
         if (needs_rebuild) *needs_rebuild = FALSE;
         if (last_compile_error) *last_compile_error = FALSE;
         return;
     }
     g_mutex_lock (&mc->state_mutex);
     if (is_compiling) *is_compiling = mc->is_compiling;
+    if (pending_rebuild) *pending_rebuild = mc->pending_rebuild;
     if (needs_rebuild) *needs_rebuild = mc->needs_rebuild;
     if (last_compile_error) *last_compile_error = mc->last_compile_error;
     g_mutex_unlock (&mc->state_mutex);
