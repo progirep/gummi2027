@@ -912,6 +912,20 @@ inline static gboolean is_crop_mode (GuPreviewGui* pc) {
     return (g_active_tab != NULL && g_active_tab->fit_mode == FIT_CROP);
 }
 
+static void sync_preview_mode_to_doc_tabs (GuTabContext* source) {
+    if (source == NULL || source->editor == NULL) return;
+    GuEditor* root = tabmanager_get_compile_editor (source->editor);
+    GList* it;
+    for (it = g_tabs; it != NULL; it = it->next) {
+        GuTabContext* tc = GU_TAB_CONTEXT (it->data);
+        if (tc != NULL && tc != source && tc->editor != NULL &&
+            tabmanager_get_compile_editor (tc->editor) == root) {
+            tc->fit_mode = source->fit_mode;
+            tc->zoom_mode = source->zoom_mode;
+        }
+    }
+}
+
 static gdouble get_page_scale (GuPreviewGui* pc, int page) {
     if (is_crop_mode (pc) && page >= 0 && page < pc->n_pages &&
         pc->pages[page].crop_valid && pc->pages[page].crop_scale > 0.0) {
@@ -1416,6 +1430,8 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
     }
 
     g_signal_handler_unblock(pc->combo_sizes, pc->combo_sizes_changed_handler);
+
+    sync_preview_mode_to_doc_tabs (g_active_tab);
 
     // Restore scrollbar positions after layout/scale are configured:
     previewgui_restore_position (pc);
@@ -2204,6 +2220,8 @@ void on_combo_sizes_changed (GtkWidget* widget, void* user) {
             break;
         }
 
+    sync_preview_mode_to_doc_tabs (g_active_tab);
+
     g_idle_add (focus_active_editor_idle, NULL);
 }
 
@@ -2694,6 +2712,7 @@ gboolean on_scroll (GtkWidget* w, GdkEventScroll* e, void* user) {
             if (g_active_tab != NULL) {
                 g_active_tab->fit_mode = FIT_NUMERIC;
                 g_active_tab->zoom_mode = new_index;
+                sync_preview_mode_to_doc_tabs (g_active_tab);
             }
             previewgui_invalidate_renderings (pc);
             previewgui_set_scale(pc, list_sizes[new_index],

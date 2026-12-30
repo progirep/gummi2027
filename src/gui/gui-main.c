@@ -282,6 +282,7 @@ void on_menu_autosync_toggled (GtkCheckMenuItem *menu_autosync, void* user) {
 G_MODULE_EXPORT
 void on_tab_notebook_switch_page (GtkNotebook *notebook, GtkWidget *nbpage, int pagenr, void *data) {
     slog (L_DEBUG, "Switched to environment at page %d\n", pagenr);
+    GuTabContext* prev_tab = g_active_tab;
     GuEditor* prev_compile = tabmanager_get_compile_editor (g_active_editor);
 
     /* set the active tab/editor pointers */
@@ -304,6 +305,13 @@ void on_tab_notebook_switch_page (GtkNotebook *notebook, GtkWidget *nbpage, int 
         gui_buildlog_set_text ("");
 
         previewgui_reset (gui->previewgui);
+    } else if (prev_tab != NULL && g_active_tab != NULL && prev_tab != g_active_tab) {
+        /* Keep preview zoom/crop mode and scroll position synced across tabs
+         * belonging to the same compiled document. */
+        g_active_tab->fit_mode = prev_tab->fit_mode;
+        g_active_tab->zoom_mode = prev_tab->zoom_mode;
+        g_active_tab->scroll_x = prev_tab->scroll_x;
+        g_active_tab->scroll_y = prev_tab->scroll_y;
     }
 }
 
