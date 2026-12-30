@@ -1282,6 +1282,7 @@ static void previewgui_set_scale(GuPreviewGui* pc, gdouble scale, gdouble x,
     }
     g_signal_handler_unblock (pc->drawarea, pc->on_draw_handler);
 
+    update_current_page (pc);
     gtk_widget_queue_draw (pc->drawarea);
 }
 
@@ -1335,11 +1336,8 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
 
     load_document(pc, FALSE);
 
-    // This is mainly for debugging - to make sure the boxes in the preview disappear.
+    // Clear old sync nodes before loading
     synctex_clear_sync_nodes(pc);
-
-    // Restore scrollbar positions:
-    previewgui_restore_position (pc);
 
     // Restore scale and fit mode
     if (!g_active_tab->fit_mode) {
@@ -1419,9 +1417,16 @@ void previewgui_set_pdffile (GuPreviewGui* pc, const gchar *uri) {
 
     g_signal_handler_unblock(pc->combo_sizes, pc->combo_sizes_changed_handler);
 
+    // Restore scrollbar positions after layout/scale are configured:
+    previewgui_restore_position (pc);
+
     gtk_widget_queue_draw (pc->drawarea);
 
-    previewgui_goto_page (pc, 0);
+    if (g_active_tab->scroll_y > 0.0 && is_continuous (pc)) {
+        update_current_page (pc);
+    } else {
+        previewgui_goto_page (pc, 0);
+    }
 }
 
 void previewgui_refresh (GuPreviewGui* pc, GtkTextIter *sync_to, gchar* tex_file) {
@@ -1482,6 +1487,7 @@ void previewgui_refresh (GuPreviewGui* pc, GtkTextIter *sync_to, gchar* tex_file
 
     }
 
+    update_current_page (pc);
     gtk_widget_queue_draw (pc->drawarea);
 }
 
@@ -1671,7 +1677,7 @@ static void synctex_merge_nodes(GuPreviewGui* pc) {
         nl = nl->next;
     }
 
-    if ((y2-y1)*pc->scale < gtk_adjustment_get_page_size(pc->vadj)/3) {
+    if ((y2-y1)*get_page_scale(pc, page) < gtk_adjustment_get_page_size(pc->vadj)/3) {
         SyncNode *sn = g_new0(SyncNode, 1);
         sn->y = y1;
         sn->x = x1;
@@ -1890,7 +1896,6 @@ void previewgui_save_position (GuPreviewGui* pc) {
     if (g_active_tab != NULL && !pc->errormode) {
         g_active_tab->scroll_x = gtk_adjustment_get_value (pc->hadj);
         g_active_tab->scroll_y = gtk_adjustment_get_value (pc->vadj);
-        block_handlers_current_page(pc);
         slog(L_DEBUG, "Preview scrollbar positions saved at x/y = %.2f/%.2f\n",
                        g_active_tab->scroll_x, g_active_tab->scroll_y);
     }
@@ -1900,11 +1905,12 @@ void previewgui_restore_position (GuPreviewGui* pc) {
     //L_F_DEBUG;
     // Restore scroll window position to value before error mode
     // TODO: might want to merge this with synctex funcs in future
-    previewgui_goto_xy (pc, g_active_tab->scroll_x,
-                            g_active_tab->scroll_y);
-    slog(L_DEBUG, "Preview scrollbar positions restored at x/y = %.2f/%.2f\n",
-                   g_active_tab->scroll_x, g_active_tab->scroll_y);
-    unblock_handlers_current_page(pc);
+    if (g_active_tab != NULL) {
+        previewgui_goto_xy (pc, g_active_tab->scroll_x,
+                                g_active_tab->scroll_y);
+        slog(L_DEBUG, "Preview scrollbar positions restored at x/y = %.2f/%.2f\n",
+                       g_active_tab->scroll_x, g_active_tab->scroll_y);
+    }
 }
 
 static cairo_surface_t* do_render (PopplerPage* ppage, gdouble scale,
@@ -2180,6 +2186,7 @@ void on_combo_sizes_changed (GtkWidget* widget, void* user) {
             update_scaled_size (gui->previewgui);
             update_page_positions (gui->previewgui);
             update_drawarea_size (gui->previewgui);
+            update_current_page (gui->previewgui);
             gtk_widget_queue_draw (gui->previewgui->drawarea);
             break;
         case ZOOM_50 ... ZOOM_400:
