@@ -113,7 +113,7 @@ typedef struct _slist {
 } slist;
 
 void slog_init (gint debug);
-gboolean in_debug_mode();
+gboolean in_debug_mode (void);
 void slog_set_gui_parent (GtkWindow* p);
 void slog (gint level, const gchar *fmt, ...);
 gint utils_yes_no_dialog (const gchar* message);

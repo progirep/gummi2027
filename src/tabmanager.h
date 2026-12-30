@@ -68,7 +68,7 @@ gint tabmanager_remove_tab (GuTabContext* tab);
 
 void tabmanager_create_tab (OpenAct act, const gchar* filename, gchar* opt);
 void tabmanager_update_tab (const gchar* filename);
-gboolean tabmanager_has_tabs ();
+gboolean tabmanager_has_tabs (void);
 gboolean tabmanager_check_exists (const gchar* filename);
 gint tabmanager_find_tab_by_filename (const gchar* filename);
 GuEditor* tabmanager_get_compile_editor (GuEditor* editor);

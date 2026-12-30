@@ -33,9 +33,9 @@
 #include <glib.h>
 
 
-void config_init ();
-void config_load_defaults ();
-void config_save ();
+void config_init (void);
+void config_load_defaults (void);
+void config_save (void);
 
 // config get functions:
 const gchar*   config_get_string  (const gchar* group, const gchar* key);

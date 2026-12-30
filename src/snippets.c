@@ -42,7 +42,7 @@
 #include "environment.h"
 #include "utils.h"
 
-GuSnippets* snippets_init () {
+GuSnippets* snippets_init (void) {
     GuSnippets* s = g_new0 (GuSnippets, 1);
 
     gchar* filename = g_build_filename (C_GUMMI_CONFDIR, "snippets.cfg", NULL);

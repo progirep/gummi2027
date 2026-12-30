@@ -97,7 +97,7 @@ GKeyFile *key_file = NULL;
 gchar *conf_filepath = 0;
 
 
-void config_init () {
+void config_init (void) {
     conf_filepath = g_build_filename (C_GUMMI_CONFDIR, "gummi.ini", NULL);
 
     // create config & template dirs if not exists:
@@ -117,7 +117,7 @@ void config_init () {
         else {
             slog (L_ERROR, "%s\n", error->message);
         }
-        config_load_defaults (key_file);
+        config_load_defaults ();
     }
 
     // replace old welcome texts if still active:
@@ -245,7 +245,7 @@ void config_set_integer (const gchar *group, const gchar *key, gint value) {
     g_key_file_set_integer (key_file, group, key, value);
 }
 
-void config_load_defaults () {
+void config_load_defaults (void) {
     g_autoptr(GError) error = NULL;
 
     g_key_file_load_from_data (key_file, default_config, strlen(default_config),
@@ -257,7 +257,7 @@ void config_load_defaults () {
     config_save ();
 }
 
-void config_save () {
+void config_save (void) {
     g_autoptr(GError) error = NULL;
 
     if (!g_key_file_save_to_file (key_file, conf_filepath, &error)) {

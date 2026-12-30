@@ -95,7 +95,7 @@ GuImportGui* importgui_init (GtkBuilder* builder) {
     return i;
 }
 
-void importgui_remove_all_panels () {
+void importgui_remove_all_panels (void) {
     GList* list = NULL;
 
     list = gtk_container_get_children (

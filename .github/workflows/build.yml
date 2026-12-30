@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           ARCH="$(dpkg --print-architecture)"
-          VERSION="0.8.3+gummi2027.${{ github.run_number }}-1"
+          VERSION="2027.1-${{ github.run_number }}"
           PKGROOT="$RUNNER_TEMP/pkgroot"
           SHLIB_DIR="$RUNNER_TEMP/shlib"
           OUT_DIR="$RUNNER_TEMP/dist"
