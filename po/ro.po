@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-29 11:36+0200\n"
+"POT-Creation-Date: 2027-01-01 21:28+0100\n"
 "PO-Revision-Date: 2010-09-07 16:25+0200\n"
 "Last-Translator: Alexandru-Eugen Ichim <eugen@alexichim.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../data/ui/gummi.glade.h:1
 msgid "PDF Preview could not initialise."
-msgstr ""
+msgstr "Previzualizarea PDF nu a putut fi inițializată."
 
 #: ../data/ui/gummi.glade.h:2
 msgid "File:"
@@ -39,7 +39,7 @@ msgstr "Scara:"
 
 #: ../data/ui/gummi.glade.h:6
 msgid "Style:"
-msgstr ""
+msgstr "Stil:"
 
 #: ../data/ui/gummi.glade.h:7
 msgid "Unbracketed"
@@ -109,501 +109,531 @@ msgstr "Cea mai buna incadrare"
 msgid "Fit Page Width"
 msgstr "Incadreaza in Latimea Paginii"
 
-#: ../data/ui/gummi.glade.h:25 ../data/ui/prefs.glade.h:6
+#: ../data/ui/gummi.glade.h:24 ../data/ui/prefs.glade.h:77
+msgid "Crop margins"
+msgstr "Decupează marginile"
+
+#: ../data/ui/gummi.glade.h:26 ../data/ui/prefs.glade.h:6
 #, no-c-format
 msgid "50%"
 msgstr "50%"
 
-#: ../data/ui/gummi.glade.h:27 ../data/ui/prefs.glade.h:8
+#: ../data/ui/gummi.glade.h:28 ../data/ui/prefs.glade.h:8
 #, no-c-format
 msgid "70%"
 msgstr "70%"
 
-#: ../data/ui/gummi.glade.h:29 ../data/ui/prefs.glade.h:10
+#: ../data/ui/gummi.glade.h:30 ../data/ui/prefs.glade.h:10
 #, no-c-format
 msgid "85%"
 msgstr "85%"
 
-#: ../data/ui/gummi.glade.h:31 ../data/ui/prefs.glade.h:12
+#: ../data/ui/gummi.glade.h:32 ../data/ui/prefs.glade.h:12
 #, no-c-format
 msgid "100%"
 msgstr "100%"
 
-#: ../data/ui/gummi.glade.h:33 ../data/ui/prefs.glade.h:14
+#: ../data/ui/gummi.glade.h:34 ../data/ui/prefs.glade.h:14
 #, no-c-format
 msgid "125%"
 msgstr "125%"
 
-#: ../data/ui/gummi.glade.h:35 ../data/ui/prefs.glade.h:16
+#: ../data/ui/gummi.glade.h:36 ../data/ui/prefs.glade.h:16
 #, no-c-format
 msgid "150%"
 msgstr "150%"
 
-#: ../data/ui/gummi.glade.h:37 ../data/ui/prefs.glade.h:18
+#: ../data/ui/gummi.glade.h:38 ../data/ui/prefs.glade.h:18
 #, no-c-format
 msgid "200%"
 msgstr "200%"
 
-#: ../data/ui/gummi.glade.h:39 ../data/ui/prefs.glade.h:20
+#: ../data/ui/gummi.glade.h:40 ../data/ui/prefs.glade.h:20
 #, no-c-format
 msgid "300%"
 msgstr "300%"
 
-#: ../data/ui/gummi.glade.h:41 ../data/ui/prefs.glade.h:22
+#: ../data/ui/gummi.glade.h:42 ../data/ui/prefs.glade.h:22
 #, no-c-format
 msgid "400%"
 msgstr "400%"
 
-#: ../data/ui/gummi.glade.h:42
-msgid "Gummi - LaTeX Editor"
-msgstr "Gummi - Editorul de LaTeX"
-
 #: ../data/ui/gummi.glade.h:43
+msgid "Gummi2027 - LaTeX Editor"
+msgstr "Gummi2027 - Editor LaTeX"
+
+#: ../data/ui/gummi.glade.h:44
 msgid "_File"
 msgstr "_Fisier"
 
-#: ../data/ui/gummi.glade.h:44
+#: ../data/ui/gummi.glade.h:45
 msgid "New from _Template"
 msgstr "Nou din Sablon"
 
-#: ../data/ui/gummi.glade.h:45
+#: ../data/ui/gummi.glade.h:46
 msgid "_Open..."
 msgstr "Deschide..."
 
-#: ../data/ui/gummi.glade.h:46
+#: ../data/ui/gummi.glade.h:47
+msgid "Open _Main File..."
+msgstr "Deschide fișierul _principal..."
+
+#: ../data/ui/gummi.glade.h:48
+msgid "Open a main LaTeX file and all files included via \\input or \\include."
+msgstr ""
+"Deschide un fișier LaTeX principal și toate fișierele incluse prin \\input "
+"sau \\include."
+
+#: ../data/ui/gummi.glade.h:49
 msgid "Save _As..."
 msgstr "Salveaza Ca..."
 
-#: ../data/ui/gummi.glade.h:47
+#: ../data/ui/gummi.glade.h:50
 msgid "_Export to PDF"
 msgstr "_Exporta ca PDF"
 
-#: ../data/ui/gummi.glade.h:48
+#: ../data/ui/gummi.glade.h:51
 msgid "shouldnotseeme"
 msgstr "nuartrebuisamavezi"
 
-#: ../data/ui/gummi.glade.h:49
+#: ../data/ui/gummi.glade.h:52
 msgid "_Edit"
 msgstr "_Editeaza"
 
-#: ../data/ui/gummi.glade.h:50
+#: ../data/ui/gummi.glade.h:53
 msgid "_View"
 msgstr "_Vizualizare"
 
-#: ../data/ui/gummi.glade.h:51
+#: ../data/ui/gummi.glade.h:54
 msgid "_Statusbar"
 msgstr "Bara de _Status"
 
-#: ../data/ui/gummi.glade.h:52
+#: ../data/ui/gummi.glade.h:55
 msgid "_Toolbar"
 msgstr "Bara de Unelte"
 
-#: ../data/ui/gummi.glade.h:53
-#, fuzzy
+#: ../data/ui/gummi.glade.h:56
 msgid "_Right pane"
-msgstr "Panoul Dreapta"
+msgstr "Panoul din _dreapta"
 
-#: ../data/ui/gummi.glade.h:54
+#: ../data/ui/gummi.glade.h:57
 msgid ""
 "Use SyncTeX to scroll the preview to the part of the document that was last "
 "edited.\n"
 "\n"
 "Requires that the document is compiled with the SyncTeX typesetting option."
 msgstr ""
-
-#: ../data/ui/gummi.glade.h:57
-msgid "Sync Preview with Editor"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:58
-msgid "Page Layout in Preview"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:59
-#, fuzzy
-msgid "Single Page"
-msgstr "O Singura Linie"
+"Folosește SyncTeX pentru a derula previzualizarea la partea documentului "
+"editată ultima dată.\n"
+"\n"
+"Necesită ca documentul să fie compilat cu opțiunea de tehnoredactare SyncTeX."
 
 #: ../data/ui/gummi.glade.h:60
-msgid "Continuous, One Column"
-msgstr ""
+msgid "Sync Preview with Editor"
+msgstr "Sincronizează previzualizarea cu editorul"
 
 #: ../data/ui/gummi.glade.h:61
+msgid "Page Layout in Preview"
+msgstr "Aranjare pagini în previzualizare"
+
+#: ../data/ui/gummi.glade.h:62
+msgid "Single Page"
+msgstr "O singură pagină"
+
+#: ../data/ui/gummi.glade.h:63
+msgid "Continuous, One Column"
+msgstr "Continuu, o coloană"
+
+#: ../data/ui/gummi.glade.h:64
 msgid "_Fullscreen"
 msgstr "Ecran Complet"
 
-#: ../data/ui/gummi.glade.h:62
+#: ../data/ui/gummi.glade.h:65
 msgid "_Search"
 msgstr "Cauta"
 
-#: ../data/ui/gummi.glade.h:63
+#: ../data/ui/gummi.glade.h:66
 msgid "Find Ne_xt"
 msgstr "Cauta Urmatorul"
 
-#: ../data/ui/gummi.glade.h:64
+#: ../data/ui/gummi.glade.h:67
 msgid "Find Pre_vious"
 msgstr "Cauta Precedentul"
 
-#: ../data/ui/gummi.glade.h:65
-#, fuzzy
+#: ../data/ui/gummi.glade.h:68
 msgid "_Document"
-msgstr "Compileaza"
+msgstr "_Document"
 
-#: ../data/ui/gummi.glade.h:66
-#, fuzzy
+#: ../data/ui/gummi.glade.h:69
 msgid "Compile _Document"
-msgstr "Compileaza"
+msgstr "Compilează _documentul"
 
-#: ../data/ui/gummi.glade.h:67
+#: ../data/ui/gummi.glade.h:70
 msgid ""
 "Compile LaTeX document\n"
 "and update preview."
 msgstr ""
-
-#: ../data/ui/gummi.glade.h:69
-#, fuzzy
-msgid "Set Compilation Options"
-msgstr "Optiuni sablon:"
-
-#: ../data/ui/gummi.glade.h:70
-msgid "_Cleanup Build Files"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:71
-msgid "Run _Makeindex"
-msgstr ""
+"Compilează documentul LaTeX\n"
+"și actualizează previzualizarea."
 
 #: ../data/ui/gummi.glade.h:72
-msgid "Run _BibTeX"
-msgstr ""
+msgid "Set Compilation Options"
+msgstr "Setează opțiunile de compilare"
 
 #: ../data/ui/gummi.glade.h:73
-#, fuzzy
-msgid "Document _Statistics"
-msgstr "Statistici _Document"
+msgid "_Cleanup Build Files"
+msgstr "_Curăță fișierele de compilare"
 
 #: ../data/ui/gummi.glade.h:74
-#, fuzzy
-msgid "Enable S_pell Checking"
-msgstr "Verifica ortografia pentru limba:"
+msgid "Purge Cac_he"
+msgstr "Golește cac_he-ul"
 
 #: ../data/ui/gummi.glade.h:75
-msgid "Enable S_nippets"
-msgstr ""
+msgid "Remove all cached build and preview files."
+msgstr "Elimină toate fișierele de compilare și previzualizare din cache."
 
 #: ../data/ui/gummi.glade.h:76
-msgid "_Project"
-msgstr ""
+msgid "Run _Makeindex"
+msgstr "Rulează _Makeindex"
 
 #: ../data/ui/gummi.glade.h:77
-#, fuzzy
-msgid "Create new Project"
-msgstr "Creeaza un nou document"
+msgid "Run _BibTeX"
+msgstr "Rulează _BibTeX"
 
-#: ../data/ui/gummi.glade.h:78 ../src/gui/gui-menu.c:574
-#, fuzzy
+#: ../data/ui/gummi.glade.h:78
+msgid "Document _Statistics"
+msgstr "_Statistici document"
+
+#: ../data/ui/gummi.glade.h:79
+msgid "Highlight Changes vs. _Git Revision..."
+msgstr "Evidențiază modificările față de o revizie _Git..."
+
+#: ../data/ui/gummi.glade.h:80 ../src/gui/gui-menu.c:485
+msgid "Highlight text added or changed since a selected Git commit."
+msgstr "Evidențiază textul adăugat sau modificat de la un commit Git selectat."
+
+#: ../data/ui/gummi.glade.h:81
+msgid "Enable S_pell Checking"
+msgstr "Activează verificarea _ortografică"
+
+#: ../data/ui/gummi.glade.h:82
+msgid "Enable S_nippets"
+msgstr "Activează _fragmentele"
+
+#: ../data/ui/gummi.glade.h:83
+msgid "_Project"
+msgstr "_Proiect"
+
+#: ../data/ui/gummi.glade.h:84
+msgid "Create new Project"
+msgstr "Creează proiect nou"
+
+#: ../data/ui/gummi.glade.h:85 ../src/gui/gui-menu.c:834
 msgid ""
 "This function requires the current\n"
 "active document to be saved. "
-msgstr "Aceasta functie necesita activarea\n"
-
-#: ../data/ui/gummi.glade.h:80
-msgid "Open Project"
 msgstr ""
+"Această funcție necesită ca documentul\n"
+"activ curent să fie salvat. "
 
-#: ../data/ui/gummi.glade.h:81
-#, fuzzy
+#: ../data/ui/gummi.glade.h:87
+msgid "Open Project"
+msgstr "Deschide proiect"
+
+#: ../data/ui/gummi.glade.h:88
 msgid "Close Project"
-msgstr "Creeaza un nou document"
+msgstr "Închide proiectul"
 
-#: ../data/ui/gummi.glade.h:82
+#: ../data/ui/gummi.glade.h:89
 msgid "_Help"
 msgstr "Ajutor"
 
-#: ../data/ui/gummi.glade.h:83
+#: ../data/ui/gummi.glade.h:90
 msgid "User _Guide"
-msgstr ""
+msgstr "_Ghidul utilizatorului"
 
-#: ../data/ui/gummi.glade.h:84
+#: ../data/ui/gummi.glade.h:91
 msgid "New"
-msgstr ""
+msgstr "Nou"
 
-#: ../data/ui/gummi.glade.h:85
+#: ../data/ui/gummi.glade.h:92
 msgid "Open"
 msgstr "Deschide"
 
-#: ../data/ui/gummi.glade.h:86
+#: ../data/ui/gummi.glade.h:93
 msgid "Save"
 msgstr "Salveaza"
 
-#: ../data/ui/gummi.glade.h:87
+#: ../data/ui/gummi.glade.h:94
 msgid "toolbutton5"
 msgstr "butonunelte5"
 
-#: ../data/ui/gummi.glade.h:88
+#: ../data/ui/gummi.glade.h:95
 msgid "toolbutton6"
 msgstr "butonunelte6"
 
-#: ../data/ui/gummi.glade.h:89
+#: ../data/ui/gummi.glade.h:96
 msgid "toolbutton7"
 msgstr "butonunelte7"
 
-#: ../data/ui/gummi.glade.h:90
+#: ../data/ui/gummi.glade.h:97
 msgid "toolbutton1"
 msgstr "butonunelte1"
 
-#: ../data/ui/gummi.glade.h:91
+#: ../data/ui/gummi.glade.h:98
 msgid "toolbutton2"
 msgstr "butonunelte2"
 
-#: ../data/ui/gummi.glade.h:92
+#: ../data/ui/gummi.glade.h:99
 msgid "toolbutton3"
 msgstr "butonunelte3"
 
-#: ../data/ui/gummi.glade.h:93
-#, fuzzy
+#: ../data/ui/gummi.glade.h:100
 msgid "  "
-msgstr "        "
+msgstr "  "
 
-#: ../data/ui/gummi.glade.h:94
+#: ../data/ui/gummi.glade.h:101
 msgid "Image"
 msgstr "Imagine"
 
-#: ../data/ui/gummi.glade.h:95
+#: ../data/ui/gummi.glade.h:102
 msgid "Table"
 msgstr "Tabel"
 
-#: ../data/ui/gummi.glade.h:96
+#: ../data/ui/gummi.glade.h:103
 msgid "Matrix"
 msgstr "Matrice"
 
-#: ../data/ui/gummi.glade.h:97
+#: ../data/ui/gummi.glade.h:104
 msgid "Bibliography"
 msgstr "Bibliografie"
 
-#: ../data/ui/gummi.glade.h:98
+#: ../data/ui/gummi.glade.h:105
 msgid "Previous"
 msgstr "Precedentul"
 
-#: ../data/ui/gummi.glade.h:99
+#: ../data/ui/gummi.glade.h:106
 msgid "Next"
 msgstr "Urmatorul"
 
-#: ../data/ui/gummi.glade.h:100
+#: ../data/ui/gummi.glade.h:107
 msgid "0"
 msgstr "0"
 
-#: ../data/ui/gummi.glade.h:101
+#: ../data/ui/gummi.glade.h:108 ../src/gui/gui-preview.c:2108
 msgid "of 0"
 msgstr "din 0"
 
-#: ../data/ui/gummi.glade.h:102
+#: ../data/ui/gummi.glade.h:109 ../src/gui/gui-preview.c:622
+msgid "Up to date"
+msgstr "Actualizat"
+
+#: ../data/ui/gummi.glade.h:110
 msgid "Preview Pane"
 msgstr "Panou de Previzualizare"
 
-#: ../data/ui/gummi.glade.h:103
+#: ../data/ui/gummi.glade.h:111
 msgid "Build Log"
-msgstr ""
+msgstr "Jurnal de compilare"
 
-#: ../data/ui/gummi.glade.h:104
+#: ../data/ui/gummi.glade.h:112
 msgid "Nr of files:"
-msgstr ""
+msgstr "Nr. de fișiere:"
 
-#: ../data/ui/gummi.glade.h:105
+#: ../data/ui/gummi.glade.h:113
 msgid "Root path:"
-msgstr ""
+msgstr "Calea rădăcină:"
 
-#: ../data/ui/gummi.glade.h:106
-#, fuzzy
+#: ../data/ui/gummi.glade.h:114
 msgid "Project name:"
-msgstr "Compileaza"
+msgstr "Numele proiectului:"
 
-#: ../data/ui/gummi.glade.h:107 ../data/ui/prefs.glade.h:28
+#: ../data/ui/gummi.glade.h:115 ../data/ui/prefs.glade.h:28
 msgid "   "
-msgstr ""
+msgstr "   "
 
-#: ../data/ui/gummi.glade.h:108
-#, fuzzy
+#: ../data/ui/gummi.glade.h:116
 msgid "Document"
-msgstr "Compileaza"
+msgstr "Document"
 
-#: ../data/ui/gummi.glade.h:109
-#, fuzzy
+#: ../data/ui/gummi.glade.h:117
 msgid "File path"
-msgstr "Salvare de fisier:"
+msgstr "Calea fișierului"
 
-#: ../data/ui/gummi.glade.h:110
+#: ../data/ui/gummi.glade.h:118
 msgid ""
 "Select a file to add it \n"
 "to the active project. "
 msgstr ""
+"Selectează un fișier pentru a-l adăuga \n"
+"la proiectul activ. "
 
-#: ../data/ui/gummi.glade.h:112
+#: ../data/ui/gummi.glade.h:120
 msgid ""
 "Remove the selected\n"
 "file from the project."
 msgstr ""
+"Elimină fișierul selectat\n"
+"din proiect."
 
-#: ../data/ui/gummi.glade.h:114
+#: ../data/ui/gummi.glade.h:122
 msgid "Project"
-msgstr ""
+msgstr "Proiect"
 
-#: ../data/ui/gummi.glade.h:115
+#: ../data/ui/gummi.glade.h:123
 msgid "Filename:"
 msgstr "Nume Fisier:"
 
 #. NOTE gtk3s bar doesn't place text inside the widget anymore :/
 #. gtk_progress_bar_set_text (gummi->biblio->progressbar,
 #. _("no bibliography file detected"));
-#: ../data/ui/gummi.glade.h:116 ../src/gui/gui-main.c:649
+#: ../data/ui/gummi.glade.h:124 ../src/gui/gui-main.c:781
 msgid "none"
 msgstr "deloc"
 
-#: ../data/ui/gummi.glade.h:117
+#: ../data/ui/gummi.glade.h:125
 msgid "References:"
 msgstr "Referinte:"
 
-#: ../data/ui/gummi.glade.h:118 ../src/gui/gui-main.c:650
+#: ../data/ui/gummi.glade.h:126 ../src/gui/gui-main.c:782
 msgid "N/A"
 msgstr "Indisponibil"
 
-#: ../data/ui/gummi.glade.h:119
+#: ../data/ui/gummi.glade.h:127
 msgid "Detect"
-msgstr ""
+msgstr "Detectează"
 
-#: ../data/ui/gummi.glade.h:120
+#: ../data/ui/gummi.glade.h:128
 msgid ""
 "Detect mention of a bibtex\n"
 "file in the current document"
 msgstr ""
+"Detectează menționarea unui fișier\n"
+"BibTeX în documentul curent"
 
-#: ../data/ui/gummi.glade.h:122
+#: ../data/ui/gummi.glade.h:130
 msgid "Compile"
 msgstr "Compileaza"
 
-#: ../data/ui/gummi.glade.h:123
-#, fuzzy
+#: ../data/ui/gummi.glade.h:131
 msgid ""
 "Compile the active \n"
 "bibliography database"
-msgstr "Compilarea fisierului de bibliografie"
+msgstr ""
+"Compilează baza de date \n"
+"bibliografică activă"
 
-#: ../data/ui/gummi.glade.h:125
+#: ../data/ui/gummi.glade.h:133
 msgid "no bibliography file detected"
 msgstr "nu a fost detectat niciun fisier de bibliografie"
 
-#: ../data/ui/gummi.glade.h:126
+#: ../data/ui/gummi.glade.h:134
 msgid "Title"
 msgstr "Titlu"
 
-#: ../data/ui/gummi.glade.h:127
+#: ../data/ui/gummi.glade.h:135
 msgid "Author"
-msgstr ""
+msgstr "Autor"
 
-#: ../data/ui/gummi.glade.h:128
+#: ../data/ui/gummi.glade.h:136
 msgid "Year"
-msgstr ""
+msgstr "An"
 
-#: ../data/ui/gummi.glade.h:129
+#: ../data/ui/gummi.glade.h:137
 msgid "filter:"
 msgstr "filtru:"
 
-#: ../data/ui/gummi.glade.h:130
-#, fuzzy
-msgid "Document statistics"
-msgstr "Statistici _Document"
-
-#: ../data/ui/gummi.glade.h:131
-#, fuzzy
-msgid "Document name"
-msgstr "Compileaza"
-
-#: ../data/ui/gummi.glade.h:132
-#, fuzzy
-msgid "Words in:"
-msgstr "Text ingrosat"
-
-#: ../data/ui/gummi.glade.h:133
-#, fuzzy
-msgid "       "
-msgstr "        "
-
-#: ../data/ui/gummi.glade.h:134
-#, fuzzy
-msgid "text"
-msgstr "Text ingrosat"
-
-#: ../data/ui/gummi.glade.h:135
-msgid "headers"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:136
-#, fuzzy
-msgid "float captions"
-msgstr "Optiuni sablon:"
-
-#: ../data/ui/gummi.glade.h:137
-msgid "Number of:"
-msgstr ""
-
 #: ../data/ui/gummi.glade.h:138
-msgid "floats"
-msgstr ""
+msgid "Document statistics"
+msgstr "Statistici document"
 
 #: ../data/ui/gummi.glade.h:139
-msgid "math environments"
-msgstr ""
+msgid "Document name"
+msgstr "Numele documentului"
 
 #: ../data/ui/gummi.glade.h:140
+msgid "Words in:"
+msgstr "Cuvinte în:"
+
+#: ../data/ui/gummi.glade.h:141
+msgid "       "
+msgstr "       "
+
+#: ../data/ui/gummi.glade.h:142
+msgid "text"
+msgstr "text"
+
+#: ../data/ui/gummi.glade.h:143
+msgid "headers"
+msgstr "anteturi"
+
+#: ../data/ui/gummi.glade.h:144
+msgid "float captions"
+msgstr "legende flotante"
+
+#: ../data/ui/gummi.glade.h:145
+msgid "Number of:"
+msgstr "Număr de:"
+
+#: ../data/ui/gummi.glade.h:146
+msgid "floats"
+msgstr "obiecte flotante"
+
+#: ../data/ui/gummi.glade.h:147
+msgid "math environments"
+msgstr "medii matematice"
+
+#: ../data/ui/gummi.glade.h:148
 msgid "Find"
 msgstr "Cauta"
 
-#: ../data/ui/gummi.glade.h:141
+#: ../data/ui/gummi.glade.h:149
 msgid "Search for:"
 msgstr "Cauta:"
 
-#: ../data/ui/gummi.glade.h:142
+#: ../data/ui/gummi.glade.h:150
 msgid "Replace with:"
 msgstr "Inlocuieste cu:"
 
-#: ../data/ui/gummi.glade.h:143
+#: ../data/ui/gummi.glade.h:151
 msgid "Match entire word only"
 msgstr "Potriveste doar pentru cuvantul intreg"
 
-#: ../data/ui/gummi.glade.h:144
+#: ../data/ui/gummi.glade.h:152
 msgid "Search backwards"
 msgstr "Cauta in urma"
 
-#: ../data/ui/gummi.glade.h:145
+#: ../data/ui/gummi.glade.h:153
 msgid "Match case"
 msgstr "Potriveste capitalizarea"
 
-#: ../data/ui/gummi.glade.h:146
+#: ../data/ui/gummi.glade.h:154
 msgid "_Replace"
 msgstr "Inlocuieste"
 
-#: ../data/ui/gummi.glade.h:147
+#: ../data/ui/gummi.glade.h:155
 msgid "Replace _All"
 msgstr "Inlocuieste Tot"
 
-#: ../data/ui/gummi.glade.h:148
-#, fuzzy
+#: ../data/ui/gummi.glade.h:156
 msgid "Create new document from template.."
-msgstr "Creeaza un nou document.."
+msgstr "Creează un document nou din șablon.."
 
-#: ../data/ui/gummi.glade.h:149
+#: ../data/ui/gummi.glade.h:157
 msgid ""
 "Make a template from the \n"
 "current active document."
 msgstr ""
+"Creează un șablon din \n"
+"documentul activ curent."
 
-#: ../data/ui/gummi.glade.h:151
+#: ../data/ui/gummi.glade.h:159
 msgid "Deletes the selected template"
-msgstr ""
+msgstr "Șterge șablonul selectat"
 
-#: ../data/ui/gummi.glade.h:152
+#: ../data/ui/gummi.glade.h:160
 msgid "Open the selected template"
-msgstr ""
+msgstr "Deschide șablonul selectat"
 
 #: ../data/ui/prefs.glade.h:1
 msgid "compile when idle for "
@@ -615,24 +645,23 @@ msgstr "compileaza la fiecare"
 
 #: ../data/ui/prefs.glade.h:23
 msgid "Always"
-msgstr ""
+msgstr "Întotdeauna"
 
 #: ../data/ui/prefs.glade.h:24
 msgid "Only when syncing preview with editor"
-msgstr ""
+msgstr "Doar la sincronizarea previzualizării cu editorul"
 
 #: ../data/ui/prefs.glade.h:25
 msgid "Never"
-msgstr ""
+msgstr "Niciodată"
 
 #: ../data/ui/prefs.glade.h:26
-msgid "Gummi Preferences"
-msgstr "Preferinte Gummi"
+msgid "Gummi2027 Preferences"
+msgstr "Preferințe Gummi2027"
 
 #: ../data/ui/prefs.glade.h:27
-#, fuzzy
 msgid "Text wrapping"
-msgstr "Infasurare text:"
+msgstr "Încadrarea textului"
 
 #: ../data/ui/prefs.glade.h:29
 msgid "Enable text wrapping"
@@ -643,18 +672,16 @@ msgid "Do not split words over two lines"
 msgstr "Nu imparti cuvintele in doua randuri"
 
 #: ../data/ui/prefs.glade.h:31
-#, fuzzy
 msgid "Line numbers"
-msgstr "Numarul liniilor:"
+msgstr "Numere de linie"
 
 #: ../data/ui/prefs.glade.h:32
 msgid "Display line numbers"
 msgstr "Afiseaza numarul liniilor"
 
 #: ../data/ui/prefs.glade.h:33
-#, fuzzy
 msgid "Highlighting"
-msgstr "Evidentierea liniilor:"
+msgstr "Evidențiere"
 
 #: ../data/ui/prefs.glade.h:34
 msgid "Highlight current line"
@@ -666,16 +693,15 @@ msgstr "Vizualizare"
 
 #: ../data/ui/prefs.glade.h:36
 msgid "Tab stops"
-msgstr ""
+msgstr "Tabulatoare"
 
 #: ../data/ui/prefs.glade.h:37
-#, fuzzy
 msgid "Tab width:"
-msgstr "Inlocuieste cu:"
+msgstr "Lățime tab:"
 
 #: ../data/ui/prefs.glade.h:38
 msgid "Insert _spaces instead of tabs"
-msgstr ""
+msgstr "Inserează _spații în loc de taburi"
 
 #: ../data/ui/prefs.glade.h:39
 msgid "Automatic Indentation"
@@ -683,7 +709,7 @@ msgstr "Indentare automată"
 
 #: ../data/ui/prefs.glade.h:40
 msgid "_Enable automatic indentation"
-msgstr ""
+msgstr "_Activează indentarea automată"
 
 #: ../data/ui/prefs.glade.h:41
 msgid "Snippets"
@@ -691,12 +717,11 @@ msgstr "Fragmente de text"
 
 #: ../data/ui/prefs.glade.h:42
 msgid "Configure snippets"
-msgstr ""
+msgstr "Configurează fragmentele"
 
 #: ../data/ui/prefs.glade.h:43
-#, fuzzy
 msgid "File saving"
-msgstr "Salvare de fisier:"
+msgstr "Salvarea fișierelor"
 
 #: ../data/ui/prefs.glade.h:44
 msgid "_Autosave files every"
@@ -711,135 +736,150 @@ msgid "Editor"
 msgstr "Editor"
 
 #: ../data/ui/prefs.glade.h:47
-#, fuzzy
 msgid "Editor font"
-msgstr "Font Editor:"
+msgstr "Fontul editorului"
 
 #: ../data/ui/prefs.glade.h:48
 msgid "Color Scheme"
 msgstr "Schemă de culori"
 
 #: ../data/ui/prefs.glade.h:49
-msgid "Font & Colors"
-msgstr ""
+msgid "Git diff highlighting"
+msgstr "Evidențiere diferențe Git"
 
 #: ../data/ui/prefs.glade.h:50
+msgid "Added / changed text color:"
+msgstr "Culoarea textului adăugat / modificat:"
+
+#: ../data/ui/prefs.glade.h:51
+msgid "Select Git diff highlight color"
+msgstr "Selectează culoarea de evidențiere pentru diferențe Git"
+
+#: ../data/ui/prefs.glade.h:52
+msgid "Added / changed background color:"
+msgstr "Culoarea de fundal pentru textul adăugat / modificat:"
+
+#: ../data/ui/prefs.glade.h:53
+msgid "Select Git diff background color"
+msgstr "Selectează culoarea de fundal pentru diferențe Git"
+
+#: ../data/ui/prefs.glade.h:54
+msgid "Font & Colors"
+msgstr "Font și culori"
+
+#: ../data/ui/prefs.glade.h:55
 msgid "Default Text"
 msgstr "Text Standard"
 
-#: ../data/ui/prefs.glade.h:51
-#, fuzzy
-msgid "Typesetter command"
-msgstr "Comanda setare tip"
-
-#: ../data/ui/prefs.glade.h:52
-msgid "TeXLive with PdfTeX"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:53
-msgid "This program was not found on your system."
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:54
-msgid "TeXLive with XeTeX"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:55
-msgid "TeXLive with LuaTeX"
-msgstr ""
-
 #: ../data/ui/prefs.glade.h:56
-msgid "Rubber"
-msgstr ""
+msgid "Typesetter command"
+msgstr "Comandă de tehnoredactare"
 
 #: ../data/ui/prefs.glade.h:57
-msgid "Latexmk"
-msgstr ""
+msgid "TeXLive with PdfTeX"
+msgstr "TeXLive cu PdfTeX"
 
 #: ../data/ui/prefs.glade.h:58
-#, fuzzy
-msgid "Typesetter options"
-msgstr "Comanda setare tip"
+msgid "This program was not found on your system."
+msgstr "Acest program nu a fost găsit pe sistemul dvs."
 
 #: ../data/ui/prefs.glade.h:59
-msgid "Use shell-escape"
-msgstr ""
+msgid "TeXLive with XeTeX"
+msgstr "TeXLive cu XeTeX"
 
 #: ../data/ui/prefs.glade.h:60
-msgid "Enable SyncTeX"
-msgstr ""
+msgid "TeXLive with LuaTeX"
+msgstr "TeXLive cu LuaTeX"
 
 #: ../data/ui/prefs.glade.h:61
-msgid "Compilation steps"
-msgstr ""
+msgid "Rubber"
+msgstr "Rubber"
 
 #: ../data/ui/prefs.glade.h:62
-msgid "TeX → PDF"
-msgstr ""
+msgid "Latexmk"
+msgstr "Latexmk"
 
 #: ../data/ui/prefs.glade.h:63
-msgid "TeX → DVI → PDF"
-msgstr ""
+msgid "Typesetter options"
+msgstr "Opțiuni de tehnoredactare"
 
 #: ../data/ui/prefs.glade.h:64
-msgid "TeX → DVI → PS → PDF"
-msgstr ""
+msgid "Use shell-escape"
+msgstr "Folosește shell-escape"
 
 #: ../data/ui/prefs.glade.h:65
-#, fuzzy
-msgid "Compilation"
-msgstr "Legenda:"
+msgid "Enable SyncTeX"
+msgstr "Activează SyncTeX"
 
 #: ../data/ui/prefs.glade.h:66
-#, fuzzy
+msgid "Compilation steps"
+msgstr "Pași de compilare"
+
+#: ../data/ui/prefs.glade.h:67
+msgid "TeX → PDF"
+msgstr "TeX → PDF"
+
+#: ../data/ui/prefs.glade.h:68
+msgid "TeX → DVI → PDF"
+msgstr "TeX → DVI → PDF"
+
+#: ../data/ui/prefs.glade.h:69
+msgid "TeX → DVI → PS → PDF"
+msgstr "TeX → DVI → PS → PDF"
+
+#: ../data/ui/prefs.glade.h:70
+msgid "Compilation"
+msgstr "Compilare"
+
+#: ../data/ui/prefs.glade.h:71
 msgid "PDF compiling"
 msgstr "Compilare PDF"
 
-#: ../data/ui/prefs.glade.h:67
+#: ../data/ui/prefs.glade.h:72
 msgid "seconds"
 msgstr "secunde"
 
-#: ../data/ui/prefs.glade.h:68
-#, fuzzy
-msgid "Default zoom mode"
-msgstr "Text Standard"
-
-#: ../data/ui/prefs.glade.h:69
-msgid "Use animated scroll"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:70
-msgid "Cache size"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:71
-msgid "MB"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:72
-#, fuzzy
-msgid "Preview"
-msgstr "Panou de Previzualizare"
-
 #: ../data/ui/prefs.glade.h:73
-#, fuzzy
-msgid "Spell check language"
-msgstr "Verifica ortografia pentru limba:"
+msgid "Default zoom mode"
+msgstr "Mod de zoom implicit"
 
 #: ../data/ui/prefs.glade.h:74
-#, fuzzy
-msgid "PDF Exporting"
-msgstr "Compilare PDF"
+msgid "Use animated scroll"
+msgstr "Folosește derulare animată"
 
 #: ../data/ui/prefs.glade.h:75
-msgid "Automatically export PDF on document save"
-msgstr ""
+msgid "Cache size"
+msgstr "Dimensiune cache"
 
 #: ../data/ui/prefs.glade.h:76
-msgid "Miscellaneous"
-msgstr ""
+msgid "MB"
+msgstr "MB"
 
-#: ../data/ui/prefs.glade.h:77
+#: ../data/ui/prefs.glade.h:78
+msgid "pixels on each side"
+msgstr "pixeli pe fiecare parte"
+
+#: ../data/ui/prefs.glade.h:79
+msgid "Preview"
+msgstr "Previzualizare"
+
+#: ../data/ui/prefs.glade.h:80
+msgid "Spell check language"
+msgstr "Limba verificării ortografice"
+
+#: ../data/ui/prefs.glade.h:81
+msgid "PDF Exporting"
+msgstr "Export PDF"
+
+#: ../data/ui/prefs.glade.h:82
+msgid "Automatically export PDF on document save"
+msgstr "Exportă automat PDF la salvarea documentului"
+
+#: ../data/ui/prefs.glade.h:83
+msgid "Miscellaneous"
+msgstr "Diverse"
+
+#: ../data/ui/prefs.glade.h:84
 msgid "_Reset defaults"
 msgstr "_Reseteaza setarile standard"
 
@@ -849,83 +889,76 @@ msgstr "Administrator fragmente de text"
 
 #: ../data/ui/snippets.glade.h:2
 msgid "_Reset"
-msgstr ""
+msgstr "_Resetează"
 
 #: ../data/ui/snippets.glade.h:3
-#, fuzzy
 msgid "Reset all snippets"
-msgstr "_Reseteaza setarile standard"
+msgstr "Resetează toate fragmentele"
 
 #: ../data/ui/snippets.glade.h:4
 msgid "Snippets:"
-msgstr ""
+msgstr "Fragmente:"
 
 #: ../data/ui/snippets.glade.h:5
-#, fuzzy
 msgid "Create a new snippet"
-msgstr "Creeaza un nou document"
+msgstr "Creează un fragment nou"
 
 #: ../data/ui/snippets.glade.h:6
-#, fuzzy
 msgid "Remove selected snippet"
-msgstr "_Reseteaza setarile standard"
+msgstr "Elimină fragmentul selectat"
 
 #: ../data/ui/snippets.glade.h:7
-#, fuzzy
 msgid "Edit:"
-msgstr "_Editeaza"
+msgstr "Editare:"
 
 #: ../data/ui/snippets.glade.h:8
 msgid "Insert macro"
-msgstr ""
+msgstr "Inserează macro"
 
 #: ../data/ui/snippets.glade.h:9
-#, fuzzy
 msgid "selected text"
-msgstr "Centreaza text"
+msgstr "text selectat"
 
 #: ../data/ui/snippets.glade.h:10
-#, fuzzy
 msgid "filename"
-msgstr "Nume Fisier:"
+msgstr "nume fișier"
 
 #: ../data/ui/snippets.glade.h:11
 msgid "basename"
-msgstr ""
+msgstr "nume de bază"
 
 #: ../data/ui/snippets.glade.h:12
 msgid "Activation"
 msgstr "Activare"
 
 #: ../data/ui/snippets.glade.h:13
-#, fuzzy
 msgid "    "
-msgstr "        "
+msgstr "    "
 
 #: ../data/ui/snippets.glade.h:14
 msgid "Tab trigger:"
-msgstr ""
+msgstr "Declanșator tab:"
 
 #: ../data/ui/snippets.glade.h:15
 msgid "Shortcut key:"
-msgstr ""
+msgstr "Tastă rapidă:"
 
 #: ../src/gui/gui-import.c:173
 #, c-format
 msgid "%s: No such file or directory\n"
-msgstr ""
+msgstr "%s: Nu există un astfel de fișier sau director\n"
 
 #: ../src/gui/gui-infoscreen.c:117
 msgid "PDF preview could not initialise."
-msgstr ""
+msgstr "Previzualizarea PDF nu a putut fi inițializată."
 
 #: ../src/gui/gui-infoscreen.c:118
 msgid "Document appears to be empty or invalid."
-msgstr ""
+msgstr "Documentul pare să fie gol sau invalid."
 
 #: ../src/gui/gui-infoscreen.c:119
 msgid "Compilation program is missing."
-msgstr ""
+msgstr "Programul de compilare lipsește."
 
 #: ../src/gui/gui-infoscreen.c:128
 msgid ""
@@ -934,6 +967,10 @@ msgid ""
 "are resolved. Additional information is available on\n"
 "the Build log tab.\n"
 msgstr ""
+"Documentul activ conține erori. Funcția de previzualizare\n"
+"în timp real va fi reluată automat după rezolvarea acestor\n"
+"erori. Informații suplimentare sunt disponibile în fila\n"
+"Jurnal de compilare.\n"
 
 #: ../src/gui/gui-infoscreen.c:133
 msgid ""
@@ -942,450 +979,373 @@ msgid ""
 "load the default text or use the Project menu to add\n"
 "it to an active project.\n"
 msgstr ""
+"Documentul activ curent pare să fie un fișier LaTeX\n"
+"invalid. Puteți continua lucrul la el, puteți încărca\n"
+"textul implicit sau puteți folosi meniul Proiect pentru\n"
+"a-l adăuga la un proiect activ.\n"
 
 #: ../src/gui/gui-infoscreen.c:138
 msgid ""
 "The selected compilation program could not be located.\n"
 "Please restore the program or select an alternative\n"
 "typesetter command from the Preferences menu. The\n"
-"live preview function will not resume until Gummi\n"
+"live preview function will not resume until Gummi2027\n"
 "is restarted.\n"
 msgstr ""
+"Programul de compilare selectat nu a putut fi localizat.\n"
+"Vă rugăm să restaurați programul sau să selectați o\n"
+"comandă de tehnoredactare alternativă din meniul Preferințe.\n"
+"Funcția de previzualizare în timp real nu va fi reluată\n"
+"până când Gummi2027 nu este repornit.\n"
 
-#: ../src/gui/gui-main.c:352
+#: ../src/gui/gui-main.c:383
 #, c-format
 msgid "Swap file exists for %s, do you want to recover from it?"
-msgstr ""
+msgstr "Există un fișier swap pentru %s, doriți să recuperați din el?"
 
-#: ../src/gui/gui-main.c:404 ../src/latex.c:260
+#: ../src/gui/gui-main.c:499
+#, c-format
+msgid "Opened main file '%s' (%d included file(s) opened)"
+msgstr ""
+"S-a deschis fișierul principal '%s' (%d fișier(e) inclus(e) deschis(e))"
+
+#: ../src/gui/gui-main.c:526 ../src/latex.c:1042
 msgid "The file already exists. Overwrite?"
-msgstr ""
+msgstr "Fișierul există deja. Suprascrieți?"
 
-#: ../src/gui/gui-main.c:422
+#: ../src/gui/gui-main.c:542
 msgid ""
 "The content of the file has been changed externally. Saving will remove any "
 "external modifications."
 msgstr ""
+"Conținutul fișierului a fost modificat extern. Salvarea va elimina orice "
+"modificări externe."
 
 #. add Loading message to status bar
-#: ../src/gui/gui-main.c:525
+#: ../src/gui/gui-main.c:656
 #, c-format
 msgid "Loading template ..."
-msgstr ""
+msgstr "Se încarcă șablonul ..."
 
-#: ../src/gui/gui-main.c:594
-#, fuzzy
+#: ../src/gui/gui-main.c:726
 msgid "Compiling bibliography file.."
-msgstr "Compilarea fisierului de bibliografie"
+msgstr "Se compilează fișierul de bibliografie.."
 
-#: ../src/gui/gui-main.c:601
-#, fuzzy
+#: ../src/gui/gui-main.c:733
 msgid "Error compiling bibliography file or none detected.."
 msgstr ""
-"Eroare in timpul compilarii bibliografiei sau nicio bibliografie nu a fost "
-"detectata.."
+"Eroare la compilarea fișierului de bibliografie sau nu a fost detectat "
+"niciunul.."
 
-#: ../src/gui/gui-main.c:645
-#, fuzzy
+#: ../src/gui/gui-main.c:777
 msgid "No bibliography file detected in document.."
-msgstr "nu a fost detectat niciun fisier de bibliografie"
+msgstr "Nu a fost detectat niciun fișier de bibliografie în document.."
 
-#: ../src/gui/gui-main.c:747
+#: ../src/gui/gui-main.c:879
 msgid "This document has unsaved changes"
-msgstr ""
+msgstr "Acest document are modificări nesalvate"
 
-#: ../src/gui/gui-main.c:750
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:882
+#, c-format
 msgid "Do you want to save the changes to %s before closing?"
-msgstr "Doriti sa salvati modificarile facute?"
+msgstr "Doriți să salvați modificările din %s înainte de închidere?"
 
-#: ../src/gui/gui-main.c:751
-#, fuzzy
+#: ../src/gui/gui-main.c:883
 msgid "this document"
-msgstr "Creeaza un nou document"
+msgstr "acest document"
 
-#: ../src/gui/gui-main.c:754
+#: ../src/gui/gui-main.c:886
 msgid "_Close without Saving"
-msgstr ""
+msgstr "În_chide fără salvare"
 
-#: ../src/gui/gui-main.c:755 ../src/gui/gui-main.c:793
-#: ../src/gui/gui-main.c:831
+#: ../src/gui/gui-main.c:887 ../src/gui/gui-main.c:926
+#: ../src/gui/gui-main.c:964 ../src/gui/gui-menu.c:537
 msgid "_Cancel"
-msgstr ""
+msgstr "_Anulează"
 
-#: ../src/gui/gui-main.c:756
-#, fuzzy
+#: ../src/gui/gui-main.c:888
 msgid "_Save As"
-msgstr "Salveaza Ca..."
+msgstr "Salvează _ca"
 
-#: ../src/gui/gui-main.c:781
-#, fuzzy
+#: ../src/gui/gui-main.c:913
 msgid "Open LaTeX document"
-msgstr "Creeaza un nou document"
+msgstr "Deschide document LaTeX"
 
-#: ../src/gui/gui-main.c:784
+#: ../src/gui/gui-main.c:916
 msgid "Select an image to insert"
-msgstr ""
+msgstr "Selectează o imagine de inserat"
 
-#: ../src/gui/gui-main.c:785
-#, fuzzy
+#: ../src/gui/gui-main.c:917
 msgid "Select bibliography file"
-msgstr "Compilarea fisierului de bibliografie"
+msgstr "Selectează fișierul de bibliografie"
 
-#: ../src/gui/gui-main.c:786
-#, fuzzy
+#: ../src/gui/gui-main.c:918
 msgid "Select project file"
-msgstr "Preferinte Gummi"
+msgstr "Selectează fișierul de proiect"
 
-#: ../src/gui/gui-main.c:794
-#, fuzzy
+#: ../src/gui/gui-main.c:919
+msgid "Open LaTeX main document"
+msgstr "Deschide documentul principal LaTeX"
+
+#: ../src/gui/gui-main.c:927
 msgid "_Open"
-msgstr "Deschide"
+msgstr "_Deschide"
 
-#: ../src/gui/gui-main.c:819
-#, fuzzy
+#: ../src/gui/gui-main.c:952
 msgid "Save LaTeX document"
-msgstr "Creeaza un nou document"
+msgstr "Salvează documentul LaTeX"
 
-#: ../src/gui/gui-main.c:820
-#, fuzzy
+#: ../src/gui/gui-main.c:953
 msgid "Save as LaTeX document"
-msgstr "Creeaza un nou document"
+msgstr "Salvează documentul LaTeX ca"
 
-#: ../src/gui/gui-main.c:821
+#: ../src/gui/gui-main.c:954
 msgid "Export to PDF"
 msgstr "Exporta ca PDF"
 
-#: ../src/gui/gui-main.c:824
-#, fuzzy
+#: ../src/gui/gui-main.c:957
 msgid "Create project"
-msgstr "Creeaza un nou document"
+msgstr "Creează proiect"
 
-#: ../src/gui/gui-main.c:832
-#, fuzzy
+#: ../src/gui/gui-main.c:965
 msgid "_Save"
-msgstr "Salveaza"
+msgstr "_Salvează"
 
-#: ../src/gui/gui-main.c:856
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:994 ../src/gui/gui-main.c:996
+#: ../src/gui/gui-main.c:998
 msgid "Unsaved Document"
-msgstr "Compileaza"
+msgstr "Document nesalvat"
 
-#: ../src/gui/gui-main.c:877
-#, fuzzy
+#: ../src/gui/gui-main.c:1017
 msgid "LaTeX files"
-msgstr "Deschide un Fisier"
+msgstr "Fișiere LaTeX"
 
 #. Only \insertgraphics uses this section now. Make sure
 #. * the patterns & mimes are correct before assigning it
 #. * for other functions
-#: ../src/gui/gui-main.c:894
-#, fuzzy
+#: ../src/gui/gui-main.c:1034
 msgid "Supported Image files"
-msgstr "Imagine"
+msgstr "Fișiere imagine suportate"
 
-#: ../src/gui/gui-main.c:909
+#: ../src/gui/gui-main.c:1049
 msgid "Bibtex files"
-msgstr ""
+msgstr "Fișiere BibTeX"
 
-#: ../src/gui/gui-main.c:915
-#, fuzzy
-msgid "Gummi project files"
-msgstr "Preferinte Gummi"
+#: ../src/gui/gui-main.c:1055
+msgid "Gummi2027 project files"
+msgstr "Fișiere de proiect Gummi2027"
 
-#: ../src/gui/gui-menu.c:132
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:1172
+#, c-format
+msgid "Highlighting changes since commit %s"
+msgstr "Se evidențiază modificările de la commit-ul %s"
+
+#: ../src/gui/gui-main.c:1177
+msgid "Git diff highlighting disabled."
+msgstr "Evidențierea diferențelor Git este dezactivată."
+
+#: ../src/gui/gui-menu.c:152
+#, c-format
 msgid "Error loading recent file: %s"
-msgstr "Eroare la incarcarea fisierului recent: "
+msgstr "Eroare la încărcarea fișierului recent: %s"
 
-#: ../src/gui/gui-menu.c:385
+#: ../src/gui/gui-menu.c:409
 msgid "Successfully removed build files.."
-msgstr ""
+msgstr "Fișierele de compilare au fost eliminate cu succes.."
 
-#: ../src/gui/gui-menu.c:388
+#: ../src/gui/gui-menu.c:412
 msgid "Error removing build files.."
-msgstr ""
-
-#: ../src/gui/gui-menu.c:395
-msgid "Running Makeindex.."
-msgstr ""
-
-#: ../src/gui/gui-menu.c:398
-msgid "Error running Makeindex.."
-msgstr ""
-
-#: ../src/gui/gui-menu.c:422
-#, fuzzy
-msgid "Words in text"
-msgstr "Text ingrosat"
-
-#: ../src/gui/gui-menu.c:423
-msgid "Words in headers"
-msgstr ""
-
-#: ../src/gui/gui-menu.c:424
-msgid "Words in float captions"
-msgstr ""
-
-#: ../src/gui/gui-menu.c:425
-msgid "Number of headers"
-msgstr ""
-
-#: ../src/gui/gui-menu.c:426
-msgid "Number of floats"
-msgstr ""
-
-#: ../src/gui/gui-menu.c:427
-msgid "Number of math inlines"
-msgstr ""
+msgstr "Eroare la eliminarea fișierelor de compilare.."
 
 #: ../src/gui/gui-menu.c:428
-msgid "Number of math displayed"
+#, c-format
+msgid "Cache purged (%d item(s) removed)."
+msgstr "Cache golit (%d element(e) eliminat(e))."
+
+#: ../src/gui/gui-menu.c:433
+msgid "Cache is already empty."
+msgstr "Cache-ul este deja gol."
+
+#: ../src/gui/gui-menu.c:435
+msgid "Error purging cache.."
+msgstr "Eroare la golirea cache-ului.."
+
+#: ../src/gui/gui-menu.c:442
+msgid "Running Makeindex.."
+msgstr "Se rulează Makeindex.."
+
+#: ../src/gui/gui-menu.c:445
+msgid "Error running Makeindex.."
+msgstr "Eroare la rularea Makeindex.."
+
+#: ../src/gui/gui-menu.c:479
+#, c-format
+msgid "Highlight text added or changed since a Git commit (active: %s)."
 msgstr ""
+"Evidențiază textul adăugat sau modificat de la un commit Git (activ: %s)."
 
-#: ../src/gui/gui-menu.c:559
-#, fuzzy
+#: ../src/gui/gui-menu.c:489
+msgid ""
+"Current document is not in a Git repository; open to clear active highlight."
+msgstr ""
+"Documentul curent nu se află într-un depozit Git; deschideți pentru a șterge "
+"evidențierea activă."
+
+#: ../src/gui/gui-menu.c:492 ../src/gui/gui-menu.c:520
+msgid "Current directory is not part of a Git repository."
+msgstr "Directorul curent nu face parte dintr-un depozit Git."
+
+#: ../src/gui/gui-menu.c:527
+msgid "No Git commits found in repository."
+msgstr "Nu s-au găsit commit-uri Git în depozit."
+
+#: ../src/gui/gui-menu.c:533
+msgid "Select Git Revision"
+msgstr "Selectează revizia Git"
+
+#: ../src/gui/gui-menu.c:536
+msgid "_Clear Highlight"
+msgstr "Ș_terge evidențierea"
+
+#: ../src/gui/gui-menu.c:538
+msgid "_Highlight Changes"
+msgstr "_Evidențiază modificările"
+
+#: ../src/gui/gui-menu.c:553
+#, c-format
+msgid "Repository: %s  (active comparison: %s)"
+msgstr "Depozit: %s  (comparație activă: %s)"
+
+#: ../src/gui/gui-menu.c:557
+#, c-format
+msgid "Repository: %s  — choose a commit to highlight added or changed text:"
+msgstr ""
+"Depozit: %s  — alegeți un commit pentru a evidenția textul adăugat sau "
+"modificat:"
+
+#: ../src/gui/gui-menu.c:598
+msgid "Commit"
+msgstr "Commit"
+
+#: ../src/gui/gui-menu.c:603
+msgid "Date"
+msgstr "Dată"
+
+#: ../src/gui/gui-menu.c:609
+msgid "Message"
+msgstr "Mesaj"
+
+#: ../src/gui/gui-menu.c:679
+msgid "Words in text"
+msgstr "Cuvinte în text"
+
+#: ../src/gui/gui-menu.c:680
+msgid "Words in headers"
+msgstr "Cuvinte în anteturi"
+
+#: ../src/gui/gui-menu.c:681
+msgid "Words in float captions"
+msgstr "Cuvinte în legende flotante"
+
+#: ../src/gui/gui-menu.c:682
+msgid "Number of headers"
+msgstr "Număr de anteturi"
+
+#: ../src/gui/gui-menu.c:683
+msgid "Number of floats"
+msgstr "Număr de obiecte flotante"
+
+#: ../src/gui/gui-menu.c:684
+msgid "Number of math inlines"
+msgstr "Număr de formule în linie"
+
+#: ../src/gui/gui-menu.c:685
+msgid "Number of math displayed"
+msgstr "Număr de formule afișate"
+
+#: ../src/gui/gui-menu.c:819
 msgid "This function requires an active document"
-msgstr "Aceasta functie necesita activarea\n"
+msgstr "Această funcție necesită un document activ"
 
-#: ../src/gui/gui-preview.c:914
+#: ../src/gui/gui-preview.c:627
+msgid "Error & rebuilding twice"
+msgstr "Eroare și se recompilează (2x)"
+
+#: ../src/gui/gui-preview.c:628
+msgid "Rebuilding (twice)"
+msgstr "Se recompilează (2x)"
+
+#: ../src/gui/gui-preview.c:631
+msgid "Error & rebuilding"
+msgstr "Eroare și se recompilează"
+
+#: ../src/gui/gui-preview.c:632
+msgid "Rebuilding"
+msgstr "Se recompilează"
+
+#: ../src/gui/gui-preview.c:635
+msgid "Error"
+msgstr "Eroare"
+
+#: ../src/gui/gui-preview.c:1342
 #, c-format
 msgid "of %d"
-msgstr ""
+msgstr "din %d"
 
 #: ../src/gui/gui-snippets.c:325
 msgid ""
 "Duplicate activation tab trigger dectected! Please choose another one.\n"
 msgstr ""
+"A fost detectat un declanșator tab duplicat! Vă rugăm să alegeți altul.\n"
 
 #: ../src/gui/gui-snippets.c:339
-#, fuzzy
 msgid "Type a new shortcut"
-msgstr "Creeaza un nou document"
+msgstr "Tastați o nouă scurtătură"
 
 #: ../src/gui/gui-snippets.c:342
 msgid "Type a new shortcut, or press Backspace to clear"
-msgstr ""
+msgstr "Tastați o nouă scurtătură sau apăsați Backspace pentru a șterge"
 
 #: ../src/gui/gui-tabmanager.c:99
 msgid "_Yes"
-msgstr ""
+msgstr "_Da"
 
 #: ../src/gui/gui-tabmanager.c:101
 msgid "_No"
-msgstr ""
+msgstr "_Nu"
 
-#: ../src/editor.c:602
+#: ../src/editor.c:649
 msgid "Top reached, search from bottom?"
-msgstr ""
+msgstr "S-a ajuns la început, căutați de la sfârșit?"
 
-#: ../src/editor.c:609
+#: ../src/editor.c:656
 msgid "Bottom reached, search from top?"
-msgstr ""
+msgstr "S-a ajuns la sfârșit, căutați de la început?"
 
 #: ../src/iofunctions.c:128
-#, fuzzy, c-format
+#, c-format
 msgid "Saving %s..."
-msgstr "Salveaza Ca..."
+msgstr "Se salvează %s..."
 
-#: ../src/iofunctions.c:235
+#: ../src/iofunctions.c:237 ../src/iofunctions.c:242
 msgid "Can not convert text to UTF-8!\n"
-msgstr ""
+msgstr "Nu se poate converti textul în UTF-8!\n"
 
-#: ../src/latex.c:267
+#: ../src/latex.c:1057
+msgid "Unable to export PDF file: no PDF available yet.\n"
+msgstr ""
+"Nu se poate exporta fișierul PDF: nu există încă niciun PDF disponibil.\n"
+
+#: ../src/latex.c:1059
 #, c-format
 msgid "Unable to export PDF file: %s\n"
-msgstr ""
+msgstr "Nu se poate exporta fișierul PDF: %s\n"
 
-#: ../src/tabmanager.c:73
+#: ../src/tabmanager.c:74
 #, c-format
 msgid "Unsaved Document %d"
-msgstr ""
+msgstr "Document nesalvat %d"
 
-#: ../src/utils.c:158 ../src/utils.c:263
-#, fuzzy
+#: ../src/utils.c:182 ../src/utils.c:287
 msgid "Confirmation"
-msgstr "Legenda:"
-
-#, fuzzy
-#~ msgid "10"
-#~ msgstr "0"
-
-#, fuzzy
-#~ msgid "Bibliography compiled without errors"
-#~ msgstr "bibliografia a fost compilata fara erori"
-
-#, fuzzy
-#~ msgid "Error compiling bibliography file"
-#~ msgstr "eroare in timpul compilarii fisierului de bibliografie"
-
-#~ msgid "None"
-#~ msgstr "Deloc"
-
-#~ msgid "Check _Updates"
-#~ msgstr "Verifica pentru _Update-uri"
-
-#, fuzzy
-#~ msgid ""
-#~ "Currently installed:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "Currently available:\n"
-#~ "%s"
-#~ msgstr ""
-#~ "\n"
-#~ "\n"
-#~ "Disponibil momentan:\n"
-
-#~ msgid "Update Check"
-#~ msgstr "Verificare Update-uri"
-
-#, fuzzy
-#~ msgid "         "
-#~ msgstr "        "
-
-#~ msgid "Bold text"
-#~ msgstr "Text ingrosat"
-
-#~ msgid "Center text"
-#~ msgstr "Centreaza text"
-
-#~ msgid ""
-#~ "Error status for\n"
-#~ "active document"
-#~ msgstr ""
-#~ "Statutul erorii pentru\n"
-#~ "document activ"
-
-#~ msgid "Italic text"
-#~ msgstr "Text Inclinat"
-
-#~ msgid "Load a file"
-#~ msgstr "Deschide un Fisier"
-
-#~ msgid "Save the current file"
-#~ msgstr "Salveaza fisierul curent"
-
-#~ msgid "Underline text"
-#~ msgstr "Text subliniat"
-
-#, fuzzy
-#~ msgid "Include document"
-#~ msgstr "Creeaza un nou document"
-
-#, fuzzy
-#~ msgid "New document"
-#~ msgstr "Creeaza un nou document"
-
-#, fuzzy
-#~ msgid "Open file"
-#~ msgstr "Deschide Fisier..."
-
-#~ msgid ""
-#~ "Alignment of the\n"
-#~ "cell content."
-#~ msgstr ""
-#~ "Alinierea\n"
-#~ "continutului celulei"
-
-#~ msgid ""
-#~ "Determines whether the\n"
-#~ "cells have line borders. "
-#~ msgstr ""
-#~ "Determina daca\n"
-#~ "celulele au linii ca mergine."
-
-#~ msgid "Error output"
-#~ msgstr "Iesire erori"
-
-#, fuzzy
-#~ msgid ""
-#~ "PDF Preview could not initialize.\n"
-#~ "It appears your LaTeX document contains errors\n"
-#~ "Additional information is available on the \n"
-#~ "Error Output tab"
-#~ msgstr ""
-#~ "PDF-Previzualizare nu s-a putut initializa\n"
-#~ "\n"
-#~ "Se pare ca documentul LatTeX contine erori sau\n"
-#~ "programul `%s' nu a fost instalat.\n"
-#~ "Informatii aditionale sunt disponibile sunt disponibile in Iesirea de "
-#~ "Erori.\n"
-#~ "Va rog corectati erorile mentionate si faceti click aici\n"
-#~ "pentru a reincarca panoul de previzualizare."
-
-#~ msgid "_Compile Bibliography"
-#~ msgstr "_Compileaza Bibliografia"
-
-#~ msgid "_Insert Bibliography"
-#~ msgstr "_Insereaza Bibliografie"
-
-#, fuzzy
-#~ msgid "Customize"
-#~ msgstr "Compileaza"
-
-#~ msgid "pdflatex"
-#~ msgstr "pdflatex"
-
-#~ msgid "xelatex"
-#~ msgstr "xelatex"
-
-#, fuzzy
-#~ msgid "Autosaving file %s"
-#~ msgstr "Salvarea fisierului "
-
-#, fuzzy
-#~ msgid "The active tab is not a valid LaTeX document"
-#~ msgstr "Creeaza un nou document"
-
-#~ msgid "_Tools"
-#~ msgstr "Unelte"
-
-#~ msgid "_Autocheck Spelling"
-#~ msgstr "Verifica Automat Ortografia"
-
-#~ msgid "_Document Statistics"
-#~ msgstr "Statistici _Document"
-
-#~ msgid "Changes will become active on next start"
-#~ msgstr "Schimbarile vor deveni active dupa urmatoarea pornire"
-
-#~ msgid "PDF Compiling:"
-#~ msgstr "Compilare PDF:"
-
-#~ msgid "Save File..."
-#~ msgstr "Salveaza Fisier..."
-
-#~ msgid ".."
-#~ msgstr ".."
-
-#~ msgid "Article"
-#~ msgstr "Articol"
-
-#~ msgid "Book"
-#~ msgstr "Carte"
-
-#~ msgid "Letter"
-#~ msgstr "Scrisoare"
-
-#~ msgid "Report"
-#~ msgstr "Raport"
-
-#~ msgid "Currently installed:\n"
-#~ msgstr "Instalat momentan:\n"
-
-#~ msgid ""
-#~ "The server could not be contacted.\n"
-#~ "\n"
-#~ msgstr ""
-#~ "Serverul nu a putut fi contactat.\n"
-#~ "\n"
-
-#~ msgid "internet connection."
-#~ msgstr "conexiune la internet"
-
-#~ msgid "Error"
-#~ msgstr "Eroare"
-
-#~ msgid "Save?"
-#~ msgstr "Salvati?"
+msgstr "Confirmare"

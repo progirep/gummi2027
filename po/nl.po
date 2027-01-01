@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-29 11:36+0200\n"
+"POT-Creation-Date: 2027-01-01 21:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander van der Meij <alexvandermey@gmail.com>\n"
 "Language-Team: Dutch <LL@li.org>\n"
@@ -36,9 +36,8 @@ msgid "Style:"
 msgstr "Stijl:"
 
 #: ../data/ui/gummi.glade.h:7
-#, fuzzy
 msgid "Unbracketed"
-msgstr "Geen"
+msgstr "Zonder haakjes"
 
 #: ../data/ui/gummi.glade.h:8
 msgid "Parentheses"
@@ -104,156 +103,166 @@ msgstr "Passend"
 msgid "Fit Page Width"
 msgstr "Paginabreed"
 
-#: ../data/ui/gummi.glade.h:25 ../data/ui/prefs.glade.h:6
+#: ../data/ui/gummi.glade.h:24 ../data/ui/prefs.glade.h:77
+msgid "Crop margins"
+msgstr "Marges bijsnijden"
+
+#: ../data/ui/gummi.glade.h:26 ../data/ui/prefs.glade.h:6
 #, no-c-format
 msgid "50%"
 msgstr "50%"
 
-#: ../data/ui/gummi.glade.h:27 ../data/ui/prefs.glade.h:8
+#: ../data/ui/gummi.glade.h:28 ../data/ui/prefs.glade.h:8
 #, no-c-format
 msgid "70%"
 msgstr "70%"
 
-#: ../data/ui/gummi.glade.h:29 ../data/ui/prefs.glade.h:10
+#: ../data/ui/gummi.glade.h:30 ../data/ui/prefs.glade.h:10
 #, no-c-format
 msgid "85%"
 msgstr "85%"
 
-#: ../data/ui/gummi.glade.h:31 ../data/ui/prefs.glade.h:12
+#: ../data/ui/gummi.glade.h:32 ../data/ui/prefs.glade.h:12
 #, no-c-format
 msgid "100%"
 msgstr "100%"
 
-#: ../data/ui/gummi.glade.h:33 ../data/ui/prefs.glade.h:14
+#: ../data/ui/gummi.glade.h:34 ../data/ui/prefs.glade.h:14
 #, no-c-format
 msgid "125%"
 msgstr "125%"
 
-#: ../data/ui/gummi.glade.h:35 ../data/ui/prefs.glade.h:16
+#: ../data/ui/gummi.glade.h:36 ../data/ui/prefs.glade.h:16
 #, no-c-format
 msgid "150%"
 msgstr "150%"
 
-#: ../data/ui/gummi.glade.h:37 ../data/ui/prefs.glade.h:18
+#: ../data/ui/gummi.glade.h:38 ../data/ui/prefs.glade.h:18
 #, no-c-format
 msgid "200%"
 msgstr "200%"
 
-#: ../data/ui/gummi.glade.h:39 ../data/ui/prefs.glade.h:20
+#: ../data/ui/gummi.glade.h:40 ../data/ui/prefs.glade.h:20
 #, no-c-format
 msgid "300%"
 msgstr "300%"
 
-#: ../data/ui/gummi.glade.h:41 ../data/ui/prefs.glade.h:22
+#: ../data/ui/gummi.glade.h:42 ../data/ui/prefs.glade.h:22
 #, no-c-format
 msgid "400%"
 msgstr "400%"
 
-#: ../data/ui/gummi.glade.h:42
-msgid "Gummi - LaTeX Editor"
-msgstr ""
-
 #: ../data/ui/gummi.glade.h:43
+msgid "Gummi2027 - LaTeX Editor"
+msgstr "Gummi2027 - LaTeX-editor"
+
+#: ../data/ui/gummi.glade.h:44
 msgid "_File"
 msgstr "Bestand"
 
-#: ../data/ui/gummi.glade.h:44
+#: ../data/ui/gummi.glade.h:45
 msgid "New from _Template"
 msgstr "Nieuw vanuit template"
 
-#: ../data/ui/gummi.glade.h:45
-#, fuzzy
-msgid "_Open..."
-msgstr "Openen"
-
 #: ../data/ui/gummi.glade.h:46
+msgid "_Open..."
+msgstr "_Openen..."
+
+#: ../data/ui/gummi.glade.h:47
+msgid "Open _Main File..."
+msgstr "_Hoofdbestand openen..."
+
+#: ../data/ui/gummi.glade.h:48
+msgid "Open a main LaTeX file and all files included via \\input or \\include."
+msgstr ""
+"Een LaTeX-hoofdbestand en alle via \\input of \\include opgenomen bestanden "
+"openen."
+
+#: ../data/ui/gummi.glade.h:49
 msgid "Save _As..."
 msgstr "Opslaan als"
 
-#: ../data/ui/gummi.glade.h:47
+#: ../data/ui/gummi.glade.h:50
 msgid "_Export to PDF"
 msgstr "Exporteer naar PDF"
 
-#: ../data/ui/gummi.glade.h:48
+#: ../data/ui/gummi.glade.h:51
 msgid "shouldnotseeme"
-msgstr ""
+msgstr "shouldnotseeme"
 
-#: ../data/ui/gummi.glade.h:49
+#: ../data/ui/gummi.glade.h:52
 msgid "_Edit"
 msgstr "Wijzig"
 
-#: ../data/ui/gummi.glade.h:50
+#: ../data/ui/gummi.glade.h:53
 msgid "_View"
 msgstr "Bekijk"
 
-#: ../data/ui/gummi.glade.h:51
+#: ../data/ui/gummi.glade.h:54
 msgid "_Statusbar"
 msgstr "Statusbalk"
 
-#: ../data/ui/gummi.glade.h:52
+#: ../data/ui/gummi.glade.h:55
 msgid "_Toolbar"
 msgstr "Werkbalk"
 
-#: ../data/ui/gummi.glade.h:53
-#, fuzzy
+#: ../data/ui/gummi.glade.h:56
 msgid "_Right pane"
-msgstr "Zijpaneel"
+msgstr "_Rechterpaneel"
 
-#: ../data/ui/gummi.glade.h:54
-#, fuzzy
+#: ../data/ui/gummi.glade.h:57
 msgid ""
 "Use SyncTeX to scroll the preview to the part of the document that was last "
 "edited.\n"
 "\n"
 "Requires that the document is compiled with the SyncTeX typesetting option."
 msgstr ""
-"Gebruik SyncTeX om de voorbeschouwer naar het stuk document dat hetlaatst "
-"bewerkt is te bewegen"
+"Gebruik SyncTeX om de voorbeschouwer naar het laatst bewerkte deel van het "
+"document te scrollen.\n"
+"\n"
+"Vereist dat het document wordt gecompileerd met de SyncTeX-zetoptie."
 
-#: ../data/ui/gummi.glade.h:57
+#: ../data/ui/gummi.glade.h:60
 msgid "Sync Preview with Editor"
 msgstr "Sync Voorbeschouwer met Editor"
 
-#: ../data/ui/gummi.glade.h:58
+#: ../data/ui/gummi.glade.h:61
 msgid "Page Layout in Preview"
 msgstr "Pagina layout in voorbeschouwer"
 
-#: ../data/ui/gummi.glade.h:59
-#, fuzzy
+#: ../data/ui/gummi.glade.h:62
 msgid "Single Page"
-msgstr "Enkele lijn"
+msgstr "Enkele pagina"
 
-#: ../data/ui/gummi.glade.h:60
+#: ../data/ui/gummi.glade.h:63
 msgid "Continuous, One Column"
 msgstr "Continue, Eén Column"
 
-#: ../data/ui/gummi.glade.h:61
+#: ../data/ui/gummi.glade.h:64
 msgid "_Fullscreen"
 msgstr "Volledig scherm"
 
-#: ../data/ui/gummi.glade.h:62
+#: ../data/ui/gummi.glade.h:65
 msgid "_Search"
 msgstr "Zoeken"
 
-#: ../data/ui/gummi.glade.h:63
+#: ../data/ui/gummi.glade.h:66
 msgid "Find Ne_xt"
 msgstr "Zoek volgende"
 
-#: ../data/ui/gummi.glade.h:64
+#: ../data/ui/gummi.glade.h:67
 msgid "Find Pre_vious"
 msgstr "Zoek vorige"
 
-#: ../data/ui/gummi.glade.h:65
-#, fuzzy
+#: ../data/ui/gummi.glade.h:68
 msgid "_Document"
-msgstr "Compileer"
+msgstr "_Document"
 
-#: ../data/ui/gummi.glade.h:66
-#, fuzzy
+#: ../data/ui/gummi.glade.h:69
 msgid "Compile _Document"
-msgstr "Compileer"
+msgstr "Document _compileren"
 
-#: ../data/ui/gummi.glade.h:67
+#: ../data/ui/gummi.glade.h:70
 msgid ""
 "Compile LaTeX document\n"
 "and update preview."
@@ -261,179 +270,193 @@ msgstr ""
 "Compileer LaTeX document\n"
 "en update preview."
 
-#: ../data/ui/gummi.glade.h:69
+#: ../data/ui/gummi.glade.h:72
 msgid "Set Compilation Options"
 msgstr "Compileer Instellingen"
 
-#: ../data/ui/gummi.glade.h:70
+#: ../data/ui/gummi.glade.h:73
 msgid "_Cleanup Build Files"
 msgstr "Opruimen van bouw bestanden"
 
-#: ../data/ui/gummi.glade.h:71
+#: ../data/ui/gummi.glade.h:74
+msgid "Purge Cac_he"
+msgstr "Cac_he wissen"
+
+#: ../data/ui/gummi.glade.h:75
+msgid "Remove all cached build and preview files."
+msgstr "Alle gecachete bouw- en voorbeeldbestanden verwijderen."
+
+#: ../data/ui/gummi.glade.h:76
 msgid "Run _Makeindex"
 msgstr "Uitvoeren van _Makeindex"
 
-#: ../data/ui/gummi.glade.h:72
+#: ../data/ui/gummi.glade.h:77
 msgid "Run _BibTeX"
 msgstr "Uitvoeren van _BibTeX"
 
-#: ../data/ui/gummi.glade.h:73
-#, fuzzy
+#: ../data/ui/gummi.glade.h:78
 msgid "Document _Statistics"
-msgstr "Document _Statistieken"
+msgstr "Document_statistieken"
 
-#: ../data/ui/gummi.glade.h:74
-#, fuzzy
+#: ../data/ui/gummi.glade.h:79
+msgid "Highlight Changes vs. _Git Revision..."
+msgstr "Wijzigingen t.o.v. _Git-revisie markeren..."
+
+#: ../data/ui/gummi.glade.h:80 ../src/gui/gui-menu.c:485
+msgid "Highlight text added or changed since a selected Git commit."
+msgstr ""
+"Tekst markeren die sinds een geselecteerde Git-commit is toegevoegd of "
+"gewijzigd."
+
+#: ../data/ui/gummi.glade.h:81
 msgid "Enable S_pell Checking"
-msgstr "S_pellchecker inschakelen"
+msgstr "S_pellingcontrole inschakelen"
 
-#: ../data/ui/gummi.glade.h:75
+#: ../data/ui/gummi.glade.h:82
 msgid "Enable S_nippets"
 msgstr "S_nippets inschakelen"
 
-#: ../data/ui/gummi.glade.h:76
+#: ../data/ui/gummi.glade.h:83
 msgid "_Project"
-msgstr ""
+msgstr "_Project"
 
-#: ../data/ui/gummi.glade.h:77
-#, fuzzy
+#: ../data/ui/gummi.glade.h:84
 msgid "Create new Project"
-msgstr "Creëer nieuw document"
+msgstr "Nieuw project aanmaken"
 
-#: ../data/ui/gummi.glade.h:78 ../src/gui/gui-menu.c:574
-#, fuzzy
+#: ../data/ui/gummi.glade.h:85 ../src/gui/gui-menu.c:834
 msgid ""
 "This function requires the current\n"
 "active document to be saved. "
 msgstr ""
-"Deze functie vereist dat het \n"
-"actieve document opgeslagen is."
+"Deze functie vereist dat het huidige\n"
+"actieve document opgeslagen is. "
 
-#: ../data/ui/gummi.glade.h:80
+#: ../data/ui/gummi.glade.h:87
 msgid "Open Project"
-msgstr ""
+msgstr "Project openen"
 
-#: ../data/ui/gummi.glade.h:81
-#, fuzzy
+#: ../data/ui/gummi.glade.h:88
 msgid "Close Project"
-msgstr "Creëer nieuw document"
+msgstr "Project sluiten"
 
-#: ../data/ui/gummi.glade.h:82
+#: ../data/ui/gummi.glade.h:89
 msgid "_Help"
-msgstr ""
+msgstr "_Hulp"
 
-#: ../data/ui/gummi.glade.h:83
+#: ../data/ui/gummi.glade.h:90
 msgid "User _Guide"
 msgstr "Handleiding"
 
-#: ../data/ui/gummi.glade.h:84
+#: ../data/ui/gummi.glade.h:91
 msgid "New"
 msgstr "Nieuw"
 
-#: ../data/ui/gummi.glade.h:85
+#: ../data/ui/gummi.glade.h:92
 msgid "Open"
 msgstr "Openen"
 
-#: ../data/ui/gummi.glade.h:86
+#: ../data/ui/gummi.glade.h:93
 msgid "Save"
 msgstr "Opslaan"
 
-#: ../data/ui/gummi.glade.h:87
-msgid "toolbutton5"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:88
-msgid "toolbutton6"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:89
-msgid "toolbutton7"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:90
-msgid "toolbutton1"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:91
-msgid "toolbutton2"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:92
-msgid "toolbutton3"
-msgstr ""
-
-#: ../data/ui/gummi.glade.h:93
-msgid "  "
-msgstr ""
-
 #: ../data/ui/gummi.glade.h:94
+msgid "toolbutton5"
+msgstr "toolbutton5"
+
+#: ../data/ui/gummi.glade.h:95
+msgid "toolbutton6"
+msgstr "toolbutton6"
+
+#: ../data/ui/gummi.glade.h:96
+msgid "toolbutton7"
+msgstr "toolbutton7"
+
+#: ../data/ui/gummi.glade.h:97
+msgid "toolbutton1"
+msgstr "toolbutton1"
+
+#: ../data/ui/gummi.glade.h:98
+msgid "toolbutton2"
+msgstr "toolbutton2"
+
+#: ../data/ui/gummi.glade.h:99
+msgid "toolbutton3"
+msgstr "toolbutton3"
+
+#: ../data/ui/gummi.glade.h:100
+msgid "  "
+msgstr "  "
+
+#: ../data/ui/gummi.glade.h:101
 msgid "Image"
 msgstr "Afbeelding"
 
-#: ../data/ui/gummi.glade.h:95
+#: ../data/ui/gummi.glade.h:102
 msgid "Table"
 msgstr "Tabel"
 
-#: ../data/ui/gummi.glade.h:96
+#: ../data/ui/gummi.glade.h:103
 msgid "Matrix"
-msgstr ""
+msgstr "Matrix"
 
-#: ../data/ui/gummi.glade.h:97
+#: ../data/ui/gummi.glade.h:104
 msgid "Bibliography"
 msgstr "Bibliografie"
 
-#: ../data/ui/gummi.glade.h:98
+#: ../data/ui/gummi.glade.h:105
 msgid "Previous"
 msgstr "Vorige"
 
-#: ../data/ui/gummi.glade.h:99
+#: ../data/ui/gummi.glade.h:106
 msgid "Next"
 msgstr "Volgende"
 
-#: ../data/ui/gummi.glade.h:100
+#: ../data/ui/gummi.glade.h:107
 msgid "0"
 msgstr "0"
 
-#: ../data/ui/gummi.glade.h:101
+#: ../data/ui/gummi.glade.h:108 ../src/gui/gui-preview.c:2108
 msgid "of 0"
-msgstr ""
+msgstr "van 0"
 
-#: ../data/ui/gummi.glade.h:102
+#: ../data/ui/gummi.glade.h:109 ../src/gui/gui-preview.c:622
+msgid "Up to date"
+msgstr "Bijgewerkt"
+
+#: ../data/ui/gummi.glade.h:110
 msgid "Preview Pane"
 msgstr "Voorbeschouwer"
 
-#: ../data/ui/gummi.glade.h:103
+#: ../data/ui/gummi.glade.h:111
 msgid "Build Log"
 msgstr "Bouw Log"
 
-#: ../data/ui/gummi.glade.h:104
+#: ../data/ui/gummi.glade.h:112
 msgid "Nr of files:"
 msgstr "Aantal bestanden:"
 
-#: ../data/ui/gummi.glade.h:105
+#: ../data/ui/gummi.glade.h:113
 msgid "Root path:"
 msgstr "Basis pad:"
 
-#: ../data/ui/gummi.glade.h:106
-#, fuzzy
+#: ../data/ui/gummi.glade.h:114
 msgid "Project name:"
-msgstr "Compileer"
+msgstr "Projectnaam:"
 
-#: ../data/ui/gummi.glade.h:107 ../data/ui/prefs.glade.h:28
+#: ../data/ui/gummi.glade.h:115 ../data/ui/prefs.glade.h:28
 msgid "   "
 msgstr "   "
 
-#: ../data/ui/gummi.glade.h:108
-#, fuzzy
+#: ../data/ui/gummi.glade.h:116
 msgid "Document"
 msgstr "Document"
 
-#: ../data/ui/gummi.glade.h:109
-#, fuzzy
+#: ../data/ui/gummi.glade.h:117
 msgid "File path"
-msgstr "Bestandspad:"
+msgstr "Bestandspad"
 
-#: ../data/ui/gummi.glade.h:110
+#: ../data/ui/gummi.glade.h:118
 msgid ""
 "Select a file to add it \n"
 "to the active project. "
@@ -441,40 +464,42 @@ msgstr ""
 "Selecteer een bestand om het \n"
 "toe te voegen aan het project."
 
-#: ../data/ui/gummi.glade.h:112
+#: ../data/ui/gummi.glade.h:120
 msgid ""
 "Remove the selected\n"
 "file from the project."
 msgstr ""
+"Het geselecteerde bestand\n"
+"uit het project verwijderen."
 
-#: ../data/ui/gummi.glade.h:114
+#: ../data/ui/gummi.glade.h:122
 msgid "Project"
-msgstr ""
+msgstr "Project"
 
-#: ../data/ui/gummi.glade.h:115
+#: ../data/ui/gummi.glade.h:123
 msgid "Filename:"
 msgstr "Bestandsnaam:"
 
 #. NOTE gtk3s bar doesn't place text inside the widget anymore :/
 #. gtk_progress_bar_set_text (gummi->biblio->progressbar,
 #. _("no bibliography file detected"));
-#: ../data/ui/gummi.glade.h:116 ../src/gui/gui-main.c:649
+#: ../data/ui/gummi.glade.h:124 ../src/gui/gui-main.c:781
 msgid "none"
-msgstr ""
+msgstr "geen"
 
-#: ../data/ui/gummi.glade.h:117
+#: ../data/ui/gummi.glade.h:125
 msgid "References:"
 msgstr "Referenties:"
 
-#: ../data/ui/gummi.glade.h:118 ../src/gui/gui-main.c:650
+#: ../data/ui/gummi.glade.h:126 ../src/gui/gui-main.c:782
 msgid "N/A"
-msgstr ""
+msgstr "n.v.t."
 
-#: ../data/ui/gummi.glade.h:119
+#: ../data/ui/gummi.glade.h:127
 msgid "Detect"
 msgstr "Opsporen"
 
-#: ../data/ui/gummi.glade.h:120
+#: ../data/ui/gummi.glade.h:128
 msgid ""
 "Detect mention of a bibtex\n"
 "file in the current document"
@@ -482,120 +507,115 @@ msgstr ""
 "Spoor vermelding van een bibtex\n"
 "bestand in het huidige document"
 
-#: ../data/ui/gummi.glade.h:122
+#: ../data/ui/gummi.glade.h:130
 msgid "Compile"
 msgstr "Compileer"
 
-#: ../data/ui/gummi.glade.h:123
-#, fuzzy
+#: ../data/ui/gummi.glade.h:131
 msgid ""
 "Compile the active \n"
 "bibliography database"
-msgstr "Compileer bibliografie"
+msgstr ""
+"De actieve\n"
+"bibliografiedatabase compileren"
 
-#: ../data/ui/gummi.glade.h:125
+#: ../data/ui/gummi.glade.h:133
 msgid "no bibliography file detected"
 msgstr "Geen bibliografie bestanden gedetecteerd"
 
-#: ../data/ui/gummi.glade.h:126
+#: ../data/ui/gummi.glade.h:134
 msgid "Title"
 msgstr "Titel"
 
-#: ../data/ui/gummi.glade.h:127
+#: ../data/ui/gummi.glade.h:135
 msgid "Author"
 msgstr "Auteur"
 
-#: ../data/ui/gummi.glade.h:128
+#: ../data/ui/gummi.glade.h:136
 msgid "Year"
 msgstr "Jaar"
 
-#: ../data/ui/gummi.glade.h:129
-#, fuzzy
+#: ../data/ui/gummi.glade.h:137
 msgid "filter:"
-msgstr "Bestand:"
+msgstr "filter:"
 
-#: ../data/ui/gummi.glade.h:130
-#, fuzzy
+#: ../data/ui/gummi.glade.h:138
 msgid "Document statistics"
-msgstr "Document statistieken"
+msgstr "Documentstatistieken"
 
-#: ../data/ui/gummi.glade.h:131
-#, fuzzy
+#: ../data/ui/gummi.glade.h:139
 msgid "Document name"
-msgstr "Document naam"
+msgstr "Documentnaam"
 
-#: ../data/ui/gummi.glade.h:132
-#, fuzzy
+#: ../data/ui/gummi.glade.h:140
 msgid "Words in:"
 msgstr "Woorden in:"
 
-#: ../data/ui/gummi.glade.h:133
+#: ../data/ui/gummi.glade.h:141
 msgid "       "
 msgstr "       "
 
-#: ../data/ui/gummi.glade.h:134
-#, fuzzy
+#: ../data/ui/gummi.glade.h:142
 msgid "text"
 msgstr "tekst"
 
-#: ../data/ui/gummi.glade.h:135
+#: ../data/ui/gummi.glade.h:143
 msgid "headers"
 msgstr "koppen"
 
-#: ../data/ui/gummi.glade.h:136
+#: ../data/ui/gummi.glade.h:144
 msgid "float captions"
-msgstr ""
+msgstr "bijschriften van zwevende objecten"
 
-#: ../data/ui/gummi.glade.h:137
+#: ../data/ui/gummi.glade.h:145
 msgid "Number of:"
 msgstr "Aantal:"
 
-#: ../data/ui/gummi.glade.h:138
+#: ../data/ui/gummi.glade.h:146
 msgid "floats"
-msgstr ""
+msgstr "zwevende objecten"
 
-#: ../data/ui/gummi.glade.h:139
+#: ../data/ui/gummi.glade.h:147
 msgid "math environments"
 msgstr "wiskunde omgevingen"
 
-#: ../data/ui/gummi.glade.h:140
+#: ../data/ui/gummi.glade.h:148
 msgid "Find"
 msgstr "Zoeken"
 
-#: ../data/ui/gummi.glade.h:141
+#: ../data/ui/gummi.glade.h:149
 msgid "Search for:"
 msgstr "Zoeken naar:"
 
-#: ../data/ui/gummi.glade.h:142
+#: ../data/ui/gummi.glade.h:150
 msgid "Replace with:"
 msgstr "Vervangen door:"
 
-#: ../data/ui/gummi.glade.h:143
+#: ../data/ui/gummi.glade.h:151
 msgid "Match entire word only"
 msgstr "Enkel complete woorden"
 
-#: ../data/ui/gummi.glade.h:144
+#: ../data/ui/gummi.glade.h:152
 msgid "Search backwards"
 msgstr "Achterwaards zoeken"
 
-#: ../data/ui/gummi.glade.h:145
+#: ../data/ui/gummi.glade.h:153
 msgid "Match case"
 msgstr "Hoofdlettergevoelig"
 
-#: ../data/ui/gummi.glade.h:146
+#: ../data/ui/gummi.glade.h:154
 msgid "_Replace"
 msgstr "Vervang"
 
-#: ../data/ui/gummi.glade.h:147
+#: ../data/ui/gummi.glade.h:155
 msgid "Replace _All"
 msgstr "Alles vervangen"
 
-#: ../data/ui/gummi.glade.h:148
-#, fuzzy
+#: ../data/ui/gummi.glade.h:156
 msgid "Create new document from template.."
-msgstr "Creëer nieuw document van template.."
+msgstr "Nieuw document aanmaken op basis van sjabloon.."
 
-#: ../data/ui/gummi.glade.h:149
+#: ../data/ui/gummi.glade.h:157
 msgid ""
 "Make a template from the \n"
 "current active document."
@@ -603,11 +623,11 @@ msgstr ""
 "Maak een template van het\n"
 "huidige actieve document."
 
-#: ../data/ui/gummi.glade.h:151
+#: ../data/ui/gummi.glade.h:159
 msgid "Deletes the selected template"
 msgstr "Verwijder de geselecteerde template"
 
-#: ../data/ui/gummi.glade.h:152
+#: ../data/ui/gummi.glade.h:160
 msgid "Open the selected template"
 msgstr "Open de geselecteerde template"
 
@@ -632,13 +652,12 @@ msgid "Never"
 msgstr "Nooit"
 
 #: ../data/ui/prefs.glade.h:26
-msgid "Gummi Preferences"
-msgstr "Gummi Voorkeuren"
+msgid "Gummi2027 Preferences"
+msgstr "Gummi2027-voorkeuren"
 
 #: ../data/ui/prefs.glade.h:27
-#, fuzzy
 msgid "Text wrapping"
-msgstr "Regelafbreking:"
+msgstr "Regelafbreking"
 
 #: ../data/ui/prefs.glade.h:29
 msgid "Enable text wrapping"
@@ -649,18 +668,16 @@ msgid "Do not split words over two lines"
 msgstr "Woorden niet over twee regels splitsen"
 
 #: ../data/ui/prefs.glade.h:31
-#, fuzzy
 msgid "Line numbers"
-msgstr "Regelnummers:"
+msgstr "Regelnummers"
 
 #: ../data/ui/prefs.glade.h:32
 msgid "Display line numbers"
 msgstr "Regelnummers weergeven"
 
 #: ../data/ui/prefs.glade.h:33
-#, fuzzy
 msgid "Highlighting"
-msgstr "Markering:"
+msgstr "Markering"
 
 #: ../data/ui/prefs.glade.h:34
 msgid "Highlight current line"
@@ -671,14 +688,12 @@ msgid "View"
 msgstr "Beeld"
 
 #: ../data/ui/prefs.glade.h:36
-#, fuzzy
 msgid "Tab stops"
-msgstr "Vervangen door:"
+msgstr "Tabstops"
 
 #: ../data/ui/prefs.glade.h:37
-#, fuzzy
 msgid "Tab width:"
-msgstr "Vervangen door:"
+msgstr "Tabbreedte:"
 
 #: ../data/ui/prefs.glade.h:38
 msgid "Insert _spaces instead of tabs"
@@ -690,7 +705,7 @@ msgstr "Automatische indentatie"
 
 #: ../data/ui/prefs.glade.h:40
 msgid "_Enable automatic indentation"
-msgstr ""
+msgstr "_Automatisch inspringen inschakelen"
 
 #: ../data/ui/prefs.glade.h:41
 msgid "Snippets"
@@ -701,9 +716,8 @@ msgid "Configure snippets"
 msgstr "Configureer snippets"
 
 #: ../data/ui/prefs.glade.h:43
-#, fuzzy
 msgid "File saving"
-msgstr "Bestanden opslaan:"
+msgstr "Bestanden opslaan"
 
 #: ../data/ui/prefs.glade.h:44
 msgid "_Autosave files every"
@@ -714,140 +728,154 @@ msgid "minutes"
 msgstr "minuten"
 
 #: ../data/ui/prefs.glade.h:46
-#, fuzzy
 msgid "Editor"
 msgstr "Editor"
 
 #: ../data/ui/prefs.glade.h:47
-#, fuzzy
 msgid "Editor font"
-msgstr "Editor lettertype:"
+msgstr "Editorlettertype"
 
 #: ../data/ui/prefs.glade.h:48
 msgid "Color Scheme"
 msgstr "Kleur Schema"
 
 #: ../data/ui/prefs.glade.h:49
-msgid "Font & Colors"
-msgstr ""
+msgid "Git diff highlighting"
+msgstr "Git-diff-markering"
 
 #: ../data/ui/prefs.glade.h:50
+msgid "Added / changed text color:"
+msgstr "Kleur voor toegevoegde / gewijzigde tekst:"
+
+#: ../data/ui/prefs.glade.h:51
+msgid "Select Git diff highlight color"
+msgstr "Kleur voor Git-diff-markering selecteren"
+
+#: ../data/ui/prefs.glade.h:52
+msgid "Added / changed background color:"
+msgstr "Achtergrondkleur voor toegevoegde / gewijzigde tekst:"
+
+#: ../data/ui/prefs.glade.h:53
+msgid "Select Git diff background color"
+msgstr "Achtergrondkleur voor Git-diff selecteren"
+
+#: ../data/ui/prefs.glade.h:54
+msgid "Font & Colors"
+msgstr "Lettertype & kleuren"
+
+#: ../data/ui/prefs.glade.h:55
 msgid "Default Text"
 msgstr "Standaard tekst"
 
-#: ../data/ui/prefs.glade.h:51
-#, fuzzy
+#: ../data/ui/prefs.glade.h:56
 msgid "Typesetter command"
-msgstr "Typesetter commando:"
+msgstr "Typesetter-commando"
 
-#: ../data/ui/prefs.glade.h:52
+#: ../data/ui/prefs.glade.h:57
 msgid "TeXLive with PdfTeX"
-msgstr ""
+msgstr "TeXLive met PdfTeX"
 
-#: ../data/ui/prefs.glade.h:53
+#: ../data/ui/prefs.glade.h:58
 msgid "This program was not found on your system."
 msgstr "Dit programma is niet aangetroffen op uw systeem"
 
-#: ../data/ui/prefs.glade.h:54
-msgid "TeXLive with XeTeX"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:55
-msgid "TeXLive with LuaTeX"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:56
-msgid "Rubber"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:57
-msgid "Latexmk"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:58
-#, fuzzy
-msgid "Typesetter options"
-msgstr "Typesetter commando:"
-
 #: ../data/ui/prefs.glade.h:59
-msgid "Use shell-escape"
-msgstr ""
+msgid "TeXLive with XeTeX"
+msgstr "TeXLive met XeTeX"
 
 #: ../data/ui/prefs.glade.h:60
-msgid "Enable SyncTeX"
-msgstr ""
+msgid "TeXLive with LuaTeX"
+msgstr "TeXLive met LuaTeX"
 
 #: ../data/ui/prefs.glade.h:61
+msgid "Rubber"
+msgstr "Rubber"
+
+#: ../data/ui/prefs.glade.h:62
+msgid "Latexmk"
+msgstr "Latexmk"
+
+#: ../data/ui/prefs.glade.h:63
+msgid "Typesetter options"
+msgstr "Typesetter-opties"
+
+#: ../data/ui/prefs.glade.h:64
+msgid "Use shell-escape"
+msgstr "shell-escape gebruiken"
+
+#: ../data/ui/prefs.glade.h:65
+msgid "Enable SyncTeX"
+msgstr "SyncTeX inschakelen"
+
+#: ../data/ui/prefs.glade.h:66
 msgid "Compilation steps"
 msgstr "Compileer stappen"
 
-#: ../data/ui/prefs.glade.h:62
+#: ../data/ui/prefs.glade.h:67
 msgid "TeX → PDF"
-msgstr ""
+msgstr "TeX → PDF"
 
-#: ../data/ui/prefs.glade.h:63
+#: ../data/ui/prefs.glade.h:68
 msgid "TeX → DVI → PDF"
-msgstr ""
+msgstr "TeX → DVI → PDF"
 
-#: ../data/ui/prefs.glade.h:64
+#: ../data/ui/prefs.glade.h:69
 msgid "TeX → DVI → PS → PDF"
-msgstr ""
+msgstr "TeX → DVI → PS → PDF"
 
-#: ../data/ui/prefs.glade.h:65
-#, fuzzy
+#: ../data/ui/prefs.glade.h:70
 msgid "Compilation"
 msgstr "Compilatie"
 
-#: ../data/ui/prefs.glade.h:66
-#, fuzzy
+#: ../data/ui/prefs.glade.h:71
 msgid "PDF compiling"
-msgstr "PDF Compilatie"
+msgstr "PDF-compilatie"
 
-#: ../data/ui/prefs.glade.h:67
+#: ../data/ui/prefs.glade.h:72
 msgid "seconds"
 msgstr "seconden"
 
-#: ../data/ui/prefs.glade.h:68
-#, fuzzy
+#: ../data/ui/prefs.glade.h:73
 msgid "Default zoom mode"
-msgstr "Standaard tekst"
+msgstr "Standaard zoommodus"
 
-#: ../data/ui/prefs.glade.h:69
+#: ../data/ui/prefs.glade.h:74
 msgid "Use animated scroll"
-msgstr ""
+msgstr "Vloeiend scrollen gebruiken"
 
-#: ../data/ui/prefs.glade.h:70
+#: ../data/ui/prefs.glade.h:75
 msgid "Cache size"
 msgstr "Cache grootte"
 
-#: ../data/ui/prefs.glade.h:71
+#: ../data/ui/prefs.glade.h:76
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
-#: ../data/ui/prefs.glade.h:72
-#, fuzzy
+#: ../data/ui/prefs.glade.h:78
+msgid "pixels on each side"
+msgstr "pixels aan elke zijde"
+
+#: ../data/ui/prefs.glade.h:79
 msgid "Preview"
 msgstr "Voorbeschouwer"
 
-#: ../data/ui/prefs.glade.h:73
-#, fuzzy
+#: ../data/ui/prefs.glade.h:80
 msgid "Spell check language"
-msgstr "Spell checker taal:"
+msgstr "Taal voor spellingcontrole"
 
-#: ../data/ui/prefs.glade.h:74
-#, fuzzy
+#: ../data/ui/prefs.glade.h:81
 msgid "PDF Exporting"
-msgstr "PDF Compilatie"
+msgstr "PDF-export"
 
-#: ../data/ui/prefs.glade.h:75
+#: ../data/ui/prefs.glade.h:82
 msgid "Automatically export PDF on document save"
 msgstr "Exporteer PDF automatsch wanneer document opgeslagen"
 
-#: ../data/ui/prefs.glade.h:76
+#: ../data/ui/prefs.glade.h:83
 msgid "Miscellaneous"
 msgstr "Overigen"
 
-#: ../data/ui/prefs.glade.h:77
+#: ../data/ui/prefs.glade.h:84
 msgid "_Reset defaults"
 msgstr "Herstel standaard waardes"
 
@@ -857,49 +885,43 @@ msgstr "Knipselbeheer"
 
 #: ../data/ui/snippets.glade.h:2
 msgid "_Reset"
-msgstr ""
+msgstr "_Herstellen"
 
 #: ../data/ui/snippets.glade.h:3
-#, fuzzy
 msgid "Reset all snippets"
-msgstr "Herstel standaarden"
+msgstr "Alle knipsels herstellen"
 
 #: ../data/ui/snippets.glade.h:4
 msgid "Snippets:"
-msgstr ""
+msgstr "Knipsels:"
 
 #: ../data/ui/snippets.glade.h:5
-#, fuzzy
 msgid "Create a new snippet"
-msgstr "Creëer nieuw document"
+msgstr "Nieuw knipsel aanmaken"
 
 #: ../data/ui/snippets.glade.h:6
-#, fuzzy
 msgid "Remove selected snippet"
-msgstr "Herstel standaarden"
+msgstr "Geselecteerd knipsel verwijderen"
 
 #: ../data/ui/snippets.glade.h:7
-#, fuzzy
 msgid "Edit:"
-msgstr "Wijzig:"
+msgstr "Bewerken:"
 
 #: ../data/ui/snippets.glade.h:8
 msgid "Insert macro"
-msgstr ""
+msgstr "Macro invoegen"
 
 #: ../data/ui/snippets.glade.h:9
-#, fuzzy
 msgid "selected text"
-msgstr "Centreer tekst"
+msgstr "geselecteerde tekst"
 
 #: ../data/ui/snippets.glade.h:10
-#, fuzzy
 msgid "filename"
-msgstr "Bestandsnaam:"
+msgstr "bestandsnaam"
 
 #: ../data/ui/snippets.glade.h:11
 msgid "basename"
-msgstr ""
+msgstr "basisnaam"
 
 #: ../data/ui/snippets.glade.h:12
 msgid "Activation"
@@ -907,15 +929,15 @@ msgstr "Activatie"
 
 #: ../data/ui/snippets.glade.h:13
 msgid "    "
-msgstr ""
+msgstr "    "
 
 #: ../data/ui/snippets.glade.h:14
 msgid "Tab trigger:"
-msgstr ""
+msgstr "Tab-trigger:"
 
 #: ../data/ui/snippets.glade.h:15
 msgid "Shortcut key:"
-msgstr ""
+msgstr "Sneltoets:"
 
 #: ../src/gui/gui-import.c:173
 #, c-format
@@ -941,6 +963,10 @@ msgid ""
 "are resolved. Additional information is available on\n"
 "the Build log tab.\n"
 msgstr ""
+"Het actieve document bevat fouten. De live-voorbeschouwing\n"
+"wordt automatisch hervat zodra deze fouten zijn\n"
+"opgelost. Meer informatie is beschikbaar op het\n"
+"tabblad Bouwlog.\n"
 
 #: ../src/gui/gui-infoscreen.c:133
 msgid ""
@@ -949,26 +975,40 @@ msgid ""
 "load the default text or use the Project menu to add\n"
 "it to an active project.\n"
 msgstr ""
+"Het momenteel actieve document lijkt een ongeldig\n"
+"LaTeX-bestand te zijn. U kunt ermee blijven werken,\n"
+"de standaardtekst laden of het via het menu Project\n"
+"toevoegen aan een actief project.\n"
 
 #: ../src/gui/gui-infoscreen.c:138
 msgid ""
 "The selected compilation program could not be located.\n"
 "Please restore the program or select an alternative\n"
 "typesetter command from the Preferences menu. The\n"
-"live preview function will not resume until Gummi\n"
+"live preview function will not resume until Gummi2027\n"
 "is restarted.\n"
 msgstr ""
+"Het geselecteerde compilatieprogramma kon niet worden gevonden.\n"
+"Herstel het programma of selecteer een alternatief\n"
+"typesetter-commando in het voorkeurenmenu. De\n"
+"live-voorbeschouwing wordt pas hervat nadat Gummi2027\n"
+"opnieuw is gestart.\n"
 
-#: ../src/gui/gui-main.c:352
+#: ../src/gui/gui-main.c:383
 #, c-format
 msgid "Swap file exists for %s, do you want to recover from it?"
-msgstr ""
+msgstr "Er bestaat een swapbestand voor %s, wilt u het hieruit herstellen?"
 
-#: ../src/gui/gui-main.c:404 ../src/latex.c:260
+#: ../src/gui/gui-main.c:499
+#, c-format
+msgid "Opened main file '%s' (%d included file(s) opened)"
+msgstr "Hoofdbestand '%s' geopend (%d opgenomen bestand(en) geopend)"
+
+#: ../src/gui/gui-main.c:526 ../src/latex.c:1042
 msgid "The file already exists. Overwrite?"
 msgstr "Dit bestand bestaat al. Overschrijven?"
 
-#: ../src/gui/gui-main.c:422
+#: ../src/gui/gui-main.c:542
 msgid ""
 "The content of the file has been changed externally. Saving will remove any "
 "external modifications."
@@ -977,194 +1017,279 @@ msgstr ""
 "deze wijzigingen overschrijven"
 
 #. add Loading message to status bar
-#: ../src/gui/gui-main.c:525
+#: ../src/gui/gui-main.c:656
 #, c-format
 msgid "Loading template ..."
 msgstr "Template laden ..."
 
-#: ../src/gui/gui-main.c:594
-#, fuzzy
+#: ../src/gui/gui-main.c:726
 msgid "Compiling bibliography file.."
-msgstr "Compileer bibliografie"
+msgstr "Bibliografiebestand compileren.."
 
-#: ../src/gui/gui-main.c:601
-#, fuzzy
+#: ../src/gui/gui-main.c:733
 msgid "Error compiling bibliography file or none detected.."
-msgstr "Geen bibliografie bestanden gedetecteerd"
+msgstr "Fout bij compileren van bibliografiebestand of geen gedetecteerd.."
 
-#: ../src/gui/gui-main.c:645
-#, fuzzy
+#: ../src/gui/gui-main.c:777
 msgid "No bibliography file detected in document.."
-msgstr "Geen bibliografie bestanden gedetecteerd"
+msgstr "Geen bibliografiebestand in document gedetecteerd.."
 
-#: ../src/gui/gui-main.c:747
+#: ../src/gui/gui-main.c:879
 msgid "This document has unsaved changes"
 msgstr "Dit document heeft onopgeslagen wijzigingen"
 
-#: ../src/gui/gui-main.c:750
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:882
+#, c-format
 msgid "Do you want to save the changes to %s before closing?"
-msgstr "Wil je de wijzigingen opslaan naar %s?"
+msgstr "Wilt u de wijzigingen aan %s opslaan voordat u sluit?"
 
-#: ../src/gui/gui-main.c:751
-#, fuzzy
+#: ../src/gui/gui-main.c:883
 msgid "this document"
 msgstr "dit document"
 
-#: ../src/gui/gui-main.c:754
+#: ../src/gui/gui-main.c:886
 msgid "_Close without Saving"
 msgstr "Sluiten zonder Opslaan"
 
-#: ../src/gui/gui-main.c:755 ../src/gui/gui-main.c:793
-#: ../src/gui/gui-main.c:831
+#: ../src/gui/gui-main.c:887 ../src/gui/gui-main.c:926
+#: ../src/gui/gui-main.c:964 ../src/gui/gui-menu.c:537
 msgid "_Cancel"
 msgstr "Annuleren"
 
-#: ../src/gui/gui-main.c:756
-#, fuzzy
+#: ../src/gui/gui-main.c:888
 msgid "_Save As"
-msgstr "Opslaan als"
+msgstr "Opslaan _als"
 
-#: ../src/gui/gui-main.c:781
-#, fuzzy
+#: ../src/gui/gui-main.c:913
 msgid "Open LaTeX document"
-msgstr "Open LaTeX document"
+msgstr "LaTeX-document openen"
 
-#: ../src/gui/gui-main.c:784
+#: ../src/gui/gui-main.c:916
 msgid "Select an image to insert"
 msgstr "Selecteer een afbeelding om in te voegen"
 
-#: ../src/gui/gui-main.c:785
-#, fuzzy
+#: ../src/gui/gui-main.c:917
 msgid "Select bibliography file"
-msgstr "Compileer bibliografie"
+msgstr "Bibliografiebestand selecteren"
 
-#: ../src/gui/gui-main.c:786
-#, fuzzy
+#: ../src/gui/gui-main.c:918
 msgid "Select project file"
-msgstr "Gummi project bestanden"
+msgstr "Projectbestand selecteren"
 
-#: ../src/gui/gui-main.c:794
-#, fuzzy
+#: ../src/gui/gui-main.c:919
+msgid "Open LaTeX main document"
+msgstr "LaTeX-hoofddocument openen"
+
+#: ../src/gui/gui-main.c:927
 msgid "_Open"
-msgstr "Openen"
+msgstr "_Openen"
 
-#: ../src/gui/gui-main.c:819
-#, fuzzy
+#: ../src/gui/gui-main.c:952
 msgid "Save LaTeX document"
-msgstr "Creer nieuw document"
+msgstr "LaTeX-document opslaan"
 
-#: ../src/gui/gui-main.c:820
-#, fuzzy
+#: ../src/gui/gui-main.c:953
 msgid "Save as LaTeX document"
-msgstr "Creer nieuw document"
+msgstr "LaTeX-document opslaan als"
 
-#: ../src/gui/gui-main.c:821
+#: ../src/gui/gui-main.c:954
 msgid "Export to PDF"
 msgstr "Exporteer naar PDF"
 
-#: ../src/gui/gui-main.c:824
-#, fuzzy
+#: ../src/gui/gui-main.c:957
 msgid "Create project"
-msgstr "Creer nieuw document"
+msgstr "Project aanmaken"
 
-#: ../src/gui/gui-main.c:832
-#, fuzzy
+#: ../src/gui/gui-main.c:965
 msgid "_Save"
-msgstr "Opslaan"
+msgstr "_Opslaan"
 
-#: ../src/gui/gui-main.c:856
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:994 ../src/gui/gui-main.c:996
+#: ../src/gui/gui-main.c:998
 msgid "Unsaved Document"
-msgstr "Niet-opgeslagen Document %d"
+msgstr "Niet-opgeslagen document"
 
-#: ../src/gui/gui-main.c:877
-#, fuzzy
+#: ../src/gui/gui-main.c:1017
 msgid "LaTeX files"
-msgstr "LaTeX bestanden"
+msgstr "LaTeX-bestanden"
 
 #. Only \insertgraphics uses this section now. Make sure
 #. * the patterns & mimes are correct before assigning it
 #. * for other functions
-#: ../src/gui/gui-main.c:894
-#, fuzzy
+#: ../src/gui/gui-main.c:1034
 msgid "Supported Image files"
-msgstr "Ondersteund afbeelding bestand"
+msgstr "Ondersteunde afbeeldingsbestanden"
 
-#: ../src/gui/gui-main.c:909
+#: ../src/gui/gui-main.c:1049
 msgid "Bibtex files"
 msgstr "Bibtex bestanden"
 
-#: ../src/gui/gui-main.c:915
-#, fuzzy
-msgid "Gummi project files"
-msgstr "Gummi project bestanden"
+#: ../src/gui/gui-main.c:1055
+msgid "Gummi2027 project files"
+msgstr "Gummi2027-projectbestanden"
 
-#: ../src/gui/gui-menu.c:132
+#: ../src/gui/gui-main.c:1172
+#, c-format
+msgid "Highlighting changes since commit %s"
+msgstr "Wijzigingen sinds commit %s worden gemarkeerd"
+
+#: ../src/gui/gui-main.c:1177
+msgid "Git diff highlighting disabled."
+msgstr "Git-diff-markering uitgeschakeld."
+
+#: ../src/gui/gui-menu.c:152
 #, c-format
 msgid "Error loading recent file: %s"
 msgstr "Fout bij laden van recent bestand: %s"
 
-#: ../src/gui/gui-menu.c:385
-#, fuzzy
+#: ../src/gui/gui-menu.c:409
 msgid "Successfully removed build files.."
-msgstr "Bouw bestanden succesvol verwijderd"
+msgstr "Bouwbestanden succesvol verwijderd.."
 
-#: ../src/gui/gui-menu.c:388
+#: ../src/gui/gui-menu.c:412
 msgid "Error removing build files.."
 msgstr "Probleem bij verwijderen van bouw bestanden"
 
-#: ../src/gui/gui-menu.c:395
+#: ../src/gui/gui-menu.c:428
+#, c-format
+msgid "Cache purged (%d item(s) removed)."
+msgstr "Cache gewist (%d item(s) verwijderd)."
+
+#: ../src/gui/gui-menu.c:433
+msgid "Cache is already empty."
+msgstr "Cache is al leeg."
+
+#: ../src/gui/gui-menu.c:435
+msgid "Error purging cache.."
+msgstr "Fout bij wissen van cache.."
+
+#: ../src/gui/gui-menu.c:442
 msgid "Running Makeindex.."
-msgstr ""
+msgstr "Makeindex uitvoeren.."
 
-#: ../src/gui/gui-menu.c:398
+#: ../src/gui/gui-menu.c:445
 msgid "Error running Makeindex.."
-msgstr ""
+msgstr "Fout bij uitvoeren van Makeindex.."
 
-#: ../src/gui/gui-menu.c:422
-#, fuzzy
+#: ../src/gui/gui-menu.c:479
+#, c-format
+msgid "Highlight text added or changed since a Git commit (active: %s)."
+msgstr ""
+"Tekst markeren die sinds een Git-commit is toegevoegd of gewijzigd (actief: "
+"%s)."
+
+#: ../src/gui/gui-menu.c:489
+msgid ""
+"Current document is not in a Git repository; open to clear active highlight."
+msgstr ""
+"Het huidige document bevindt zich niet in een Git-repository; open om de "
+"actieve markering te wissen."
+
+#: ../src/gui/gui-menu.c:492 ../src/gui/gui-menu.c:520
+msgid "Current directory is not part of a Git repository."
+msgstr "De huidige map maakt geen deel uit van een Git-repository."
+
+#: ../src/gui/gui-menu.c:527
+msgid "No Git commits found in repository."
+msgstr "Geen Git-commits gevonden in repository."
+
+#: ../src/gui/gui-menu.c:533
+msgid "Select Git Revision"
+msgstr "Git-revisie selecteren"
+
+#: ../src/gui/gui-menu.c:536
+msgid "_Clear Highlight"
+msgstr "Markering _wissen"
+
+#: ../src/gui/gui-menu.c:538
+msgid "_Highlight Changes"
+msgstr "Wijzigingen _markeren"
+
+#: ../src/gui/gui-menu.c:553
+#, c-format
+msgid "Repository: %s  (active comparison: %s)"
+msgstr "Repository: %s  (actieve vergelijking: %s)"
+
+#: ../src/gui/gui-menu.c:557
+#, c-format
+msgid "Repository: %s  — choose a commit to highlight added or changed text:"
+msgstr ""
+"Repository: %s  — kies een commit om toegevoegde of gewijzigde tekst te "
+"markeren:"
+
+#: ../src/gui/gui-menu.c:598
+msgid "Commit"
+msgstr "Commit"
+
+#: ../src/gui/gui-menu.c:603
+msgid "Date"
+msgstr "Datum"
+
+#: ../src/gui/gui-menu.c:609
+msgid "Message"
+msgstr "Bericht"
+
+#: ../src/gui/gui-menu.c:679
 msgid "Words in text"
 msgstr "Woorden in tekst"
 
-#: ../src/gui/gui-menu.c:423
+#: ../src/gui/gui-menu.c:680
 msgid "Words in headers"
 msgstr "Koppen in tekst"
 
-#: ../src/gui/gui-menu.c:424
+#: ../src/gui/gui-menu.c:681
 msgid "Words in float captions"
-msgstr ""
+msgstr "Woorden in bijschriften van zwevende objecten"
 
-#: ../src/gui/gui-menu.c:425
+#: ../src/gui/gui-menu.c:682
 msgid "Number of headers"
-msgstr ""
+msgstr "Aantal koppen"
 
-#: ../src/gui/gui-menu.c:426
+#: ../src/gui/gui-menu.c:683
 msgid "Number of floats"
-msgstr ""
+msgstr "Aantal zwevende objecten"
 
-#: ../src/gui/gui-menu.c:427
+#: ../src/gui/gui-menu.c:684
 msgid "Number of math inlines"
-msgstr ""
+msgstr "Aantal inline-formules"
 
-#: ../src/gui/gui-menu.c:428
+#: ../src/gui/gui-menu.c:685
 msgid "Number of math displayed"
-msgstr ""
+msgstr "Aantal losse formules"
 
-#: ../src/gui/gui-menu.c:559
-#, fuzzy
+#: ../src/gui/gui-menu.c:819
 msgid "This function requires an active document"
 msgstr "Deze functie vereist een actief document"
 
-#: ../src/gui/gui-preview.c:914
+#: ../src/gui/gui-preview.c:627
+msgid "Error & rebuilding twice"
+msgstr "Fout & 2× opnieuw bouwen"
+
+#: ../src/gui/gui-preview.c:628
+msgid "Rebuilding (twice)"
+msgstr "Opnieuw bouwen (2×)"
+
+#: ../src/gui/gui-preview.c:631
+msgid "Error & rebuilding"
+msgstr "Fout & opnieuw bouwen"
+
+#: ../src/gui/gui-preview.c:632
+msgid "Rebuilding"
+msgstr "Opnieuw bouwen"
+
+#: ../src/gui/gui-preview.c:635
+msgid "Error"
+msgstr "Fout"
+
+#: ../src/gui/gui-preview.c:1342
 #, c-format
 msgid "of %d"
-msgstr ""
+msgstr "van %d"
 
 #: ../src/gui/gui-snippets.c:325
 msgid ""
 "Duplicate activation tab trigger dectected! Please choose another one.\n"
-msgstr ""
+msgstr "Dubbele tab-trigger gedetecteerd! Kies een andere.\n"
 
 #: ../src/gui/gui-snippets.c:339
 msgid "Type a new shortcut"
@@ -1182,214 +1307,37 @@ msgstr "_Ja"
 msgid "_No"
 msgstr "_Nee"
 
-#: ../src/editor.c:602
+#: ../src/editor.c:649
 msgid "Top reached, search from bottom?"
 msgstr "Bovenkant bereikt, zoeken vanaf onderkant?"
 
-#: ../src/editor.c:609
+#: ../src/editor.c:656
 msgid "Bottom reached, search from top?"
 msgstr "Onderkant bereikt, zoeken vanaf bovenkant?"
 
 #: ../src/iofunctions.c:128
-#, fuzzy, c-format
+#, c-format
 msgid "Saving %s..."
-msgstr "Opslaan als"
+msgstr "%s opslaan..."
 
-#: ../src/iofunctions.c:235
+#: ../src/iofunctions.c:237 ../src/iofunctions.c:242
 msgid "Can not convert text to UTF-8!\n"
-msgstr ""
+msgstr "Kan tekst niet naar UTF-8 converteren!\n"
 
-#: ../src/latex.c:267
+#: ../src/latex.c:1057
+msgid "Unable to export PDF file: no PDF available yet.\n"
+msgstr "Kan PDF-bestand niet exporteren: nog geen PDF beschikbaar.\n"
+
+#: ../src/latex.c:1059
 #, c-format
 msgid "Unable to export PDF file: %s\n"
-msgstr ""
+msgstr "Kan PDF-bestand niet exporteren: %s\n"
 
-#: ../src/tabmanager.c:73
+#: ../src/tabmanager.c:74
 #, c-format
 msgid "Unsaved Document %d"
 msgstr "Niet-opgeslagen Document %d"
 
-#: ../src/utils.c:158 ../src/utils.c:263
-#, fuzzy
+#: ../src/utils.c:182 ../src/utils.c:287
 msgid "Confirmation"
-msgstr "Onderschrift:"
-
-#, fuzzy
-#~ msgid "Bibliography compiled without errors"
-#~ msgstr "Geen bibliografie bestanden gedetecteerd"
-
-#, fuzzy
-#~ msgid "Error compiling bibliography file"
-#~ msgstr "Compileer bibliografie"
-
-#~ msgid "Unsaved Changes"
-#~ msgstr "Onopgeslagen Wijzigingen"
-
-#~ msgid "None"
-#~ msgstr "Geen"
-
-#~ msgid "Check _Updates"
-#~ msgstr "Controleer _Updates"
-
-#~ msgid "Text files"
-#~ msgstr "Text bestanden"
-
-#, fuzzy
-#~ msgid ""
-#~ "Currently installed:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "Currently available:\n"
-#~ "%s"
-#~ msgstr ""
-#~ "\n"
-#~ "\n"
-#~ "Momenteel verkrijgbaar:\n"
-
-#~ msgid "Update Check"
-#~ msgstr "Controleer Updates"
-
-#~ msgid "Bold text"
-#~ msgstr "Vette tekst"
-
-#~ msgid "Center text"
-#~ msgstr "Centreer tekst"
-
-#~ msgid ""
-#~ "Error status for\n"
-#~ "active document"
-#~ msgstr ""
-#~ "Fout status voor\n"
-#~ "actieve document"
-
-#~ msgid "Italic text"
-#~ msgstr "Cursief"
-
-#~ msgid "Load a file"
-#~ msgstr "Openen"
-
-#~ msgid "Pause updating the preview pane."
-#~ msgstr "Pauzeer het updaten van de voorbeschouwer."
-
-#, fuzzy
-#~ msgid "Save the current file"
-#~ msgstr "Creer nieuw document"
-
-#~ msgid "Underline text"
-#~ msgstr "Onderstreep tekst"
-
-#, fuzzy
-#~ msgid "Include document"
-#~ msgstr "Creer nieuw document"
-
-#, fuzzy
-#~ msgid "New document"
-#~ msgstr "Creer nieuw document"
-
-#, fuzzy
-#~ msgid "Open file"
-#~ msgstr "Openen"
-
-#~ msgid ""
-#~ "Alignment of the\n"
-#~ "cell content."
-#~ msgstr "Uitlijning van de cel inhoud"
-
-#~ msgid ""
-#~ "Determines whether the\n"
-#~ "cells have line borders. "
-#~ msgstr ""
-#~ "Bepaalt of de cellen\n"
-#~ "randen hebben"
-
-#~ msgid "Error output"
-#~ msgstr "Fouten overzicht"
-
-#, fuzzy
-#~ msgid ""
-#~ "PDF Preview could not initialize.\n"
-#~ "It appears your LaTeX document contains errors\n"
-#~ "Additional information is available on the \n"
-#~ "Error Output tab"
-#~ msgstr "PDF preview kon niet genitialiseerd worden."
-
-#~ msgid "_Compile Bibliography"
-#~ msgstr "Compileer bibliografie"
-
-#~ msgid "_Insert Bibliography"
-#~ msgstr "Bibliografie invoegen"
-
-#, fuzzy
-#~ msgid "Customize"
-#~ msgstr "Compileer"
-
-#, fuzzy
-#~ msgid "Autosaving file %s"
-#~ msgstr "Enkele lijn"
-
-#, fuzzy
-#~ msgid "The active tab is not a valid LaTeX document"
-#~ msgstr "Creer nieuw document"
-
-#, fuzzy
-#~ msgid "_Tools"
-#~ msgstr "Werkbalk"
-
-#~ msgid "_Autocheck Spelling"
-#~ msgstr "Controleer spelling"
-
-#~ msgid "_Document Statistics"
-#~ msgstr "Document statistieken"
-
-#~ msgid "Changes will become active on next start"
-#~ msgstr "Wijzigingen worden actief bij volgende start"
-
-#~ msgid "PDF Compiling:"
-#~ msgstr "PDF Compilatie:"
-
-#, fuzzy
-#~ msgid "Words in text: ([0-9]*)"
-#~ msgstr "Vette tekst"
-
-#, fuzzy
-#~ msgid "Save File..."
-#~ msgstr "Opslaan als"
-
-#, fuzzy
-#~ msgid "Document Statistic"
-#~ msgstr "Document statistieken"
-
-#~ msgid "Article"
-#~ msgstr "Artikel"
-
-#~ msgid "Book"
-#~ msgstr "Boek"
-
-#~ msgid "Letter"
-#~ msgstr "Letter"
-
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# Add your name to msgstr to have it included in the credits:
-#~ msgid "translator"
-#~ msgstr "Alexander van der Meij"
-
-#, fuzzy
-#~ msgid "Save?"
-#~ msgstr "Opslaan"
-
-#~ msgid "Currently installed:\n"
-#~ msgstr "Momenteel genstalleerd:\n"
-
-#~ msgid ""
-#~ "The server could not be contacted.\n"
-#~ "\n"
-#~ msgstr "De server kon niet bereikt worden.\n"
-
-#~ msgid "internet connection."
-#~ msgstr "internet verbinding."
-
-#~ msgid "Error"
-#~ msgstr "Fout"
+msgstr "Bevestiging"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-29 11:37+0200\n"
+"POT-Creation-Date: 2027-01-01 21:28+0100\n"
 "PO-Revision-Date: 2021-01-11 10:23+0800\n"
 "Last-Translator: 玉堂白鹤 <yjwork@qq.com>\n"
 "Language-Team: \n"
@@ -107,101 +107,112 @@ msgstr "最适合大小"
 msgid "Fit Page Width"
 msgstr "符合页宽"
 
-#: ../data/ui/gummi.glade.h:25 ../data/ui/prefs.glade.h:6
+#: ../data/ui/gummi.glade.h:24 ../data/ui/prefs.glade.h:77
+msgid "Crop margins"
+msgstr "裁剪页边距"
+
+#: ../data/ui/gummi.glade.h:26 ../data/ui/prefs.glade.h:6
 #, no-c-format
 msgid "50%"
 msgstr "50%"
 
-#: ../data/ui/gummi.glade.h:27 ../data/ui/prefs.glade.h:8
+#: ../data/ui/gummi.glade.h:28 ../data/ui/prefs.glade.h:8
 #, no-c-format
 msgid "70%"
 msgstr "70%"
 
-#: ../data/ui/gummi.glade.h:29 ../data/ui/prefs.glade.h:10
+#: ../data/ui/gummi.glade.h:30 ../data/ui/prefs.glade.h:10
 #, no-c-format
 msgid "85%"
 msgstr "85%"
 
-#: ../data/ui/gummi.glade.h:31 ../data/ui/prefs.glade.h:12
+#: ../data/ui/gummi.glade.h:32 ../data/ui/prefs.glade.h:12
 #, no-c-format
 msgid "100%"
 msgstr "100%"
 
-#: ../data/ui/gummi.glade.h:33 ../data/ui/prefs.glade.h:14
+#: ../data/ui/gummi.glade.h:34 ../data/ui/prefs.glade.h:14
 #, no-c-format
 msgid "125%"
 msgstr "125%"
 
-#: ../data/ui/gummi.glade.h:35 ../data/ui/prefs.glade.h:16
+#: ../data/ui/gummi.glade.h:36 ../data/ui/prefs.glade.h:16
 #, no-c-format
 msgid "150%"
 msgstr "150%"
 
-#: ../data/ui/gummi.glade.h:37 ../data/ui/prefs.glade.h:18
+#: ../data/ui/gummi.glade.h:38 ../data/ui/prefs.glade.h:18
 #, no-c-format
 msgid "200%"
 msgstr "200%"
 
-#: ../data/ui/gummi.glade.h:39 ../data/ui/prefs.glade.h:20
+#: ../data/ui/gummi.glade.h:40 ../data/ui/prefs.glade.h:20
 #, no-c-format
 msgid "300%"
 msgstr "300%"
 
-#: ../data/ui/gummi.glade.h:41 ../data/ui/prefs.glade.h:22
+#: ../data/ui/gummi.glade.h:42 ../data/ui/prefs.glade.h:22
 #, no-c-format
 msgid "400%"
 msgstr "400%"
 
-#: ../data/ui/gummi.glade.h:42
-msgid "Gummi - LaTeX Editor"
-msgstr "Gummi - LaTex 编辑器"
-
 #: ../data/ui/gummi.glade.h:43
+msgid "Gummi2027 - LaTeX Editor"
+msgstr "Gummi2027 - LaTeX 编辑器"
+
+#: ../data/ui/gummi.glade.h:44
 msgid "_File"
 msgstr "文件(_F)"
 
-#: ../data/ui/gummi.glade.h:44
+#: ../data/ui/gummi.glade.h:45
 msgid "New from _Template"
 msgstr "从模版新建(_T)"
 
-#: ../data/ui/gummi.glade.h:45
+#: ../data/ui/gummi.glade.h:46
 msgid "_Open..."
 msgstr "打开...(_O)"
 
-#: ../data/ui/gummi.glade.h:46
+#: ../data/ui/gummi.glade.h:47
+msgid "Open _Main File..."
+msgstr "打开主文件...(_M)"
+
+#: ../data/ui/gummi.glade.h:48
+msgid "Open a main LaTeX file and all files included via \\input or \\include."
+msgstr "打开主 LaTeX 文件以及通过 \\input 或 \\include 包含的所有文件。"
+
+#: ../data/ui/gummi.glade.h:49
 msgid "Save _As..."
 msgstr "另存为...(_A)"
 
-#: ../data/ui/gummi.glade.h:47
+#: ../data/ui/gummi.glade.h:50
 msgid "_Export to PDF"
 msgstr "输出为 PDF(_E)"
 
-#: ../data/ui/gummi.glade.h:48
+#: ../data/ui/gummi.glade.h:51
 msgid "shouldnotseeme"
 msgstr "shouldnotseeme"
 
-#: ../data/ui/gummi.glade.h:49
+#: ../data/ui/gummi.glade.h:52
 msgid "_Edit"
 msgstr "编辑(_E)"
 
-#: ../data/ui/gummi.glade.h:50
+#: ../data/ui/gummi.glade.h:53
 msgid "_View"
 msgstr "视图(_V)"
 
-#: ../data/ui/gummi.glade.h:51
+#: ../data/ui/gummi.glade.h:54
 msgid "_Statusbar"
 msgstr "状态栏(_S)"
 
-#: ../data/ui/gummi.glade.h:52
+#: ../data/ui/gummi.glade.h:55
 msgid "_Toolbar"
 msgstr "工具栏(_T)"
 
-#: ../data/ui/gummi.glade.h:53
-#, fuzzy
+#: ../data/ui/gummi.glade.h:56
 msgid "_Right pane"
 msgstr "右侧面板(_R)"
 
-#: ../data/ui/gummi.glade.h:54
+#: ../data/ui/gummi.glade.h:57
 msgid ""
 "Use SyncTeX to scroll the preview to the part of the document that was last "
 "edited.\n"
@@ -212,89 +223,105 @@ msgstr ""
 "\n"
 "要求使用 SyncTeX 排版选项编译文档。"
 
-#: ../data/ui/gummi.glade.h:57
+#: ../data/ui/gummi.glade.h:60
 msgid "Sync Preview with Editor"
 msgstr "与编辑器同步预览"
 
-#: ../data/ui/gummi.glade.h:58
+#: ../data/ui/gummi.glade.h:61
 msgid "Page Layout in Preview"
 msgstr "预览格式"
 
-#: ../data/ui/gummi.glade.h:59
+#: ../data/ui/gummi.glade.h:62
 msgid "Single Page"
 msgstr "单页"
 
-#: ../data/ui/gummi.glade.h:60
+#: ../data/ui/gummi.glade.h:63
 msgid "Continuous, One Column"
 msgstr "单页连续"
 
-#: ../data/ui/gummi.glade.h:61
+#: ../data/ui/gummi.glade.h:64
 msgid "_Fullscreen"
 msgstr "全屏显示(_F)"
 
-#: ../data/ui/gummi.glade.h:62
+#: ../data/ui/gummi.glade.h:65
 msgid "_Search"
 msgstr "查找(_S)"
 
-#: ../data/ui/gummi.glade.h:63
+#: ../data/ui/gummi.glade.h:66
 msgid "Find Ne_xt"
 msgstr "下一处(_X)"
 
-#: ../data/ui/gummi.glade.h:64
+#: ../data/ui/gummi.glade.h:67
 msgid "Find Pre_vious"
 msgstr "前一处(_V)"
 
-#: ../data/ui/gummi.glade.h:65
+#: ../data/ui/gummi.glade.h:68
 msgid "_Document"
 msgstr "文档(_D)"
 
-#: ../data/ui/gummi.glade.h:66
+#: ../data/ui/gummi.glade.h:69
 msgid "Compile _Document"
 msgstr "编译文档(_D)"
 
-#: ../data/ui/gummi.glade.h:67
+#: ../data/ui/gummi.glade.h:70
 msgid ""
 "Compile LaTeX document\n"
 "and update preview."
 msgstr "编译 LaTeX 文档且更新预览。"
 
-#: ../data/ui/gummi.glade.h:69
+#: ../data/ui/gummi.glade.h:72
 msgid "Set Compilation Options"
 msgstr "设定编译选项"
 
-#: ../data/ui/gummi.glade.h:70
+#: ../data/ui/gummi.glade.h:73
 msgid "_Cleanup Build Files"
 msgstr "清理编译文件(_C)"
 
-#: ../data/ui/gummi.glade.h:71
+#: ../data/ui/gummi.glade.h:74
+msgid "Purge Cac_he"
+msgstr "清除缓存(_H)"
+
+#: ../data/ui/gummi.glade.h:75
+msgid "Remove all cached build and preview files."
+msgstr "删除所有缓存的编译和预览文件。"
+
+#: ../data/ui/gummi.glade.h:76
 msgid "Run _Makeindex"
 msgstr "运行 _Makeindex"
 
-#: ../data/ui/gummi.glade.h:72
+#: ../data/ui/gummi.glade.h:77
 msgid "Run _BibTeX"
 msgstr "运行 _BibTeX"
 
-#: ../data/ui/gummi.glade.h:73
+#: ../data/ui/gummi.glade.h:78
 msgid "Document _Statistics"
 msgstr "文档信息统计(_S)"
 
-#: ../data/ui/gummi.glade.h:74
+#: ../data/ui/gummi.glade.h:79
+msgid "Highlight Changes vs. _Git Revision..."
+msgstr "高亮相对于 Git 修订版本的更改...(_G)"
+
+#: ../data/ui/gummi.glade.h:80 ../src/gui/gui-menu.c:485
+msgid "Highlight text added or changed since a selected Git commit."
+msgstr "高亮显示自选定 Git 提交以来新增或更改的文本。"
+
+#: ../data/ui/gummi.glade.h:81
 msgid "Enable S_pell Checking"
 msgstr "启用拼写检查(_P)"
 
-#: ../data/ui/gummi.glade.h:75
+#: ../data/ui/gummi.glade.h:82
 msgid "Enable S_nippets"
 msgstr "启用代码片段(_N)"
 
-#: ../data/ui/gummi.glade.h:76
+#: ../data/ui/gummi.glade.h:83
 msgid "_Project"
 msgstr "项目(_P)"
 
-#: ../data/ui/gummi.glade.h:77
+#: ../data/ui/gummi.glade.h:84
 msgid "Create new Project"
 msgstr "建立新项目"
 
-#: ../data/ui/gummi.glade.h:78 ../src/gui/gui-menu.c:574
+#: ../data/ui/gummi.glade.h:85 ../src/gui/gui-menu.c:834
 msgid ""
 "This function requires the current\n"
 "active document to be saved. "
@@ -302,127 +329,131 @@ msgstr ""
 "此功能需要保存\n"
 "当前活动文档。 "
 
-#: ../data/ui/gummi.glade.h:80
+#: ../data/ui/gummi.glade.h:87
 msgid "Open Project"
 msgstr "打开项目"
 
-#: ../data/ui/gummi.glade.h:81
+#: ../data/ui/gummi.glade.h:88
 msgid "Close Project"
 msgstr "关闭项目"
 
-#: ../data/ui/gummi.glade.h:82
+#: ../data/ui/gummi.glade.h:89
 msgid "_Help"
 msgstr "帮助(_H)"
 
-#: ../data/ui/gummi.glade.h:83
+#: ../data/ui/gummi.glade.h:90
 msgid "User _Guide"
 msgstr "用户指南(_G)"
 
-#: ../data/ui/gummi.glade.h:84
+#: ../data/ui/gummi.glade.h:91
 msgid "New"
 msgstr "新建"
 
-#: ../data/ui/gummi.glade.h:85
+#: ../data/ui/gummi.glade.h:92
 msgid "Open"
 msgstr "打开"
 
-#: ../data/ui/gummi.glade.h:86
+#: ../data/ui/gummi.glade.h:93
 msgid "Save"
 msgstr "保存"
 
-#: ../data/ui/gummi.glade.h:87
+#: ../data/ui/gummi.glade.h:94
 msgid "toolbutton5"
 msgstr "toolbutton5"
 
-#: ../data/ui/gummi.glade.h:88
+#: ../data/ui/gummi.glade.h:95
 msgid "toolbutton6"
 msgstr "toolbutton6"
 
-#: ../data/ui/gummi.glade.h:89
+#: ../data/ui/gummi.glade.h:96
 msgid "toolbutton7"
 msgstr "toolbutton7"
 
-#: ../data/ui/gummi.glade.h:90
+#: ../data/ui/gummi.glade.h:97
 msgid "toolbutton1"
 msgstr "toolbutton1"
 
-#: ../data/ui/gummi.glade.h:91
+#: ../data/ui/gummi.glade.h:98
 msgid "toolbutton2"
 msgstr "toolbutton2"
 
-#: ../data/ui/gummi.glade.h:92
+#: ../data/ui/gummi.glade.h:99
 msgid "toolbutton3"
 msgstr "toolbutton3"
 
-#: ../data/ui/gummi.glade.h:93
+#: ../data/ui/gummi.glade.h:100
 msgid "  "
 msgstr "  "
 
-#: ../data/ui/gummi.glade.h:94
+#: ../data/ui/gummi.glade.h:101
 msgid "Image"
 msgstr "图像"
 
-#: ../data/ui/gummi.glade.h:95
+#: ../data/ui/gummi.glade.h:102
 msgid "Table"
 msgstr "表格"
 
-#: ../data/ui/gummi.glade.h:96
+#: ../data/ui/gummi.glade.h:103
 msgid "Matrix"
 msgstr "矩阵"
 
-#: ../data/ui/gummi.glade.h:97
+#: ../data/ui/gummi.glade.h:104
 msgid "Bibliography"
 msgstr "参考文献"
 
-#: ../data/ui/gummi.glade.h:98
+#: ../data/ui/gummi.glade.h:105
 msgid "Previous"
 msgstr "前一处"
 
-#: ../data/ui/gummi.glade.h:99
+#: ../data/ui/gummi.glade.h:106
 msgid "Next"
 msgstr "下一处"
 
-#: ../data/ui/gummi.glade.h:100
+#: ../data/ui/gummi.glade.h:107
 msgid "0"
 msgstr "0"
 
-#: ../data/ui/gummi.glade.h:101
+#: ../data/ui/gummi.glade.h:108 ../src/gui/gui-preview.c:2108
 msgid "of 0"
 msgstr "/ 0"
 
-#: ../data/ui/gummi.glade.h:102
+#: ../data/ui/gummi.glade.h:109 ../src/gui/gui-preview.c:622
+msgid "Up to date"
+msgstr "已是最新"
+
+#: ../data/ui/gummi.glade.h:110
 msgid "Preview Pane"
 msgstr "预览面板"
 
-#: ../data/ui/gummi.glade.h:103
+#: ../data/ui/gummi.glade.h:111
 msgid "Build Log"
 msgstr "编译信息"
 
-#: ../data/ui/gummi.glade.h:104
+#: ../data/ui/gummi.glade.h:112
 msgid "Nr of files:"
 msgstr "文件数量:"
 
-#: ../data/ui/gummi.glade.h:105
+#: ../data/ui/gummi.glade.h:113
 msgid "Root path:"
 msgstr "文件根目录:"
 
-#: ../data/ui/gummi.glade.h:106
+#: ../data/ui/gummi.glade.h:114
 msgid "Project name:"
 msgstr "项目名称:"
 
-#: ../data/ui/gummi.glade.h:107 ../data/ui/prefs.glade.h:28
+#: ../data/ui/gummi.glade.h:115 ../data/ui/prefs.glade.h:28
 msgid "   "
 msgstr "   "
 
-#: ../data/ui/gummi.glade.h:108
+#: ../data/ui/gummi.glade.h:116
 msgid "Document"
 msgstr "文档"
 
-#: ../data/ui/gummi.glade.h:109
+#: ../data/ui/gummi.glade.h:117
 msgid "File path"
 msgstr "文件路径"
 
-#: ../data/ui/gummi.glade.h:110
+#: ../data/ui/gummi.glade.h:118
 msgid ""
 "Select a file to add it \n"
 "to the active project. "
@@ -430,7 +461,7 @@ msgstr ""
 "选择一个文件以将其\n"
 "添加到活动项目中。 "
 
-#: ../data/ui/gummi.glade.h:112
+#: ../data/ui/gummi.glade.h:120
 msgid ""
 "Remove the selected\n"
 "file from the project."
@@ -438,156 +469,156 @@ msgstr ""
 "从项目中移除\n"
 "选择的文件."
 
-#: ../data/ui/gummi.glade.h:114
+#: ../data/ui/gummi.glade.h:122
 msgid "Project"
 msgstr "项目"
 
-#: ../data/ui/gummi.glade.h:115
+#: ../data/ui/gummi.glade.h:123
 msgid "Filename:"
 msgstr "文件名:"
 
 #. NOTE gtk3s bar doesn't place text inside the widget anymore :/
 #. gtk_progress_bar_set_text (gummi->biblio->progressbar,
 #. _("no bibliography file detected"));
-#: ../data/ui/gummi.glade.h:116 ../src/gui/gui-main.c:649
+#: ../data/ui/gummi.glade.h:124 ../src/gui/gui-main.c:781
 msgid "none"
 msgstr "无"
 
-#: ../data/ui/gummi.glade.h:117
+#: ../data/ui/gummi.glade.h:125
 msgid "References:"
 msgstr "参考:"
 
-#: ../data/ui/gummi.glade.h:118 ../src/gui/gui-main.c:650
+#: ../data/ui/gummi.glade.h:126 ../src/gui/gui-main.c:782
 msgid "N/A"
 msgstr "无"
 
-#: ../data/ui/gummi.glade.h:119
+#: ../data/ui/gummi.glade.h:127
 msgid "Detect"
 msgstr "检测"
 
-#: ../data/ui/gummi.glade.h:120
+#: ../data/ui/gummi.glade.h:128
 msgid ""
 "Detect mention of a bibtex\n"
 "file in the current document"
 msgstr "检测在文档中出現的参考文献"
 
-#: ../data/ui/gummi.glade.h:122
+#: ../data/ui/gummi.glade.h:130
 msgid "Compile"
 msgstr "编译"
 
-#: ../data/ui/gummi.glade.h:123
+#: ../data/ui/gummi.glade.h:131
 msgid ""
 "Compile the active \n"
 "bibliography database"
 msgstr "编译当前的参考文献"
 
-#: ../data/ui/gummi.glade.h:125
+#: ../data/ui/gummi.glade.h:133
 msgid "no bibliography file detected"
 msgstr "无法找到参考文献"
 
-#: ../data/ui/gummi.glade.h:126
+#: ../data/ui/gummi.glade.h:134
 msgid "Title"
 msgstr "标题"
 
-#: ../data/ui/gummi.glade.h:127
+#: ../data/ui/gummi.glade.h:135
 msgid "Author"
 msgstr "作者"
 
-#: ../data/ui/gummi.glade.h:128
+#: ../data/ui/gummi.glade.h:136
 msgid "Year"
 msgstr "年份"
 
-#: ../data/ui/gummi.glade.h:129
+#: ../data/ui/gummi.glade.h:137
 msgid "filter:"
 msgstr "过滤:"
 
-#: ../data/ui/gummi.glade.h:130
+#: ../data/ui/gummi.glade.h:138
 msgid "Document statistics"
 msgstr "文档信息统计"
 
-#: ../data/ui/gummi.glade.h:131
+#: ../data/ui/gummi.glade.h:139
 msgid "Document name"
 msgstr "文件名"
 
-#: ../data/ui/gummi.glade.h:132
+#: ../data/ui/gummi.glade.h:140
 msgid "Words in:"
 msgstr "字数:"
 
-#: ../data/ui/gummi.glade.h:133
+#: ../data/ui/gummi.glade.h:141
 msgid "       "
 msgstr "       "
 
-#: ../data/ui/gummi.glade.h:134
+#: ../data/ui/gummi.glade.h:142
 msgid "text"
 msgstr "文字"
 
-#: ../data/ui/gummi.glade.h:135
+#: ../data/ui/gummi.glade.h:143
 msgid "headers"
 msgstr "标题內总字数"
 
-#: ../data/ui/gummi.glade.h:136
+#: ../data/ui/gummi.glade.h:144
 msgid "float captions"
 msgstr "浮动标题內总字数"
 
-#: ../data/ui/gummi.glade.h:137
+#: ../data/ui/gummi.glade.h:145
 msgid "Number of:"
 msgstr "数量:"
 
-#: ../data/ui/gummi.glade.h:138
+#: ../data/ui/gummi.glade.h:146
 msgid "floats"
 msgstr "浮动"
 
-#: ../data/ui/gummi.glade.h:139
+#: ../data/ui/gummi.glade.h:147
 msgid "math environments"
 msgstr "数学环境"
 
-#: ../data/ui/gummi.glade.h:140
+#: ../data/ui/gummi.glade.h:148
 msgid "Find"
 msgstr "查找"
 
-#: ../data/ui/gummi.glade.h:141
+#: ../data/ui/gummi.glade.h:149
 msgid "Search for:"
 msgstr "查找:"
 
-#: ../data/ui/gummi.glade.h:142
+#: ../data/ui/gummi.glade.h:150
 msgid "Replace with:"
 msgstr "替换为:"
 
-#: ../data/ui/gummi.glade.h:143
+#: ../data/ui/gummi.glade.h:151
 msgid "Match entire word only"
 msgstr "全字匹配"
 
-#: ../data/ui/gummi.glade.h:144
+#: ../data/ui/gummi.glade.h:152
 msgid "Search backwards"
 msgstr "向后"
 
-#: ../data/ui/gummi.glade.h:145
+#: ../data/ui/gummi.glade.h:153
 msgid "Match case"
 msgstr "区分大小写"
 
-#: ../data/ui/gummi.glade.h:146
+#: ../data/ui/gummi.glade.h:154
 msgid "_Replace"
 msgstr "替换(_R)"
 
-#: ../data/ui/gummi.glade.h:147
+#: ../data/ui/gummi.glade.h:155
 msgid "Replace _All"
 msgstr "全部替换(_A)"
 
-#: ../data/ui/gummi.glade.h:148
+#: ../data/ui/gummi.glade.h:156
 msgid "Create new document from template.."
 msgstr "从模版建立新文档.."
 
-#: ../data/ui/gummi.glade.h:149
+#: ../data/ui/gummi.glade.h:157
 msgid ""
 "Make a template from the \n"
 "current active document."
 msgstr "从当前编辑的文档产生模版."
 
-#: ../data/ui/gummi.glade.h:151
+#: ../data/ui/gummi.glade.h:159
 msgid "Deletes the selected template"
 msgstr "删除选择的模板"
 
-#: ../data/ui/gummi.glade.h:152
+#: ../data/ui/gummi.glade.h:160
 msgid "Open the selected template"
 msgstr "打开选择的模版"
 
@@ -612,8 +643,8 @@ msgid "Never"
 msgstr "永不"
 
 #: ../data/ui/prefs.glade.h:26
-msgid "Gummi Preferences"
-msgstr "Gummi 偏好设定"
+msgid "Gummi2027 Preferences"
+msgstr "Gummi2027 偏好设置"
 
 #: ../data/ui/prefs.glade.h:27
 msgid "Text wrapping"
@@ -700,118 +731,142 @@ msgid "Color Scheme"
 msgstr "色彩配置"
 
 #: ../data/ui/prefs.glade.h:49
+msgid "Git diff highlighting"
+msgstr "Git 差异高亮"
+
+#: ../data/ui/prefs.glade.h:50
+msgid "Added / changed text color:"
+msgstr "新增/更改文本颜色:"
+
+#: ../data/ui/prefs.glade.h:51
+msgid "Select Git diff highlight color"
+msgstr "选择 Git 差异高亮颜色"
+
+#: ../data/ui/prefs.glade.h:52
+msgid "Added / changed background color:"
+msgstr "新增/更改背景颜色:"
+
+#: ../data/ui/prefs.glade.h:53
+msgid "Select Git diff background color"
+msgstr "选择 Git 差异背景颜色"
+
+#: ../data/ui/prefs.glade.h:54
 msgid "Font & Colors"
 msgstr "字型及颜色"
 
-#: ../data/ui/prefs.glade.h:50
+#: ../data/ui/prefs.glade.h:55
 msgid "Default Text"
 msgstr "缺省文字"
 
-#: ../data/ui/prefs.glade.h:51
+#: ../data/ui/prefs.glade.h:56
 msgid "Typesetter command"
 msgstr "排版命令"
 
-#: ../data/ui/prefs.glade.h:52
+#: ../data/ui/prefs.glade.h:57
 msgid "TeXLive with PdfTeX"
 msgstr "TeXLive: PdfTeX"
 
-#: ../data/ui/prefs.glade.h:53
+#: ../data/ui/prefs.glade.h:58
 msgid "This program was not found on your system."
 msgstr "在您的系統中无法找到这个程序。"
 
-#: ../data/ui/prefs.glade.h:54
+#: ../data/ui/prefs.glade.h:59
 msgid "TeXLive with XeTeX"
 msgstr "TeXLive: XeTeX"
 
-#: ../data/ui/prefs.glade.h:55
+#: ../data/ui/prefs.glade.h:60
 msgid "TeXLive with LuaTeX"
 msgstr "LuaTeX: TeXLive"
 
-#: ../data/ui/prefs.glade.h:56
+#: ../data/ui/prefs.glade.h:61
 msgid "Rubber"
 msgstr "Rubber"
 
-#: ../data/ui/prefs.glade.h:57
+#: ../data/ui/prefs.glade.h:62
 msgid "Latexmk"
 msgstr "Latexmk"
 
-#: ../data/ui/prefs.glade.h:58
+#: ../data/ui/prefs.glade.h:63
 msgid "Typesetter options"
 msgstr "排版命令选项"
 
-#: ../data/ui/prefs.glade.h:59
+#: ../data/ui/prefs.glade.h:64
 msgid "Use shell-escape"
 msgstr "使用 shell-escape"
 
-#: ../data/ui/prefs.glade.h:60
+#: ../data/ui/prefs.glade.h:65
 msgid "Enable SyncTeX"
 msgstr "启用 SyncTeX"
 
-#: ../data/ui/prefs.glade.h:61
+#: ../data/ui/prefs.glade.h:66
 msgid "Compilation steps"
 msgstr "编译步骤"
 
-#: ../data/ui/prefs.glade.h:62
+#: ../data/ui/prefs.glade.h:67
 msgid "TeX → PDF"
 msgstr "TeX → PDF"
 
-#: ../data/ui/prefs.glade.h:63
+#: ../data/ui/prefs.glade.h:68
 msgid "TeX → DVI → PDF"
 msgstr "TeX → DVI → PDF"
 
-#: ../data/ui/prefs.glade.h:64
+#: ../data/ui/prefs.glade.h:69
 msgid "TeX → DVI → PS → PDF"
 msgstr "TeX → DVI → PS → PDF"
 
-#: ../data/ui/prefs.glade.h:65
+#: ../data/ui/prefs.glade.h:70
 msgid "Compilation"
 msgstr "编译"
 
-#: ../data/ui/prefs.glade.h:66
+#: ../data/ui/prefs.glade.h:71
 msgid "PDF compiling"
 msgstr "PDF 编译"
 
-#: ../data/ui/prefs.glade.h:67
+#: ../data/ui/prefs.glade.h:72
 msgid "seconds"
 msgstr "秒"
 
-#: ../data/ui/prefs.glade.h:68
+#: ../data/ui/prefs.glade.h:73
 msgid "Default zoom mode"
 msgstr "默认缩放模式"
 
-#: ../data/ui/prefs.glade.h:69
+#: ../data/ui/prefs.glade.h:74
 msgid "Use animated scroll"
 msgstr "卷动时使用动态"
 
-#: ../data/ui/prefs.glade.h:70
+#: ../data/ui/prefs.glade.h:75
 msgid "Cache size"
 msgstr "高速缓存大小"
 
-#: ../data/ui/prefs.glade.h:71
+#: ../data/ui/prefs.glade.h:76
 msgid "MB"
 msgstr "MB"
 
-#: ../data/ui/prefs.glade.h:72
+#: ../data/ui/prefs.glade.h:78
+msgid "pixels on each side"
+msgstr "像素（每侧）"
+
+#: ../data/ui/prefs.glade.h:79
 msgid "Preview"
 msgstr "预览"
 
-#: ../data/ui/prefs.glade.h:73
+#: ../data/ui/prefs.glade.h:80
 msgid "Spell check language"
 msgstr "拼写检查语言"
 
-#: ../data/ui/prefs.glade.h:74
+#: ../data/ui/prefs.glade.h:81
 msgid "PDF Exporting"
 msgstr "PDF 输出"
 
-#: ../data/ui/prefs.glade.h:75
+#: ../data/ui/prefs.glade.h:82
 msgid "Automatically export PDF on document save"
 msgstr "保存时自动输出 PDF"
 
-#: ../data/ui/prefs.glade.h:76
+#: ../data/ui/prefs.glade.h:83
 msgid "Miscellaneous"
 msgstr "杂项"
 
-#: ../data/ui/prefs.glade.h:77
+#: ../data/ui/prefs.glade.h:84
 msgid "_Reset defaults"
 msgstr "重设为缺省(_R)"
 
@@ -917,189 +972,294 @@ msgid ""
 "The selected compilation program could not be located.\n"
 "Please restore the program or select an alternative\n"
 "typesetter command from the Preferences menu. The\n"
-"live preview function will not resume until Gummi\n"
+"live preview function will not resume until Gummi2027\n"
 "is restarted.\n"
 msgstr ""
-"无法找到您选择的编译程序. 请重新安裝编译程序或\n"
-"选择其他的编译程序. PDF 预览将在 Gummi 重启后恢复.\n"
+"无法找到所选的编译程序。\n"
+"请恢复该程序或在偏好设置菜单中选择其他\n"
+"排版命令。实时预览功能将在 Gummi2027\n"
+"重启后恢复。\n"
 
-#: ../src/gui/gui-main.c:352
+#: ../src/gui/gui-main.c:383
 #, c-format
 msgid "Swap file exists for %s, do you want to recover from it?"
 msgstr "存在 %s 的暂存文件, 您要从中恢复吗？"
 
-#: ../src/gui/gui-main.c:404 ../src/latex.c:260
+#: ../src/gui/gui-main.c:499
+#, c-format
+msgid "Opened main file '%s' (%d included file(s) opened)"
+msgstr "已打开主文件“%s”（已打开 %d 个被包含的文件）"
+
+#: ../src/gui/gui-main.c:526 ../src/latex.c:1042
 msgid "The file already exists. Overwrite?"
 msgstr "文件已存在, 要覆盖吗?"
 
-#: ../src/gui/gui-main.c:422
+#: ../src/gui/gui-main.c:542
 msgid ""
 "The content of the file has been changed externally. Saving will remove any "
 "external modifications."
 msgstr "文件的内容已在外部更改。保存将删除所有外部修改。"
 
 #. add Loading message to status bar
-#: ../src/gui/gui-main.c:525
+#: ../src/gui/gui-main.c:656
 #, c-format
 msgid "Loading template ..."
 msgstr "载入模版中..."
 
-#: ../src/gui/gui-main.c:594
+#: ../src/gui/gui-main.c:726
 msgid "Compiling bibliography file.."
 msgstr "编译参考文献.."
 
-#: ../src/gui/gui-main.c:601
+#: ../src/gui/gui-main.c:733
 msgid "Error compiling bibliography file or none detected.."
 msgstr "编译参考文献时出错或未检测到.."
 
-#: ../src/gui/gui-main.c:645
+#: ../src/gui/gui-main.c:777
 msgid "No bibliography file detected in document.."
 msgstr "在文档中未检测到参考文献文件.."
 
-#: ../src/gui/gui-main.c:747
+#: ../src/gui/gui-main.c:879
 msgid "This document has unsaved changes"
 msgstr "该文档有未保存的更改"
 
-#: ../src/gui/gui-main.c:750
+#: ../src/gui/gui-main.c:882
 #, c-format
 msgid "Do you want to save the changes to %s before closing?"
 msgstr "您要在关闭之前将更改保存到 %s 吗？"
 
-#: ../src/gui/gui-main.c:751
+#: ../src/gui/gui-main.c:883
 msgid "this document"
 msgstr "这个文档"
 
-#: ../src/gui/gui-main.c:754
+#: ../src/gui/gui-main.c:886
 msgid "_Close without Saving"
 msgstr "关闭而不保存(_C)"
 
-#: ../src/gui/gui-main.c:755 ../src/gui/gui-main.c:793
-#: ../src/gui/gui-main.c:831
+#: ../src/gui/gui-main.c:887 ../src/gui/gui-main.c:926
+#: ../src/gui/gui-main.c:964 ../src/gui/gui-menu.c:537
 msgid "_Cancel"
 msgstr "取消(_C)"
 
-#: ../src/gui/gui-main.c:756
+#: ../src/gui/gui-main.c:888
 msgid "_Save As"
 msgstr "另存为(_S)"
 
-#: ../src/gui/gui-main.c:781
+#: ../src/gui/gui-main.c:913
 msgid "Open LaTeX document"
 msgstr "打开 LaTeX 文件"
 
-#: ../src/gui/gui-main.c:784
+#: ../src/gui/gui-main.c:916
 msgid "Select an image to insert"
 msgstr "选择要插入的图像"
 
-#: ../src/gui/gui-main.c:785
+#: ../src/gui/gui-main.c:917
 msgid "Select bibliography file"
 msgstr "选择参考文献"
 
-#: ../src/gui/gui-main.c:786
+#: ../src/gui/gui-main.c:918
 msgid "Select project file"
 msgstr "选择项目文件"
 
-#: ../src/gui/gui-main.c:794
+#: ../src/gui/gui-main.c:919
+msgid "Open LaTeX main document"
+msgstr "打开 LaTeX 主文档"
+
+#: ../src/gui/gui-main.c:927
 msgid "_Open"
 msgstr "打开(_O)"
 
-#: ../src/gui/gui-main.c:819
+#: ../src/gui/gui-main.c:952
 msgid "Save LaTeX document"
 msgstr "保存 LaTeX 文件"
 
-#: ../src/gui/gui-main.c:820
+#: ../src/gui/gui-main.c:953
 msgid "Save as LaTeX document"
 msgstr "另存为 LaTeX 文件"
 
-#: ../src/gui/gui-main.c:821
+#: ../src/gui/gui-main.c:954
 msgid "Export to PDF"
 msgstr "输出为 PDF"
 
-#: ../src/gui/gui-main.c:824
+#: ../src/gui/gui-main.c:957
 msgid "Create project"
 msgstr "建立新项目"
 
-#: ../src/gui/gui-main.c:832
+#: ../src/gui/gui-main.c:965
 msgid "_Save"
 msgstr "保存(_S)"
 
-#: ../src/gui/gui-main.c:856
-#, c-format
+#: ../src/gui/gui-main.c:994 ../src/gui/gui-main.c:996
+#: ../src/gui/gui-main.c:998
 msgid "Unsaved Document"
 msgstr "未保存的文档"
 
-#: ../src/gui/gui-main.c:877
+#: ../src/gui/gui-main.c:1017
 msgid "LaTeX files"
 msgstr "LaTeX 文件"
 
 #. Only \insertgraphics uses this section now. Make sure
 #. * the patterns & mimes are correct before assigning it
 #. * for other functions
-#: ../src/gui/gui-main.c:894
+#: ../src/gui/gui-main.c:1034
 msgid "Supported Image files"
 msgstr "支持的图像文件"
 
-#: ../src/gui/gui-main.c:909
+#: ../src/gui/gui-main.c:1049
 msgid "Bibtex files"
 msgstr "Bibtex 文件"
 
-#: ../src/gui/gui-main.c:915
-msgid "Gummi project files"
-msgstr "Gummi 项目文件"
+#: ../src/gui/gui-main.c:1055
+msgid "Gummi2027 project files"
+msgstr "Gummi2027 项目文件"
 
-#: ../src/gui/gui-menu.c:132
+#: ../src/gui/gui-main.c:1172
+#, c-format
+msgid "Highlighting changes since commit %s"
+msgstr "正在高亮显示自提交 %s 以来的更改"
+
+#: ../src/gui/gui-main.c:1177
+msgid "Git diff highlighting disabled."
+msgstr "已禁用 Git 差异高亮。"
+
+#: ../src/gui/gui-menu.c:152
 #, c-format
 msgid "Error loading recent file: %s"
 msgstr "载入最近使用的文件时产生错误: %s"
 
-#: ../src/gui/gui-menu.c:385
+#: ../src/gui/gui-menu.c:409
 msgid "Successfully removed build files.."
 msgstr "成功删除了编译文件.."
 
-#: ../src/gui/gui-menu.c:388
+#: ../src/gui/gui-menu.c:412
 msgid "Error removing build files.."
 msgstr "删除编译文件时出错.."
 
-#: ../src/gui/gui-menu.c:395
+#: ../src/gui/gui-menu.c:428
+#, c-format
+msgid "Cache purged (%d item(s) removed)."
+msgstr "缓存已清除（已删除 %d 项）。"
+
+#: ../src/gui/gui-menu.c:433
+msgid "Cache is already empty."
+msgstr "缓存已为空。"
+
+#: ../src/gui/gui-menu.c:435
+msgid "Error purging cache.."
+msgstr "清除缓存时出错.."
+
+#: ../src/gui/gui-menu.c:442
 msgid "Running Makeindex.."
 msgstr "运行 Makeindex 中.."
 
-#: ../src/gui/gui-menu.c:398
+#: ../src/gui/gui-menu.c:445
 msgid "Error running Makeindex.."
 msgstr "运行 Makeindex 的过程中发生错误.."
 
-#: ../src/gui/gui-menu.c:422
+#: ../src/gui/gui-menu.c:479
+#, c-format
+msgid "Highlight text added or changed since a Git commit (active: %s)."
+msgstr "高亮显示自某次 Git 提交以来新增或更改的文本（当前: %s）。"
+
+#: ../src/gui/gui-menu.c:489
+msgid ""
+"Current document is not in a Git repository; open to clear active highlight."
+msgstr "当前文档不在 Git 仓库中；打开以清除当前高亮。"
+
+#: ../src/gui/gui-menu.c:492 ../src/gui/gui-menu.c:520
+msgid "Current directory is not part of a Git repository."
+msgstr "当前目录不属于任何 Git 仓库。"
+
+#: ../src/gui/gui-menu.c:527
+msgid "No Git commits found in repository."
+msgstr "仓库中未找到 Git 提交。"
+
+#: ../src/gui/gui-menu.c:533
+msgid "Select Git Revision"
+msgstr "选择 Git 修订版本"
+
+#: ../src/gui/gui-menu.c:536
+msgid "_Clear Highlight"
+msgstr "清除高亮(_C)"
+
+#: ../src/gui/gui-menu.c:538
+msgid "_Highlight Changes"
+msgstr "高亮更改(_H)"
+
+#: ../src/gui/gui-menu.c:553
+#, c-format
+msgid "Repository: %s  (active comparison: %s)"
+msgstr "仓库: %s  （当前比较: %s）"
+
+#: ../src/gui/gui-menu.c:557
+#, c-format
+msgid "Repository: %s  — choose a commit to highlight added or changed text:"
+msgstr "仓库: %s  — 请选择一个提交以高亮显示新增或更改的文本:"
+
+#: ../src/gui/gui-menu.c:598
+msgid "Commit"
+msgstr "提交"
+
+#: ../src/gui/gui-menu.c:603
+msgid "Date"
+msgstr "日期"
+
+#: ../src/gui/gui-menu.c:609
+msgid "Message"
+msgstr "提交信息"
+
+#: ../src/gui/gui-menu.c:679
 msgid "Words in text"
 msgstr "纯文字数"
 
-#: ../src/gui/gui-menu.c:423
+#: ../src/gui/gui-menu.c:680
 msgid "Words in headers"
 msgstr "标题內总字数"
 
-#: ../src/gui/gui-menu.c:424
+#: ../src/gui/gui-menu.c:681
 msgid "Words in float captions"
 msgstr "浮动标题內总字数"
 
-#: ../src/gui/gui-menu.c:425
+#: ../src/gui/gui-menu.c:682
 msgid "Number of headers"
 msgstr "标题总数"
 
-#: ../src/gui/gui-menu.c:426
+#: ../src/gui/gui-menu.c:683
 msgid "Number of floats"
 msgstr "浮动体总数"
 
-#: ../src/gui/gui-menu.c:427
+#: ../src/gui/gui-menu.c:684
 msgid "Number of math inlines"
 msgstr "行內数学式总数"
 
-#: ../src/gui/gui-menu.c:428
+#: ../src/gui/gui-menu.c:685
 msgid "Number of math displayed"
 msgstr "独立数学式总数"
 
-#: ../src/gui/gui-menu.c:559
+#: ../src/gui/gui-menu.c:819
 msgid "This function requires an active document"
 msgstr "此功能需要一个活动文档"
 
-#: ../src/gui/gui-preview.c:914
+#: ../src/gui/gui-preview.c:627
+msgid "Error & rebuilding twice"
+msgstr "出错并重新编译两次"
+
+#: ../src/gui/gui-preview.c:628
+msgid "Rebuilding (twice)"
+msgstr "正在重新编译（两次）"
+
+#: ../src/gui/gui-preview.c:631
+msgid "Error & rebuilding"
+msgstr "出错并重新编译"
+
+#: ../src/gui/gui-preview.c:632
+msgid "Rebuilding"
+msgstr "正在重新编译"
+
+#: ../src/gui/gui-preview.c:635
+msgid "Error"
+msgstr "错误"
+
+#: ../src/gui/gui-preview.c:1342
 #, c-format
 msgid "of %d"
 msgstr "之 %d"
@@ -1125,11 +1285,11 @@ msgstr "是(_Y)"
 msgid "_No"
 msgstr "不(_N)"
 
-#: ../src/editor.c:602
+#: ../src/editor.c:649
 msgid "Top reached, search from bottom?"
 msgstr "已查找到文首, 从文末开始查找?"
 
-#: ../src/editor.c:609
+#: ../src/editor.c:656
 msgid "Bottom reached, search from top?"
 msgstr "已查找到文末, 从文首开始查找?"
 
@@ -1138,183 +1298,24 @@ msgstr "已查找到文末, 从文首开始查找?"
 msgid "Saving %s..."
 msgstr "保存 %s 中..."
 
-#: ../src/iofunctions.c:235
+#: ../src/iofunctions.c:237 ../src/iofunctions.c:242
 msgid "Can not convert text to UTF-8!\n"
 msgstr "无法转换文字为 UTF-8 格式!\n"
 
-#: ../src/latex.c:267
-#, fuzzy, c-format
-msgid "Unable to export PDF file: %s\n"
-msgstr ""
-"无法导出 PDF 文件。\n"
-"\n"
-"%s"
+#: ../src/latex.c:1057
+msgid "Unable to export PDF file: no PDF available yet.\n"
+msgstr "无法导出 PDF 文件: 尚无可用的 PDF。\n"
 
-#: ../src/tabmanager.c:73
+#: ../src/latex.c:1059
+#, c-format
+msgid "Unable to export PDF file: %s\n"
+msgstr "无法导出 PDF 文件: %s\n"
+
+#: ../src/tabmanager.c:74
 #, c-format
 msgid "Unsaved Document %d"
 msgstr "未保存文件 %d"
 
-#: ../src/utils.c:158 ../src/utils.c:263
+#: ../src/utils.c:182 ../src/utils.c:287
 msgid "Confirmation"
 msgstr "确认"
-
-#, c-format
-#~ msgid ""
-#~ "%s\n"
-#~ "Please try again later."
-#~ msgstr ""
-#~ "%s\n"
-#~ "请稍后重试."
-
-#~ msgid "Save early.. save often!"
-#~ msgstr "早保存、勤保存，工作很舒畅!"
-
-#, fuzzy
-#~ msgid "10"
-#~ msgstr "0"
-
-#, fuzzy
-#~ msgid "Bibliography compiled without errors"
-#~ msgstr "参考文献已成功编译"
-
-#, fuzzy
-#~ msgid "Error compiling bibliography file"
-#~ msgstr "编译参考文献发生错误"
-
-#~ msgid "%s loaded"
-#~ msgstr "已载入 %s"
-
-#~ msgid "None"
-#~ msgstr "无"
-
-#~ msgid "Check _Updates"
-#~ msgstr "检查更新(_U)"
-
-#~ msgid "Text files"
-#~ msgstr "纯文字文件"
-
-#~ msgid ""
-#~ "Currently installed:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "Currently available:\n"
-#~ "%s"
-#~ msgstr ""
-#~ "安裝版本:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "最新版本:\n"
-#~ "%s"
-
-#~ msgid "Update Check"
-#~ msgstr "检查更新"
-
-#~ msgid ""
-#~ "%s has encountered a serious error and will require a restart. Your "
-#~ "working data will be restored when you reload your document. Please "
-#~ "report bugs at: http://dev.midnightcoding.org"
-#~ msgstr ""
-#~ "%s 遇到了一个严重的错误,必须重新启动. 您的文件将在重新打开时被复原. 请到 "
-#~ "http://dev.midnightcoding.org 报告这个错误."
-
-#~ msgid "         "
-#~ msgstr "         "
-
-#~ msgid "Bold text"
-#~ msgstr "粗体"
-
-#~ msgid "Center text"
-#~ msgstr "居中"
-
-#~ msgid ""
-#~ "Error status for\n"
-#~ "active document"
-#~ msgstr ""
-#~ "目前文当\n"
-#~ "的错误状态"
-
-#~ msgid "Italic text"
-#~ msgstr "斜体"
-
-#~ msgid "Load a file"
-#~ msgstr "载入文件"
-
-#~ msgid "Pause updating the preview pane."
-#~ msgstr "暂停更新预览"
-
-#~ msgid "Save the current file"
-#~ msgstr "保存当前文件"
-
-#~ msgid "Underline text"
-#~ msgstr "底线"
-
-#~ msgid "Hello svn user!"
-#~ msgstr "SVN使用者你好!"
-
-#~ msgid "Include document"
-#~ msgstr "引入文件"
-
-#~ msgid "New document"
-#~ msgstr "建立新文件"
-
-#~ msgid "Open file"
-#~ msgstr "開啟檔案"
-
-#~ msgid ""
-#~ "Alignment of the\n"
-#~ "cell content."
-#~ msgstr "表格的對齊方式"
-
-#~ msgid ""
-#~ "Determines whether the\n"
-#~ "cells have line borders. "
-#~ msgstr "設定表格格線"
-
-#~ msgid "Error output"
-#~ msgstr "錯誤輸出"
-
-#~ msgid ""
-#~ "PDF Preview could not initialize.\n"
-#~ "It appears your LaTeX document contains errors\n"
-#~ "Additional information is available on the \n"
-#~ "Error Output tab"
-#~ msgstr ""
-#~ "無法啟動PDF預覽.\n"
-#~ "\n"
-#~ "您的LaTeX文件中包含錯誤或是%s未被案裝.\n"
-#~ "更多的訊息請參照錯誤輸出欄.\n"
-#~ "預覽將在錯誤修正後自動啟動."
-
-#~ msgid "_Compile Bibliography"
-#~ msgstr "編譯參考文獻(_C)"
-
-#~ msgid "_Insert Bibliography"
-#~ msgstr "插入參考文獻(_I)"
-
-#~ msgid "Command: "
-#~ msgstr "指令: "
-
-#~ msgid "Customize"
-#~ msgstr "自訂指令"
-
-#~ msgid "Extra flags:"
-#~ msgstr "額外選項:"
-
-#~ msgid "pdflatex"
-#~ msgstr "pdflatex"
-
-#~ msgid "xelatex"
-#~ msgstr "xelatex"
-
-#~ msgid "Autosaving file %s"
-#~ msgstr "正在儲存%s"
-
-#~ msgid "The active tab is not a valid LaTeX document"
-#~ msgstr "分頁文件內容不是一個有效的LaTeX文件"
-
-#~ msgid "_Tools"
-#~ msgstr "工具(_T)"
-
-#~ msgid "year"
-#~ msgstr "年份"

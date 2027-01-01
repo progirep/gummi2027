@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gummi 0.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-29 11:36+0200\n"
+"POT-Creation-Date: 2027-01-01 21:28+0100\n"
 "PO-Revision-Date: 2011-11-07 21:59+0100\n"
 "Last-Translator: Max Bruckner <max.w8chtel@googlemail.com>\n"
 "Language-Team: German <debian-l10n-german@lists.debian.org>\n"
@@ -112,154 +112,167 @@ msgstr "Eingepasst"
 msgid "Fit Page Width"
 msgstr "Auf Seitenbreite anpassen"
 
-#: ../data/ui/gummi.glade.h:25 ../data/ui/prefs.glade.h:6
+#: ../data/ui/gummi.glade.h:24 ../data/ui/prefs.glade.h:77
+msgid "Crop margins"
+msgstr "Ränder beschneiden"
+
+#: ../data/ui/gummi.glade.h:26 ../data/ui/prefs.glade.h:6
 #, no-c-format
 msgid "50%"
 msgstr "50%"
 
-#: ../data/ui/gummi.glade.h:27 ../data/ui/prefs.glade.h:8
+#: ../data/ui/gummi.glade.h:28 ../data/ui/prefs.glade.h:8
 #, no-c-format
 msgid "70%"
 msgstr "70%"
 
-#: ../data/ui/gummi.glade.h:29 ../data/ui/prefs.glade.h:10
+#: ../data/ui/gummi.glade.h:30 ../data/ui/prefs.glade.h:10
 #, no-c-format
 msgid "85%"
 msgstr "85%"
 
-#: ../data/ui/gummi.glade.h:31 ../data/ui/prefs.glade.h:12
+#: ../data/ui/gummi.glade.h:32 ../data/ui/prefs.glade.h:12
 #, no-c-format
 msgid "100%"
 msgstr "100%"
 
-#: ../data/ui/gummi.glade.h:33 ../data/ui/prefs.glade.h:14
+#: ../data/ui/gummi.glade.h:34 ../data/ui/prefs.glade.h:14
 #, no-c-format
 msgid "125%"
 msgstr "125%"
 
-#: ../data/ui/gummi.glade.h:35 ../data/ui/prefs.glade.h:16
+#: ../data/ui/gummi.glade.h:36 ../data/ui/prefs.glade.h:16
 #, no-c-format
 msgid "150%"
 msgstr "150%"
 
-#: ../data/ui/gummi.glade.h:37 ../data/ui/prefs.glade.h:18
+#: ../data/ui/gummi.glade.h:38 ../data/ui/prefs.glade.h:18
 #, no-c-format
 msgid "200%"
 msgstr "200%"
 
-#: ../data/ui/gummi.glade.h:39 ../data/ui/prefs.glade.h:20
+#: ../data/ui/gummi.glade.h:40 ../data/ui/prefs.glade.h:20
 #, no-c-format
 msgid "300%"
 msgstr "300%"
 
-#: ../data/ui/gummi.glade.h:41 ../data/ui/prefs.glade.h:22
+#: ../data/ui/gummi.glade.h:42 ../data/ui/prefs.glade.h:22
 #, no-c-format
 msgid "400%"
 msgstr "400%"
 
-#: ../data/ui/gummi.glade.h:42
-msgid "Gummi - LaTeX Editor"
-msgstr "Gummi - LaTeX Editor"
-
 #: ../data/ui/gummi.glade.h:43
+msgid "Gummi2027 - LaTeX Editor"
+msgstr "Gummi2027 - LaTeX-Editor"
+
+#: ../data/ui/gummi.glade.h:44
 msgid "_File"
 msgstr "Datei"
 
-#: ../data/ui/gummi.glade.h:44
+#: ../data/ui/gummi.glade.h:45
 msgid "New from _Template"
 msgstr "Neu aus Vorlage"
 
-#: ../data/ui/gummi.glade.h:45
+#: ../data/ui/gummi.glade.h:46
 msgid "_Open..."
 msgstr "Öffnen"
 
-#: ../data/ui/gummi.glade.h:46
+#: ../data/ui/gummi.glade.h:47
+msgid "Open _Main File..."
+msgstr "_Hauptdatei öffnen..."
+
+#: ../data/ui/gummi.glade.h:48
+msgid "Open a main LaTeX file and all files included via \\input or \\include."
+msgstr ""
+"Eine LaTeX-Hauptdatei und alle per \\input oder \\include eingebundenen "
+"Dateien öffnen."
+
+#: ../data/ui/gummi.glade.h:49
 msgid "Save _As..."
 msgstr "Speichern _unter..."
 
-#: ../data/ui/gummi.glade.h:47
+#: ../data/ui/gummi.glade.h:50
 msgid "_Export to PDF"
 msgstr "_Exportieren als PDF"
 
-#: ../data/ui/gummi.glade.h:48
+#: ../data/ui/gummi.glade.h:51
 msgid "shouldnotseeme"
 msgstr "solltenichtgesehenwerden"
 
-#: ../data/ui/gummi.glade.h:49
+#: ../data/ui/gummi.glade.h:52
 msgid "_Edit"
 msgstr "_Bearbeiten"
 
-#: ../data/ui/gummi.glade.h:50
+#: ../data/ui/gummi.glade.h:53
 msgid "_View"
 msgstr "_Ansicht"
 
-#: ../data/ui/gummi.glade.h:51
+#: ../data/ui/gummi.glade.h:54
 msgid "_Statusbar"
 msgstr "_Statusleiste"
 
-#: ../data/ui/gummi.glade.h:52
+#: ../data/ui/gummi.glade.h:55
 msgid "_Toolbar"
 msgstr "_Werkzeugleiste"
 
-#: ../data/ui/gummi.glade.h:53
-#, fuzzy
+#: ../data/ui/gummi.glade.h:56
 msgid "_Right pane"
 msgstr "_Rechtes Feld"
 
-#: ../data/ui/gummi.glade.h:54
-#, fuzzy
+#: ../data/ui/gummi.glade.h:57
 msgid ""
 "Use SyncTeX to scroll the preview to the part of the document that was last "
 "edited.\n"
 "\n"
 "Requires that the document is compiled with the SyncTeX typesetting option."
 msgstr ""
-"SyncTeX benutzen um die Vorschau an die Position zu scrollen, welche zuletzt "
-"bearbeitet wurde."
+"SyncTeX benutzen, um die Vorschau an die zuletzt bearbeitete Stelle des "
+"Dokuments zu scrollen.\n"
+"\n"
+"Erfordert, dass das Dokument mit der SyncTeX-Satzoption kompiliert wird."
 
-#: ../data/ui/gummi.glade.h:57
+#: ../data/ui/gummi.glade.h:60
 msgid "Sync Preview with Editor"
 msgstr "Vorschau mit Editor synchronisieren"
 
-#: ../data/ui/gummi.glade.h:58
+#: ../data/ui/gummi.glade.h:61
 msgid "Page Layout in Preview"
 msgstr "Seitenlayout in der Vorschau"
 
-#: ../data/ui/gummi.glade.h:59
+#: ../data/ui/gummi.glade.h:62
 msgid "Single Page"
 msgstr "Einfache Seite"
 
 # ???
-#: ../data/ui/gummi.glade.h:60
-#, fuzzy
+#: ../data/ui/gummi.glade.h:63
 msgid "Continuous, One Column"
-msgstr "Durchgehend, Einspaltig"
+msgstr "Fortlaufend, einspaltig"
 
-#: ../data/ui/gummi.glade.h:61
+#: ../data/ui/gummi.glade.h:64
 msgid "_Fullscreen"
 msgstr "_Vollbild"
 
-#: ../data/ui/gummi.glade.h:62
+#: ../data/ui/gummi.glade.h:65
 msgid "_Search"
 msgstr "_Suche"
 
-#: ../data/ui/gummi.glade.h:63
+#: ../data/ui/gummi.glade.h:66
 msgid "Find Ne_xt"
 msgstr "_Nächster Treffer"
 
-#: ../data/ui/gummi.glade.h:64
+#: ../data/ui/gummi.glade.h:67
 msgid "Find Pre_vious"
 msgstr "_Vorheriger Treffer"
 
-#: ../data/ui/gummi.glade.h:65
+#: ../data/ui/gummi.glade.h:68
 msgid "_Document"
 msgstr "_Dokument"
 
-#: ../data/ui/gummi.glade.h:66
+#: ../data/ui/gummi.glade.h:69
 msgid "Compile _Document"
 msgstr "_Dokument kompilieren"
 
-#: ../data/ui/gummi.glade.h:67
+#: ../data/ui/gummi.glade.h:70
 msgid ""
 "Compile LaTeX document\n"
 "and update preview."
@@ -267,44 +280,61 @@ msgstr ""
 "LaTeX-Dokument kompilieren\n"
 "und Vorschau aktualisieren."
 
-#: ../data/ui/gummi.glade.h:69
+#: ../data/ui/gummi.glade.h:72
 msgid "Set Compilation Options"
 msgstr "Compiler-Einstellungen setzen"
 
-#: ../data/ui/gummi.glade.h:70
+#: ../data/ui/gummi.glade.h:73
 msgid "_Cleanup Build Files"
-msgstr ""
+msgstr "Build-Dateien _bereinigen"
 
-#: ../data/ui/gummi.glade.h:71
+#: ../data/ui/gummi.glade.h:74
+msgid "Purge Cac_he"
+msgstr "Cac_he leeren"
+
+#: ../data/ui/gummi.glade.h:75
+msgid "Remove all cached build and preview files."
+msgstr "Alle zwischengespeicherten Build- und Vorschaudateien entfernen."
+
+#: ../data/ui/gummi.glade.h:76
 msgid "Run _Makeindex"
 msgstr "Starte _Makeindex"
 
-#: ../data/ui/gummi.glade.h:72
+#: ../data/ui/gummi.glade.h:77
 msgid "Run _BibTeX"
 msgstr "Starte _BibTeX"
 
-#: ../data/ui/gummi.glade.h:73
+#: ../data/ui/gummi.glade.h:78
 msgid "Document _Statistics"
 msgstr "_Statistik"
 
-#: ../data/ui/gummi.glade.h:74
-#, fuzzy
-msgid "Enable S_pell Checking"
-msgstr "Rechtschreibprüfung einschalten"
+#: ../data/ui/gummi.glade.h:79
+msgid "Highlight Changes vs. _Git Revision..."
+msgstr "Änderungen gegenüber _Git-Revision hervorheben..."
 
-#: ../data/ui/gummi.glade.h:75
+#: ../data/ui/gummi.glade.h:80 ../src/gui/gui-menu.c:485
+msgid "Highlight text added or changed since a selected Git commit."
+msgstr ""
+"Text hervorheben, der seit einem ausgewählten Git-Commit hinzugefügt oder "
+"geändert wurde."
+
+#: ../data/ui/gummi.glade.h:81
+msgid "Enable S_pell Checking"
+msgstr "_Rechtschreibprüfung aktivieren"
+
+#: ../data/ui/gummi.glade.h:82
 msgid "Enable S_nippets"
 msgstr "Schnipsel einschalten"
 
-#: ../data/ui/gummi.glade.h:76
+#: ../data/ui/gummi.glade.h:83
 msgid "_Project"
 msgstr "Projekt"
 
-#: ../data/ui/gummi.glade.h:77
+#: ../data/ui/gummi.glade.h:84
 msgid "Create new Project"
 msgstr "Neues Projekt"
 
-#: ../data/ui/gummi.glade.h:78 ../src/gui/gui-menu.c:574
+#: ../data/ui/gummi.glade.h:85 ../src/gui/gui-menu.c:834
 msgid ""
 "This function requires the current\n"
 "active document to be saved. "
@@ -312,129 +342,131 @@ msgstr ""
 "Um diese Funktion nutzen zu können muss\n"
 "das aktive Dokument gespeichert werden. "
 
-#: ../data/ui/gummi.glade.h:80
+#: ../data/ui/gummi.glade.h:87
 msgid "Open Project"
 msgstr "Projekt öffnen"
 
-#: ../data/ui/gummi.glade.h:81
-#, fuzzy
+#: ../data/ui/gummi.glade.h:88
 msgid "Close Project"
 msgstr "Projekt schließen"
 
-#: ../data/ui/gummi.glade.h:82
+#: ../data/ui/gummi.glade.h:89
 msgid "_Help"
 msgstr "_Hilfe"
 
-#: ../data/ui/gummi.glade.h:83
+#: ../data/ui/gummi.glade.h:90
 msgid "User _Guide"
-msgstr ""
+msgstr "Benutzer_handbuch"
 
-#: ../data/ui/gummi.glade.h:84
+#: ../data/ui/gummi.glade.h:91
 msgid "New"
 msgstr "Neu"
 
-#: ../data/ui/gummi.glade.h:85
+#: ../data/ui/gummi.glade.h:92
 msgid "Open"
 msgstr "Öffnen"
 
-#: ../data/ui/gummi.glade.h:86
+#: ../data/ui/gummi.glade.h:93
 msgid "Save"
 msgstr "Speichern"
 
-#: ../data/ui/gummi.glade.h:87
+#: ../data/ui/gummi.glade.h:94
 msgid "toolbutton5"
 msgstr "werkzeugknopf4"
 
-#: ../data/ui/gummi.glade.h:88
+#: ../data/ui/gummi.glade.h:95
 msgid "toolbutton6"
 msgstr "werkzeugknopf6"
 
-#: ../data/ui/gummi.glade.h:89
+#: ../data/ui/gummi.glade.h:96
 msgid "toolbutton7"
 msgstr "werkzeugknopf7"
 
-#: ../data/ui/gummi.glade.h:90
+#: ../data/ui/gummi.glade.h:97
 msgid "toolbutton1"
 msgstr "werkzeugknopf1"
 
-#: ../data/ui/gummi.glade.h:91
+#: ../data/ui/gummi.glade.h:98
 msgid "toolbutton2"
 msgstr "werkzeugknopf2"
 
-#: ../data/ui/gummi.glade.h:92
+#: ../data/ui/gummi.glade.h:99
 msgid "toolbutton3"
 msgstr "werkzeugknopf3"
 
-#: ../data/ui/gummi.glade.h:93
+#: ../data/ui/gummi.glade.h:100
 msgid "  "
 msgstr "  "
 
-#: ../data/ui/gummi.glade.h:94
+#: ../data/ui/gummi.glade.h:101
 msgid "Image"
 msgstr "Bild"
 
-#: ../data/ui/gummi.glade.h:95
+#: ../data/ui/gummi.glade.h:102
 msgid "Table"
 msgstr "Tabelle"
 
-#: ../data/ui/gummi.glade.h:96
+#: ../data/ui/gummi.glade.h:103
 msgid "Matrix"
 msgstr "Matrix"
 
-#: ../data/ui/gummi.glade.h:97
+#: ../data/ui/gummi.glade.h:104
 msgid "Bibliography"
 msgstr "Bibliografie"
 
-#: ../data/ui/gummi.glade.h:98
+#: ../data/ui/gummi.glade.h:105
 msgid "Previous"
 msgstr "Vorheriges"
 
-#: ../data/ui/gummi.glade.h:99
+#: ../data/ui/gummi.glade.h:106
 msgid "Next"
 msgstr "Nächstes"
 
-#: ../data/ui/gummi.glade.h:100
+#: ../data/ui/gummi.glade.h:107
 msgid "0"
 msgstr "0"
 
-#: ../data/ui/gummi.glade.h:101
+#: ../data/ui/gummi.glade.h:108 ../src/gui/gui-preview.c:2108
 msgid "of 0"
 msgstr "von 0"
 
-#: ../data/ui/gummi.glade.h:102
+#: ../data/ui/gummi.glade.h:109 ../src/gui/gui-preview.c:622
+msgid "Up to date"
+msgstr "Aktuell"
+
+#: ../data/ui/gummi.glade.h:110
 msgid "Preview Pane"
 msgstr "Vorschau"
 
-#: ../data/ui/gummi.glade.h:103
-#, fuzzy
+#: ../data/ui/gummi.glade.h:111
 msgid "Build Log"
 msgstr "Build-Log"
 
-#: ../data/ui/gummi.glade.h:104
+#: ../data/ui/gummi.glade.h:112
 msgid "Nr of files:"
 msgstr "Anzahl Dateien:"
 
-#: ../data/ui/gummi.glade.h:105
+#: ../data/ui/gummi.glade.h:113
 msgid "Root path:"
 msgstr "Wurzelverzeichnis"
 
-#: ../data/ui/gummi.glade.h:106
+#: ../data/ui/gummi.glade.h:114
 msgid "Project name:"
 msgstr "Name des Projektes:"
 
-#: ../data/ui/gummi.glade.h:107 ../data/ui/prefs.glade.h:28
+#: ../data/ui/gummi.glade.h:115 ../data/ui/prefs.glade.h:28
 msgid "   "
 msgstr "   "
 
-#: ../data/ui/gummi.glade.h:108
+#: ../data/ui/gummi.glade.h:116
 msgid "Document"
 msgstr "_Dokument kompilieren"
 
-#: ../data/ui/gummi.glade.h:109
+#: ../data/ui/gummi.glade.h:117
 msgid "File path"
 msgstr "Dateipfad"
 
-#: ../data/ui/gummi.glade.h:110
+#: ../data/ui/gummi.glade.h:118
 msgid ""
 "Select a file to add it \n"
 "to the active project. "
@@ -442,7 +474,7 @@ msgstr ""
 "Datei auswählen um sie dem\n"
 "aktiven Projekt hinzuzufügen"
 
-#: ../data/ui/gummi.glade.h:112
+#: ../data/ui/gummi.glade.h:120
 msgid ""
 "Remove the selected\n"
 "file from the project."
@@ -450,36 +482,35 @@ msgstr ""
 "Ausgewählte Datei aus\n"
 "dem Projekt entfernen."
 
-#: ../data/ui/gummi.glade.h:114
+#: ../data/ui/gummi.glade.h:122
 msgid "Project"
 msgstr "Projekt"
 
-#: ../data/ui/gummi.glade.h:115
+#: ../data/ui/gummi.glade.h:123
 msgid "Filename:"
 msgstr "Dateiname:"
 
 #. NOTE gtk3s bar doesn't place text inside the widget anymore :/
 #. gtk_progress_bar_set_text (gummi->biblio->progressbar,
 #. _("no bibliography file detected"));
-#: ../data/ui/gummi.glade.h:116 ../src/gui/gui-main.c:649
+#: ../data/ui/gummi.glade.h:124 ../src/gui/gui-main.c:781
 msgid "none"
 msgstr "Keine"
 
 # stop
-#: ../data/ui/gummi.glade.h:117
+#: ../data/ui/gummi.glade.h:125
 msgid "References:"
 msgstr "Referenzen:"
 
-#: ../data/ui/gummi.glade.h:118 ../src/gui/gui-main.c:650
+#: ../data/ui/gummi.glade.h:126 ../src/gui/gui-main.c:782
 msgid "N/A"
 msgstr "N/V"
 
-#: ../data/ui/gummi.glade.h:119
-#, fuzzy
+#: ../data/ui/gummi.glade.h:127
 msgid "Detect"
 msgstr "Erkennen"
 
-#: ../data/ui/gummi.glade.h:120
+#: ../data/ui/gummi.glade.h:128
 msgid ""
 "Detect mention of a bibtex\n"
 "file in the current document"
@@ -487,11 +518,11 @@ msgstr ""
 "Nennung einer bibtex-Datei \n"
 "im aktuellen Dokument finden."
 
-#: ../data/ui/gummi.glade.h:122
+#: ../data/ui/gummi.glade.h:130
 msgid "Compile"
 msgstr "Kompilieren"
 
-#: ../data/ui/gummi.glade.h:123
+#: ../data/ui/gummi.glade.h:131
 msgid ""
 "Compile the active \n"
 "bibliography database"
@@ -499,105 +530,103 @@ msgstr ""
 "Kompiliere aktive \n"
 "Bibliografie-Datenbank"
 
-#: ../data/ui/gummi.glade.h:125
+#: ../data/ui/gummi.glade.h:133
 msgid "no bibliography file detected"
 msgstr "Keine Bibliografiedatei gefunden"
 
-#: ../data/ui/gummi.glade.h:126
+#: ../data/ui/gummi.glade.h:134
 msgid "Title"
 msgstr "Titel"
 
-#: ../data/ui/gummi.glade.h:127
+#: ../data/ui/gummi.glade.h:135
 msgid "Author"
-msgstr ""
+msgstr "Autor"
 
-#: ../data/ui/gummi.glade.h:128
+#: ../data/ui/gummi.glade.h:136
 msgid "Year"
-msgstr ""
+msgstr "Jahr"
 
-#: ../data/ui/gummi.glade.h:129
+#: ../data/ui/gummi.glade.h:137
 msgid "filter:"
 msgstr "Filter:"
 
-#: ../data/ui/gummi.glade.h:130
+#: ../data/ui/gummi.glade.h:138
 msgid "Document statistics"
 msgstr "Statistik"
 
-#: ../data/ui/gummi.glade.h:131
+#: ../data/ui/gummi.glade.h:139
 msgid "Document name"
 msgstr "Name des Dokumentes"
 
-#: ../data/ui/gummi.glade.h:132
-#, fuzzy
+#: ../data/ui/gummi.glade.h:140
 msgid "Words in:"
 msgstr "Wörter in:"
 
-#: ../data/ui/gummi.glade.h:133
+#: ../data/ui/gummi.glade.h:141
 msgid "       "
 msgstr "       "
 
-#: ../data/ui/gummi.glade.h:134
+#: ../data/ui/gummi.glade.h:142
 msgid "text"
 msgstr "Text"
 
-#: ../data/ui/gummi.glade.h:135
+#: ../data/ui/gummi.glade.h:143
 msgid "headers"
 msgstr "Kopfzeilen"
 
-#: ../data/ui/gummi.glade.h:136
+#: ../data/ui/gummi.glade.h:144
 msgid "float captions"
 msgstr "Titel von Gleitobjekten"
 
-#: ../data/ui/gummi.glade.h:137
+#: ../data/ui/gummi.glade.h:145
 msgid "Number of:"
 msgstr "Anzahl:"
 
-#: ../data/ui/gummi.glade.h:138
+#: ../data/ui/gummi.glade.h:146
 msgid "floats"
 msgstr "Gleitobjekte"
 
-#: ../data/ui/gummi.glade.h:139
-#, fuzzy
+#: ../data/ui/gummi.glade.h:147
 msgid "math environments"
 msgstr "Mathematik-Umgebungen"
 
-#: ../data/ui/gummi.glade.h:140
+#: ../data/ui/gummi.glade.h:148
 msgid "Find"
 msgstr "Suchen"
 
-#: ../data/ui/gummi.glade.h:141
+#: ../data/ui/gummi.glade.h:149
 msgid "Search for:"
 msgstr "Suche nach:"
 
-#: ../data/ui/gummi.glade.h:142
+#: ../data/ui/gummi.glade.h:150
 msgid "Replace with:"
 msgstr "Ersetzen mit:"
 
-#: ../data/ui/gummi.glade.h:143
+#: ../data/ui/gummi.glade.h:151
 msgid "Match entire word only"
 msgstr "Nur ganze Wörter finden"
 
-#: ../data/ui/gummi.glade.h:144
+#: ../data/ui/gummi.glade.h:152
 msgid "Search backwards"
 msgstr "Rückwärts suchen"
 
-#: ../data/ui/gummi.glade.h:145
+#: ../data/ui/gummi.glade.h:153
 msgid "Match case"
 msgstr "Groß-/Kleinschreibung beachten"
 
-#: ../data/ui/gummi.glade.h:146
+#: ../data/ui/gummi.glade.h:154
 msgid "_Replace"
 msgstr "E_rsetzen"
 
-#: ../data/ui/gummi.glade.h:147
+#: ../data/ui/gummi.glade.h:155
 msgid "Replace _All"
 msgstr "_Alles ersetzen"
 
-#: ../data/ui/gummi.glade.h:148
+#: ../data/ui/gummi.glade.h:156
 msgid "Create new document from template.."
 msgstr "Neues Dokument aus Vorlage erstellen.."
 
-#: ../data/ui/gummi.glade.h:149
+#: ../data/ui/gummi.glade.h:157
 msgid ""
 "Make a template from the \n"
 "current active document."
@@ -605,11 +634,11 @@ msgstr ""
 "Eine Vorlage vom momentan \n"
 "aktiven Dokument erstellen."
 
-#: ../data/ui/gummi.glade.h:151
+#: ../data/ui/gummi.glade.h:159
 msgid "Deletes the selected template"
 msgstr "Löscht die ausgewählte Vorlage"
 
-#: ../data/ui/gummi.glade.h:152
+#: ../data/ui/gummi.glade.h:160
 msgid "Open the selected template"
 msgstr "Ausgewählte Vorlage öffnen"
 
@@ -634,8 +663,8 @@ msgid "Never"
 msgstr "Nie"
 
 #: ../data/ui/prefs.glade.h:26
-msgid "Gummi Preferences"
-msgstr "Gummi Einstellungen"
+msgid "Gummi2027 Preferences"
+msgstr "Gummi2027-Einstellungen"
 
 #: ../data/ui/prefs.glade.h:27
 msgid "Text wrapping"
@@ -722,125 +751,142 @@ msgid "Color Scheme"
 msgstr "Farbschema"
 
 #: ../data/ui/prefs.glade.h:49
+msgid "Git diff highlighting"
+msgstr "Git-Diff-Hervorhebung"
+
+#: ../data/ui/prefs.glade.h:50
+msgid "Added / changed text color:"
+msgstr "Farbe für hinzugefügten / geänderten Text:"
+
+#: ../data/ui/prefs.glade.h:51
+msgid "Select Git diff highlight color"
+msgstr "Farbe für Git-Diff-Hervorhebung wählen"
+
+#: ../data/ui/prefs.glade.h:52
+msgid "Added / changed background color:"
+msgstr "Hintergrundfarbe für hinzugefügten / geänderten Text:"
+
+#: ../data/ui/prefs.glade.h:53
+msgid "Select Git diff background color"
+msgstr "Hintergrundfarbe für Git-Diff wählen"
+
+#: ../data/ui/prefs.glade.h:54
 msgid "Font & Colors"
 msgstr "Schriftart & Farben"
 
-#: ../data/ui/prefs.glade.h:50
+#: ../data/ui/prefs.glade.h:55
 msgid "Default Text"
 msgstr "Vorgabetext"
 
-#: ../data/ui/prefs.glade.h:51
-#, fuzzy
+#: ../data/ui/prefs.glade.h:56
 msgid "Typesetter command"
-msgstr "Befehl für Schriftensetzen"
+msgstr "Satzprogramm-Befehl"
 
-#: ../data/ui/prefs.glade.h:52
+#: ../data/ui/prefs.glade.h:57
 msgid "TeXLive with PdfTeX"
 msgstr "TeXLive mit PdfTeX"
 
-#: ../data/ui/prefs.glade.h:53
+#: ../data/ui/prefs.glade.h:58
 msgid "This program was not found on your system."
 msgstr "Dieses Programm konnte auf ihrem System nicht gefunden werden."
 
-#: ../data/ui/prefs.glade.h:54
+#: ../data/ui/prefs.glade.h:59
 msgid "TeXLive with XeTeX"
 msgstr "TeXLive mit XeTeX"
 
-#: ../data/ui/prefs.glade.h:55
-#, fuzzy
+#: ../data/ui/prefs.glade.h:60
 msgid "TeXLive with LuaTeX"
-msgstr "TeXLive mit XeTeX"
+msgstr "TeXLive mit LuaTeX"
 
-#: ../data/ui/prefs.glade.h:56
+#: ../data/ui/prefs.glade.h:61
 msgid "Rubber"
 msgstr "Rubber"
 
-#: ../data/ui/prefs.glade.h:57
+#: ../data/ui/prefs.glade.h:62
 msgid "Latexmk"
 msgstr "Latexmk"
 
-#: ../data/ui/prefs.glade.h:58
-#, fuzzy
+#: ../data/ui/prefs.glade.h:63
 msgid "Typesetter options"
-msgstr "Einstellungen für Schriftensetzen"
+msgstr "Satzprogramm-Optionen"
 
-#: ../data/ui/prefs.glade.h:59
-#, fuzzy
+#: ../data/ui/prefs.glade.h:64
 msgid "Use shell-escape"
-msgstr "--shell-escape"
+msgstr "shell-escape verwenden"
 
-#: ../data/ui/prefs.glade.h:60
+#: ../data/ui/prefs.glade.h:65
 msgid "Enable SyncTeX"
 msgstr "SyncTeX aktivieren"
 
-#: ../data/ui/prefs.glade.h:61
-#, fuzzy
+#: ../data/ui/prefs.glade.h:66
 msgid "Compilation steps"
-msgstr "Schritte der Zusammenstellung"
+msgstr "Kompilierungsschritte"
 
-#: ../data/ui/prefs.glade.h:62
+#: ../data/ui/prefs.glade.h:67
 msgid "TeX → PDF"
 msgstr "TeX → PDF"
 
-#: ../data/ui/prefs.glade.h:63
+#: ../data/ui/prefs.glade.h:68
 msgid "TeX → DVI → PDF"
 msgstr "TeX → DVI → PDF"
 
-#: ../data/ui/prefs.glade.h:64
+#: ../data/ui/prefs.glade.h:69
 msgid "TeX → DVI → PS → PDF"
 msgstr "TeX → DVI → PS → PDF"
 
-#: ../data/ui/prefs.glade.h:65
+#: ../data/ui/prefs.glade.h:70
 msgid "Compilation"
 msgstr "Zusammenstellung"
 
-#: ../data/ui/prefs.glade.h:66
-#, fuzzy
+#: ../data/ui/prefs.glade.h:71
 msgid "PDF compiling"
-msgstr "PDF Erzeugung"
+msgstr "PDF-Kompilierung"
 
-#: ../data/ui/prefs.glade.h:67
+#: ../data/ui/prefs.glade.h:72
 msgid "seconds"
 msgstr "Sekunden"
 
-#: ../data/ui/prefs.glade.h:68
-#, fuzzy
+#: ../data/ui/prefs.glade.h:73
 msgid "Default zoom mode"
-msgstr "Vorgabetext"
+msgstr "Standard-Zoommodus"
 
-#: ../data/ui/prefs.glade.h:69
+#: ../data/ui/prefs.glade.h:74
 msgid "Use animated scroll"
 msgstr "Animiertes scrollen verwenden"
 
-#: ../data/ui/prefs.glade.h:70
+#: ../data/ui/prefs.glade.h:75
 msgid "Cache size"
 msgstr "Puffergröße"
 
-#: ../data/ui/prefs.glade.h:71
+#: ../data/ui/prefs.glade.h:76
 msgid "MB"
 msgstr "MB"
 
-#: ../data/ui/prefs.glade.h:72
+#: ../data/ui/prefs.glade.h:78
+msgid "pixels on each side"
+msgstr "Pixel pro Seite"
+
+#: ../data/ui/prefs.glade.h:79
 msgid "Preview"
 msgstr "Vorschau"
 
-#: ../data/ui/prefs.glade.h:73
+#: ../data/ui/prefs.glade.h:80
 msgid "Spell check language"
 msgstr "Sprache für Rechtschreibprüfung"
 
-#: ../data/ui/prefs.glade.h:74
+#: ../data/ui/prefs.glade.h:81
 msgid "PDF Exporting"
 msgstr "Exportiere PDF"
 
-#: ../data/ui/prefs.glade.h:75
+#: ../data/ui/prefs.glade.h:82
 msgid "Automatically export PDF on document save"
 msgstr "Automatisch beim Speichern als PDF exportieren"
 
-#: ../data/ui/prefs.glade.h:76
+#: ../data/ui/prefs.glade.h:83
 msgid "Miscellaneous"
 msgstr "Verschiedenes"
 
-#: ../data/ui/prefs.glade.h:77
+#: ../data/ui/prefs.glade.h:84
 msgid "_Reset defaults"
 msgstr "_Zurücksetzen"
 
@@ -861,14 +907,12 @@ msgid "Snippets:"
 msgstr "Schnipsel:"
 
 #: ../data/ui/snippets.glade.h:5
-#, fuzzy
 msgid "Create a new snippet"
-msgstr "Erstelle neues Dokument"
+msgstr "Neues Schnipsel erstellen"
 
 #: ../data/ui/snippets.glade.h:6
-#, fuzzy
 msgid "Remove selected snippet"
-msgstr "Alle Schnipsel zurücksetzen"
+msgstr "Ausgewähltes Schnipsel entfernen"
 
 #: ../data/ui/snippets.glade.h:7
 msgid "Edit:"
@@ -876,21 +920,19 @@ msgstr "Bearbeiten:"
 
 #: ../data/ui/snippets.glade.h:8
 msgid "Insert macro"
-msgstr ""
+msgstr "Makro einfügen"
 
 #: ../data/ui/snippets.glade.h:9
-#, fuzzy
 msgid "selected text"
-msgstr "zentrieren"
+msgstr "ausgewählter Text"
 
 #: ../data/ui/snippets.glade.h:10
-#, fuzzy
 msgid "filename"
-msgstr "Dateiname:"
+msgstr "Dateiname"
 
 #: ../data/ui/snippets.glade.h:11
 msgid "basename"
-msgstr ""
+msgstr "Basisname"
 
 #: ../data/ui/snippets.glade.h:12
 msgid "Activation"
@@ -926,7 +968,6 @@ msgid "Compilation program is missing."
 msgstr "Compiler fehlt."
 
 #: ../src/gui/gui-infoscreen.c:128
-#, fuzzy
 msgid ""
 "The active document contains errors. The live preview\n"
 "function will resume automatically once these errors\n"
@@ -934,8 +975,9 @@ msgid ""
 "the Build log tab.\n"
 msgstr ""
 "Das aktive Dokument enthält Fehler. Die Live-Vorschau\n"
-"wird wieder aktiviert, sobald die Fehler behoben sind.\n"
-"Weitere Informationen erhalten Sie im Build-Log.\n"
+"wird automatisch fortgesetzt, sobald diese Fehler\n"
+"behoben sind. Weitere Informationen finden Sie im\n"
+"Reiter Build-Log.\n"
 
 #: ../src/gui/gui-infoscreen.c:133
 msgid ""
@@ -954,209 +996,304 @@ msgid ""
 "The selected compilation program could not be located.\n"
 "Please restore the program or select an alternative\n"
 "typesetter command from the Preferences menu. The\n"
-"live preview function will not resume until Gummi\n"
+"live preview function will not resume until Gummi2027\n"
 "is restarted.\n"
 msgstr ""
-"Der ausgewählte Compiler konnte nicht gefunden werden.\n"
-"Bitte erstellen Sie das Programm wieder her oder wählen\n"
-"über das Einstellungsmenü einen alternativen Compiler aus.\n"
-"Die Live-Vorschau funktioniert erst wieder nach einem Neustart\n"
-"von Gummi.\n"
+"Das ausgewählte Kompilierungsprogramm konnte nicht gefunden werden.\n"
+"Bitte stellen Sie das Programm wieder her oder wählen Sie\n"
+"ein alternatives Satzprogramm in den Einstellungen aus.\n"
+"Die Live-Vorschau wird erst fortgesetzt, wenn Gummi2027\n"
+"neu gestartet wird.\n"
 
-#: ../src/gui/gui-main.c:352
+#: ../src/gui/gui-main.c:383
 #, c-format
 msgid "Swap file exists for %s, do you want to recover from it?"
 msgstr ""
+"Für %s existiert eine Auslagerungsdatei. Möchten Sie sie wiederherstellen?"
 
-#: ../src/gui/gui-main.c:404 ../src/latex.c:260
+#: ../src/gui/gui-main.c:499
+#, c-format
+msgid "Opened main file '%s' (%d included file(s) opened)"
+msgstr "Hauptdatei '%s' geöffnet (%d eingebundene Datei(en) geöffnet)"
+
+#: ../src/gui/gui-main.c:526 ../src/latex.c:1042
 msgid "The file already exists. Overwrite?"
 msgstr "Die Datei existiert bereits. Überschreiben?"
 
-#: ../src/gui/gui-main.c:422
+#: ../src/gui/gui-main.c:542
 msgid ""
 "The content of the file has been changed externally. Saving will remove any "
 "external modifications."
 msgstr ""
+"Der Inhalt der Datei wurde extern geändert. Durch Speichern werden alle "
+"externen Änderungen überschrieben."
 
 #. add Loading message to status bar
-#: ../src/gui/gui-main.c:525
+#: ../src/gui/gui-main.c:656
 #, c-format
 msgid "Loading template ..."
 msgstr "Lade Vorgabe ..."
 
-#: ../src/gui/gui-main.c:594
-#, fuzzy
+#: ../src/gui/gui-main.c:726
 msgid "Compiling bibliography file.."
-msgstr "Kompiliere Bibliografiedatei.."
+msgstr "Bibliografiedatei wird kompiliert.."
 
-#: ../src/gui/gui-main.c:601
-#, fuzzy
+#: ../src/gui/gui-main.c:733
 msgid "Error compiling bibliography file or none detected.."
-msgstr "Fehler beim Kompilieren der Bibliografiedatei oder keine gefunden..."
+msgstr "Fehler beim Kompilieren der Bibliografiedatei oder keine erkannt.."
 
-#: ../src/gui/gui-main.c:645
-#, fuzzy
+#: ../src/gui/gui-main.c:777
 msgid "No bibliography file detected in document.."
-msgstr "Keine Bibliografiedatei gefunden"
+msgstr "Keine Bibliografiedatei im Dokument erkannt.."
 
-#: ../src/gui/gui-main.c:747
+#: ../src/gui/gui-main.c:879
 msgid "This document has unsaved changes"
-msgstr ""
+msgstr "Dieses Dokument enthält ungespeicherte Änderungen"
 
-#: ../src/gui/gui-main.c:750
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:882
+#, c-format
 msgid "Do you want to save the changes to %s before closing?"
-msgstr "Sollen die durchgeführten Änderungen gespeichert werden?"
+msgstr "Möchten Sie die Änderungen an %s vor dem Schließen speichern?"
 
-#: ../src/gui/gui-main.c:751
-#, fuzzy
+#: ../src/gui/gui-main.c:883
 msgid "this document"
-msgstr "LaTeX Dokument öffnen"
+msgstr "diesem Dokument"
 
-#: ../src/gui/gui-main.c:754
+#: ../src/gui/gui-main.c:886
 msgid "_Close without Saving"
-msgstr ""
+msgstr "Ohne Speichern _schließen"
 
-#: ../src/gui/gui-main.c:755 ../src/gui/gui-main.c:793
-#: ../src/gui/gui-main.c:831
+#: ../src/gui/gui-main.c:887 ../src/gui/gui-main.c:926
+#: ../src/gui/gui-main.c:964 ../src/gui/gui-menu.c:537
 msgid "_Cancel"
-msgstr ""
+msgstr "_Abbrechen"
 
-#: ../src/gui/gui-main.c:756
-#, fuzzy
+#: ../src/gui/gui-main.c:888
 msgid "_Save As"
-msgstr "Speichern _unter..."
+msgstr "Speichern _unter"
 
-#: ../src/gui/gui-main.c:781
+#: ../src/gui/gui-main.c:913
 msgid "Open LaTeX document"
 msgstr "LaTeX-Dokument öffnen"
 
-#: ../src/gui/gui-main.c:784
+#: ../src/gui/gui-main.c:916
 msgid "Select an image to insert"
 msgstr "Bild auswählen zum Einfügen"
 
-#: ../src/gui/gui-main.c:785
+#: ../src/gui/gui-main.c:917
 msgid "Select bibliography file"
 msgstr "Bibliografiedatei auswählen"
 
-#: ../src/gui/gui-main.c:786
-#, fuzzy
+#: ../src/gui/gui-main.c:918
 msgid "Select project file"
-msgstr "Gummi Projektdateien"
+msgstr "Projektdatei auswählen"
 
-#: ../src/gui/gui-main.c:794
-#, fuzzy
+#: ../src/gui/gui-main.c:919
+msgid "Open LaTeX main document"
+msgstr "LaTeX-Hauptdokument öffnen"
+
+#: ../src/gui/gui-main.c:927
 msgid "_Open"
-msgstr "Öffnen"
+msgstr "_Öffnen"
 
-#: ../src/gui/gui-main.c:819
+#: ../src/gui/gui-main.c:952
 msgid "Save LaTeX document"
 msgstr "LaTeX Dokument speichern"
 
-#: ../src/gui/gui-main.c:820
+#: ../src/gui/gui-main.c:953
 msgid "Save as LaTeX document"
 msgstr "Als LaTeX Dokument speichern"
 
-#: ../src/gui/gui-main.c:821
+#: ../src/gui/gui-main.c:954
 msgid "Export to PDF"
 msgstr "Als PDF exportieren"
 
-#: ../src/gui/gui-main.c:824
-#, fuzzy
+#: ../src/gui/gui-main.c:957
 msgid "Create project"
-msgstr "Neues Projekt"
+msgstr "Projekt erstellen"
 
-#: ../src/gui/gui-main.c:832
-#, fuzzy
+#: ../src/gui/gui-main.c:965
 msgid "_Save"
-msgstr "Speichern"
+msgstr "_Speichern"
 
-#: ../src/gui/gui-main.c:856
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:994 ../src/gui/gui-main.c:996
+#: ../src/gui/gui-main.c:998
 msgid "Unsaved Document"
-msgstr "Ungespeichertes Dokument %d"
+msgstr "Ungespeichertes Dokument"
 
-#: ../src/gui/gui-main.c:877
+#: ../src/gui/gui-main.c:1017
 msgid "LaTeX files"
 msgstr "LaTeX-Dateien"
 
 #. Only \insertgraphics uses this section now. Make sure
 #. * the patterns & mimes are correct before assigning it
 #. * for other functions
-#: ../src/gui/gui-main.c:894
-#, fuzzy
+#: ../src/gui/gui-main.c:1034
 msgid "Supported Image files"
-msgstr "Bilddateien"
+msgstr "Unterstützte Bilddateien"
 
-#: ../src/gui/gui-main.c:909
+#: ../src/gui/gui-main.c:1049
 msgid "Bibtex files"
 msgstr "Bibtex-Dateien"
 
-#: ../src/gui/gui-main.c:915
-msgid "Gummi project files"
-msgstr "Gummi Projektdateien"
+#: ../src/gui/gui-main.c:1055
+msgid "Gummi2027 project files"
+msgstr "Gummi2027-Projektdateien"
 
-#: ../src/gui/gui-menu.c:132
+#: ../src/gui/gui-main.c:1172
+#, c-format
+msgid "Highlighting changes since commit %s"
+msgstr "Änderungen seit Commit %s werden hervorgehoben"
+
+#: ../src/gui/gui-main.c:1177
+msgid "Git diff highlighting disabled."
+msgstr "Git-Diff-Hervorhebung deaktiviert."
+
+#: ../src/gui/gui-menu.c:152
 #, c-format
 msgid "Error loading recent file: %s"
 msgstr "Fehler beim Laden der aktuellen Datei: %s"
 
-#: ../src/gui/gui-menu.c:385
-#, fuzzy
+#: ../src/gui/gui-menu.c:409
 msgid "Successfully removed build files.."
-msgstr "Fehler beim ausführen von Makeindex.."
+msgstr "Build-Dateien erfolgreich entfernt.."
 
-#: ../src/gui/gui-menu.c:388
-#, fuzzy
+#: ../src/gui/gui-menu.c:412
 msgid "Error removing build files.."
-msgstr "Fehler beim ausführen von Makeindex.."
+msgstr "Fehler beim Entfernen der Build-Dateien.."
 
-#: ../src/gui/gui-menu.c:395
+#: ../src/gui/gui-menu.c:428
+#, c-format
+msgid "Cache purged (%d item(s) removed)."
+msgstr "Cache geleert (%d Element(e) entfernt)."
+
+#: ../src/gui/gui-menu.c:433
+msgid "Cache is already empty."
+msgstr "Cache ist bereits leer."
+
+#: ../src/gui/gui-menu.c:435
+msgid "Error purging cache.."
+msgstr "Fehler beim Leeren des Caches.."
+
+#: ../src/gui/gui-menu.c:442
 msgid "Running Makeindex.."
 msgstr "Starte Makeindex.."
 
-#: ../src/gui/gui-menu.c:398
+#: ../src/gui/gui-menu.c:445
 msgid "Error running Makeindex.."
 msgstr "Fehler beim ausführen von Makeindex.."
 
-#: ../src/gui/gui-menu.c:422
+#: ../src/gui/gui-menu.c:479
+#, c-format
+msgid "Highlight text added or changed since a Git commit (active: %s)."
+msgstr ""
+"Text hervorheben, der seit einem Git-Commit hinzugefügt oder geändert wurde "
+"(aktiv: %s)."
+
+#: ../src/gui/gui-menu.c:489
+msgid ""
+"Current document is not in a Git repository; open to clear active highlight."
+msgstr ""
+"Das aktuelle Dokument befindet sich nicht in einem Git-Repository; öffnen, "
+"um die aktive Hervorhebung zu entfernen."
+
+#: ../src/gui/gui-menu.c:492 ../src/gui/gui-menu.c:520
+msgid "Current directory is not part of a Git repository."
+msgstr "Das aktuelle Verzeichnis ist nicht Teil eines Git-Repositories."
+
+#: ../src/gui/gui-menu.c:527
+msgid "No Git commits found in repository."
+msgstr "Keine Git-Commits im Repository gefunden."
+
+#: ../src/gui/gui-menu.c:533
+msgid "Select Git Revision"
+msgstr "Git-Revision auswählen"
+
+#: ../src/gui/gui-menu.c:536
+msgid "_Clear Highlight"
+msgstr "Hervorhebung _löschen"
+
+#: ../src/gui/gui-menu.c:538
+msgid "_Highlight Changes"
+msgstr "Änderungen _hervorheben"
+
+#: ../src/gui/gui-menu.c:553
+#, c-format
+msgid "Repository: %s  (active comparison: %s)"
+msgstr "Repository: %s  (aktiver Vergleich: %s)"
+
+#: ../src/gui/gui-menu.c:557
+#, c-format
+msgid "Repository: %s  — choose a commit to highlight added or changed text:"
+msgstr ""
+"Repository: %s  — Commit wählen, um hinzugefügten oder geänderten Text "
+"hervorzuheben:"
+
+#: ../src/gui/gui-menu.c:598
+msgid "Commit"
+msgstr "Commit"
+
+#: ../src/gui/gui-menu.c:603
+msgid "Date"
+msgstr "Datum"
+
+#: ../src/gui/gui-menu.c:609
+msgid "Message"
+msgstr "Nachricht"
+
+#: ../src/gui/gui-menu.c:679
 msgid "Words in text"
 msgstr "Wörter im Text"
 
-#: ../src/gui/gui-menu.c:423
+#: ../src/gui/gui-menu.c:680
 msgid "Words in headers"
 msgstr "Wörter in Kopfzeilen"
 
-#: ../src/gui/gui-menu.c:424
+#: ../src/gui/gui-menu.c:681
 msgid "Words in float captions"
 msgstr "Wörter in Beschriftungen von Gleitumgebungen"
 
-#: ../src/gui/gui-menu.c:425
+#: ../src/gui/gui-menu.c:682
 msgid "Number of headers"
 msgstr "Anzahl Kopfzeilen"
 
-#: ../src/gui/gui-menu.c:426
+#: ../src/gui/gui-menu.c:683
 msgid "Number of floats"
 msgstr "Anzahl Gleitobjekte"
 
-#: ../src/gui/gui-menu.c:427
-#, fuzzy
+#: ../src/gui/gui-menu.c:684
 msgid "Number of math inlines"
-msgstr "Anzahl von Mathe \"inlines\""
+msgstr "Anzahl der Inline-Formeln"
 
-#: ../src/gui/gui-menu.c:428
-#, fuzzy
+#: ../src/gui/gui-menu.c:685
 msgid "Number of math displayed"
-msgstr "Anzahl von Mathe \"displayed\""
+msgstr "Anzahl der abgesetzten Formeln"
 
-#: ../src/gui/gui-menu.c:559
-#, fuzzy
+#: ../src/gui/gui-menu.c:819
 msgid "This function requires an active document"
-msgstr ""
-"Um diese Funktion nutzen zu können muss\n"
-"das aktive Dokument gespeichert werden. "
+msgstr "Diese Funktion erfordert ein aktives Dokument"
 
-#: ../src/gui/gui-preview.c:914
+#: ../src/gui/gui-preview.c:627
+msgid "Error & rebuilding twice"
+msgstr "Fehler & wird 2× neu erstellt"
+
+#: ../src/gui/gui-preview.c:628
+msgid "Rebuilding (twice)"
+msgstr "Wird neu erstellt (2×)"
+
+#: ../src/gui/gui-preview.c:631
+msgid "Error & rebuilding"
+msgstr "Fehler & wird neu erstellt"
+
+#: ../src/gui/gui-preview.c:632
+msgid "Rebuilding"
+msgstr "Wird neu erstellt"
+
+#: ../src/gui/gui-preview.c:635
+msgid "Error"
+msgstr "Fehler"
+
+#: ../src/gui/gui-preview.c:1342
 #, c-format
 msgid "of %d"
 msgstr "von %d"
@@ -1178,17 +1315,17 @@ msgstr "Neue Tastenkombination drücken, oder mit der Rücktaste löschen"
 
 #: ../src/gui/gui-tabmanager.c:99
 msgid "_Yes"
-msgstr ""
+msgstr "_Ja"
 
 #: ../src/gui/gui-tabmanager.c:101
 msgid "_No"
-msgstr ""
+msgstr "_Nein"
 
-#: ../src/editor.c:602
+#: ../src/editor.c:649
 msgid "Top reached, search from bottom?"
 msgstr "Oben angekommen, Suche von unten beginnen?"
 
-#: ../src/editor.c:609
+#: ../src/editor.c:656
 msgid "Bottom reached, search from top?"
 msgstr "Unten angekommen, Suche von oben beginnen?"
 
@@ -1197,237 +1334,24 @@ msgstr "Unten angekommen, Suche von oben beginnen?"
 msgid "Saving %s..."
 msgstr "Speichern %s..."
 
-#: ../src/iofunctions.c:235
+#: ../src/iofunctions.c:237 ../src/iofunctions.c:242
 msgid "Can not convert text to UTF-8!\n"
 msgstr "Text kann nicht nach UTF-8 konvertiert werden!\n"
 
-#: ../src/latex.c:267
-#, fuzzy, c-format
-msgid "Unable to export PDF file: %s\n"
-msgstr ""
-"Kann nicht als PDF exportiert werden..\n"
-"Dokument enthält Fehler.\n"
+#: ../src/latex.c:1057
+msgid "Unable to export PDF file: no PDF available yet.\n"
+msgstr "PDF-Datei kann nicht exportiert werden: Noch kein PDF verfügbar.\n"
 
-#: ../src/tabmanager.c:73
+#: ../src/latex.c:1059
+#, c-format
+msgid "Unable to export PDF file: %s\n"
+msgstr "PDF-Datei kann nicht exportiert werden: %s\n"
+
+#: ../src/tabmanager.c:74
 #, c-format
 msgid "Unsaved Document %d"
 msgstr "Ungespeichertes Dokument %d"
 
-#: ../src/utils.c:158 ../src/utils.c:263
+#: ../src/utils.c:182 ../src/utils.c:287
 msgid "Confirmation"
 msgstr "Betätigung"
-
-#, c-format
-#~ msgid ""
-#~ "%s\n"
-#~ "Please try again later."
-#~ msgstr ""
-#~ "%s\n"
-#~ "Bitte versuchen Sie es später erneut."
-
-#~ msgid "Save early.. save often!"
-#~ msgstr "Save early.. save often! (Speichere früh .. speichere oft!)"
-
-#, fuzzy
-#~ msgid "10"
-#~ msgstr "0"
-
-#, fuzzy
-#~ msgid "Bibliography compiled without errors"
-#~ msgstr "Bibliografie ohne Fehler kompiliert"
-
-#, fuzzy
-#~ msgid "Error compiling bibliography file"
-#~ msgstr "Fehler beim Kompilieren der Bibliografiedatei"
-
-#~ msgid "%s loaded"
-#~ msgstr "%s geladen"
-
-#~ msgid "None"
-#~ msgstr "Keine"
-
-#~ msgid "Check _Updates"
-#~ msgstr "Auf Updates überprüfen"
-
-#~ msgid "Text files"
-#~ msgstr "Text-Dateien"
-
-#~ msgid ""
-#~ "Currently installed:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "Currently available:\n"
-#~ "%s"
-#~ msgstr ""
-#~ "Aktuell installiert:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "Aktuell verfügbar:\n"
-#~ "%s"
-
-#~ msgid "Update Check"
-#~ msgstr "Aktualisierungsüberprüfung"
-
-#~ msgid ""
-#~ "%s has encountered a serious error and will require a restart. Your "
-#~ "working data will be restored when you reload your document. Please "
-#~ "report bugs at: http://dev.midnightcoding.org"
-#~ msgstr ""
-#~ "%s hat einen ernsten Fehler festgestellt und benötigt einen Neustart. "
-#~ "Ihre Arbeitsdaten werden gespeichert, wenn das Dokument neu eingelesen "
-#~ "wird. Fehlerberichte bitte an: http://dev.midnightcoding.org"
-
-#~ msgid "         "
-#~ msgstr "         "
-
-#~ msgid "Bold text"
-#~ msgstr "Fett"
-
-#~ msgid "Center text"
-#~ msgstr "zentrieren"
-
-#~ msgid ""
-#~ "Error status for\n"
-#~ "active document"
-#~ msgstr ""
-#~ "Fehlerstatus für das\n"
-#~ "aktive Dokument."
-
-#~ msgid "Italic text"
-#~ msgstr "kursiv"
-
-#~ msgid "Load a file"
-#~ msgstr "Eine Datei laden"
-
-#~ msgid "Pause updating the preview pane."
-#~ msgstr "Aktualisierung der Vorschau unterbrechen."
-
-#~ msgid "Save the current file"
-#~ msgstr "Aktuelle Datei speichern"
-
-#~ msgid "Underline text"
-#~ msgstr "unterstrichen"
-
-#~ msgid "Hello svn user!"
-#~ msgstr "Hallo SVN Benutzer!"
-
-#~ msgid "Include document"
-#~ msgstr "Dokument einbinden"
-
-#~ msgid "New document"
-#~ msgstr "Neues Dokument erstellen"
-
-#, fuzzy
-#~ msgid "Open file"
-#~ msgstr "Datei öffnen"
-
-#~ msgid ""
-#~ "Alignment of the\n"
-#~ "cell content."
-#~ msgstr ""
-#~ "Ausrichtung des \n"
-#~ "Zelleninhalts"
-
-#~ msgid ""
-#~ "Determines whether the\n"
-#~ "cells have line borders. "
-#~ msgstr ""
-#~ "Legt fest, ob die Zellen\n"
-#~ "Umrandungen haben. "
-
-#~ msgid "Error output"
-#~ msgstr "Fehlerausgabe"
-
-#, fuzzy
-#~ msgid ""
-#~ "PDF Preview could not initialize.\n"
-#~ "It appears your LaTeX document contains errors\n"
-#~ "Additional information is available on the \n"
-#~ "Error Output tab"
-#~ msgstr ""
-#~ "PDF-Vorschau konnte nicht gestartet werden.\n"
-#~ "\n"
-#~ "Anscheinend enthält Ihr LaTeX Dokument Fehler\n"
-#~ "oder das Programm `%s' ist nicht installiert.\n"
-#~ "Zusätzliche Informationen finden sich in der Fehlerausgabe.\n"
-#~ "Bitte korrigieren sie die aufgelisteten Fehler um die Vorschau \n"
-#~ "wieder herzustellen."
-
-#~ msgid "_Compile Bibliography"
-#~ msgstr "Bibliografie _kompilieren"
-
-#~ msgid "_Insert Bibliography"
-#~ msgstr "Bibliografie _einfügen"
-
-#~ msgid "Command: "
-#~ msgstr "Befehl:"
-
-#~ msgid "Customize"
-#~ msgstr "Anpassen"
-
-#~ msgid "Extra flags:"
-#~ msgstr "Zusätzliche Markierungen"
-
-#~ msgid "pdflatex"
-#~ msgstr "pdflatex"
-
-#~ msgid "xelatex"
-#~ msgstr "xelatex"
-
-#~ msgid "Autosaving file %s"
-#~ msgstr "Autospeichern der Datei  %s"
-
-#~ msgid "The active tab is not a valid LaTeX document"
-#~ msgstr "Der aktive Tab enthält kein gültiges LaTeX-Dokument"
-
-#~ msgid "_Tools"
-#~ msgstr "_Werkzeuge"
-
-#~ msgid "_Autocheck Spelling"
-#~ msgstr "_Automatische Rechtschreibprüfung"
-
-#~ msgid "_Document Statistics"
-#~ msgstr "Statistik"
-
-#~ msgid ""
-#~ "Search document for\n"
-#~ "bibliography databases"
-#~ msgstr ""
-#~ "Suche Dokument für \n"
-#~ "Bibliografie-Datenbank"
-
-#~ msgid "Changes will become active on next start"
-#~ msgstr "Änderungen werden beim nächsten Start aktiv"
-
-#~ msgid "PDF Compiling:"
-#~ msgstr "PDF Erzeugung:"
-
-#~ msgid ""
-#~ "\n"
-#~ "Gummi has encountered a serious error and requires a restart, you can "
-#~ "find your file in the %s directory\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Gummi hat einen ernsten Fehler gefunden und muss daher neu gestartet "
-#~ "werden. Die aktuelle Datei wird im Verzeichnis %s abgelegt\n"
-
-#~ msgid "Words in text: ([0-9]*)"
-#~ msgstr "Wörter im Text: ([0-9]*)"
-
-#~ msgid "Save File..."
-#~ msgstr "Datei speichern..."
-
-#~ msgid ".."
-#~ msgstr ".."
-
-#~ msgid "Article"
-#~ msgstr "Artikel"
-
-#~ msgid "Book"
-#~ msgstr "Buch"
-
-#~ msgid "Letter"
-#~ msgstr "Brief"
-
-#~ msgid "Report"
-#~ msgstr "Report"

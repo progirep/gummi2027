@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gummi 0.6.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-29 11:36+0200\n"
+"POT-Creation-Date: 2027-01-01 21:28+0100\n"
 "PO-Revision-Date: 2012-10-22 20:42+0300\n"
 "Last-Translator: Musatov M. <m1kc@yandex.ru>\n"
 "Language-Team: Russian\n"
@@ -10,8 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Virtaal 0.5.2\n"
 
 #: ../data/ui/gummi.glade.h:1
@@ -106,105 +106,114 @@ msgstr "Лучший вид"
 msgid "Fit Page Width"
 msgstr "По ширине страницы"
 
-#: ../data/ui/gummi.glade.h:25 ../data/ui/prefs.glade.h:6
+#: ../data/ui/gummi.glade.h:24 ../data/ui/prefs.glade.h:77
+msgid "Crop margins"
+msgstr "Обрезать поля"
+
+#: ../data/ui/gummi.glade.h:26 ../data/ui/prefs.glade.h:6
 #, no-c-format
 msgid "50%"
 msgstr "50%"
 
-#: ../data/ui/gummi.glade.h:27 ../data/ui/prefs.glade.h:8
+#: ../data/ui/gummi.glade.h:28 ../data/ui/prefs.glade.h:8
 #, no-c-format
 msgid "70%"
 msgstr "70%"
 
-#: ../data/ui/gummi.glade.h:29 ../data/ui/prefs.glade.h:10
+#: ../data/ui/gummi.glade.h:30 ../data/ui/prefs.glade.h:10
 #, no-c-format
 msgid "85%"
 msgstr "85%"
 
-#: ../data/ui/gummi.glade.h:31 ../data/ui/prefs.glade.h:12
+#: ../data/ui/gummi.glade.h:32 ../data/ui/prefs.glade.h:12
 #, no-c-format
 msgid "100%"
 msgstr "100%"
 
-#: ../data/ui/gummi.glade.h:33 ../data/ui/prefs.glade.h:14
+#: ../data/ui/gummi.glade.h:34 ../data/ui/prefs.glade.h:14
 #, no-c-format
 msgid "125%"
 msgstr "125%"
 
-#: ../data/ui/gummi.glade.h:35 ../data/ui/prefs.glade.h:16
+#: ../data/ui/gummi.glade.h:36 ../data/ui/prefs.glade.h:16
 #, no-c-format
 msgid "150%"
 msgstr "150%"
 
-#: ../data/ui/gummi.glade.h:37 ../data/ui/prefs.glade.h:18
+#: ../data/ui/gummi.glade.h:38 ../data/ui/prefs.glade.h:18
 #, no-c-format
 msgid "200%"
 msgstr "200%"
 
-#: ../data/ui/gummi.glade.h:39 ../data/ui/prefs.glade.h:20
+#: ../data/ui/gummi.glade.h:40 ../data/ui/prefs.glade.h:20
 #, no-c-format
 msgid "300%"
 msgstr "300%"
 
-#: ../data/ui/gummi.glade.h:41 ../data/ui/prefs.glade.h:22
+#: ../data/ui/gummi.glade.h:42 ../data/ui/prefs.glade.h:22
 #, no-c-format
 msgid "400%"
 msgstr "400%"
 
-#: ../data/ui/gummi.glade.h:42
-msgid "Gummi - LaTeX Editor"
-msgstr "Gummi - редактор LaTeX"
-
 #: ../data/ui/gummi.glade.h:43
+msgid "Gummi2027 - LaTeX Editor"
+msgstr "Gummi2027 - редактор LaTeX"
+
+#: ../data/ui/gummi.glade.h:44
 msgid "_File"
 msgstr "_Файл"
 
-#: ../data/ui/gummi.glade.h:44
+#: ../data/ui/gummi.glade.h:45
 msgid "New from _Template"
 msgstr "Документ из _шаблона"
 
-#: ../data/ui/gummi.glade.h:45
-#, fuzzy
-msgid "_Open..."
-msgstr "Открыть..."
-
 #: ../data/ui/gummi.glade.h:46
-#, fuzzy
-msgid "Save _As..."
-msgstr "Сохранить как..."
+msgid "_Open..."
+msgstr "_Открыть..."
 
 #: ../data/ui/gummi.glade.h:47
-#, fuzzy
-msgid "_Export to PDF"
-msgstr "Экспортировать в PDF"
+msgid "Open _Main File..."
+msgstr "Открыть _главный файл..."
 
 #: ../data/ui/gummi.glade.h:48
+msgid "Open a main LaTeX file and all files included via \\input or \\include."
+msgstr ""
+"Открыть главный файл LaTeX и все файлы, подключаемые через \\input или "
+"\\include."
+
+#: ../data/ui/gummi.glade.h:49
+msgid "Save _As..."
+msgstr "Сохранить _как..."
+
+#: ../data/ui/gummi.glade.h:50
+msgid "_Export to PDF"
+msgstr "_Экспортировать в PDF"
+
+#: ../data/ui/gummi.glade.h:51
 msgid "shouldnotseeme"
 msgstr "shouldnotseeme"
 
-#: ../data/ui/gummi.glade.h:49
+#: ../data/ui/gummi.glade.h:52
 msgid "_Edit"
 msgstr "_Изменить"
 
-#: ../data/ui/gummi.glade.h:50
+#: ../data/ui/gummi.glade.h:53
 msgid "_View"
 msgstr "_Вид"
 
-#: ../data/ui/gummi.glade.h:51
+#: ../data/ui/gummi.glade.h:54
 msgid "_Statusbar"
 msgstr "_Строка состояния"
 
-#: ../data/ui/gummi.glade.h:52
+#: ../data/ui/gummi.glade.h:55
 msgid "_Toolbar"
 msgstr "_Инструменты"
 
-#: ../data/ui/gummi.glade.h:53
-#, fuzzy
+#: ../data/ui/gummi.glade.h:56
 msgid "_Right pane"
-msgstr "Правая панель"
+msgstr "_Правая панель"
 
-#: ../data/ui/gummi.glade.h:54
-#, fuzzy
+#: ../data/ui/gummi.glade.h:57
 msgid ""
 "Use SyncTeX to scroll the preview to the part of the document that was last "
 "edited.\n"
@@ -212,52 +221,51 @@ msgid ""
 "Requires that the document is compiled with the SyncTeX typesetting option."
 msgstr ""
 "Использовать SyncTeX для прокрутки окна предпросмотра к той части документа, "
-"которая редактировалась последней."
+"которая редактировалась последней.\n"
+"\n"
+"Требует, чтобы документ был скомпилирован с параметром вёрстки SyncTeX."
 
-#: ../data/ui/gummi.glade.h:57
+#: ../data/ui/gummi.glade.h:60
 msgid "Sync Preview with Editor"
 msgstr "Синхронизировать предпросмотр с редактором"
 
-#: ../data/ui/gummi.glade.h:58
+#: ../data/ui/gummi.glade.h:61
 msgid "Page Layout in Preview"
 msgstr "Расположение страниц в предпросмотре"
 
-#: ../data/ui/gummi.glade.h:59
+#: ../data/ui/gummi.glade.h:62
 msgid "Single Page"
 msgstr "Одна страница"
 
-#: ../data/ui/gummi.glade.h:60
-#, fuzzy
+#: ../data/ui/gummi.glade.h:63
 msgid "Continuous, One Column"
 msgstr "Непрерывно, в один столбец"
 
-#: ../data/ui/gummi.glade.h:61
+#: ../data/ui/gummi.glade.h:64
 msgid "_Fullscreen"
 msgstr "На _весь экран"
 
-#: ../data/ui/gummi.glade.h:62
+#: ../data/ui/gummi.glade.h:65
 msgid "_Search"
 msgstr "П_оиск"
 
-#: ../data/ui/gummi.glade.h:63
+#: ../data/ui/gummi.glade.h:66
 msgid "Find Ne_xt"
 msgstr "Найти _далее"
 
-#: ../data/ui/gummi.glade.h:64
+#: ../data/ui/gummi.glade.h:67
 msgid "Find Pre_vious"
 msgstr "_Обратный поиск"
 
-#: ../data/ui/gummi.glade.h:65
-#, fuzzy
+#: ../data/ui/gummi.glade.h:68
 msgid "_Document"
-msgstr "Документ"
+msgstr "_Документ"
 
-#: ../data/ui/gummi.glade.h:66
-#, fuzzy
+#: ../data/ui/gummi.glade.h:69
 msgid "Compile _Document"
-msgstr "Скомпилировать документ"
+msgstr "Скомпилировать _документ"
 
-#: ../data/ui/gummi.glade.h:67
+#: ../data/ui/gummi.glade.h:70
 msgid ""
 "Compile LaTeX document\n"
 "and update preview."
@@ -265,52 +273,59 @@ msgstr ""
 "Скомпилировать документ LaTeX\n"
 "и обновить предпросмотр."
 
-#: ../data/ui/gummi.glade.h:69
-#, fuzzy
-msgid "Set Compilation Options"
-msgstr "Шаблон настроек:"
-
-#: ../data/ui/gummi.glade.h:70
-#, fuzzy
-msgid "_Cleanup Build Files"
-msgstr "Очистить файлы сборки"
-
-#: ../data/ui/gummi.glade.h:71
-#, fuzzy
-msgid "Run _Makeindex"
-msgstr "Запустить Makeindex"
-
 #: ../data/ui/gummi.glade.h:72
-#, fuzzy
-msgid "Run _BibTeX"
-msgstr "Запустить BibTeX"
+msgid "Set Compilation Options"
+msgstr "Настроить параметры компиляции"
 
 #: ../data/ui/gummi.glade.h:73
-#, fuzzy
-msgid "Document _Statistics"
-msgstr "Статистика документа"
+msgid "_Cleanup Build Files"
+msgstr "Очистить файлы с_борки"
 
 #: ../data/ui/gummi.glade.h:74
-#, fuzzy
-msgid "Enable S_pell Checking"
-msgstr "Проверка орфографии для зыка:"
+msgid "Purge Cac_he"
+msgstr "Очистить _кэш"
 
 #: ../data/ui/gummi.glade.h:75
-#, fuzzy
-msgid "Enable S_nippets"
-msgstr "Разрешить сниппеты"
+msgid "Remove all cached build and preview files."
+msgstr "Удалить все кэшированные файлы сборки и предпросмотра."
 
 #: ../data/ui/gummi.glade.h:76
-#, fuzzy
-msgid "_Project"
-msgstr "Проект"
+msgid "Run _Makeindex"
+msgstr "Запустить _Makeindex"
 
 #: ../data/ui/gummi.glade.h:77
-#, fuzzy
-msgid "Create new Project"
-msgstr "Создать новый документ"
+msgid "Run _BibTeX"
+msgstr "Запустить _BibTeX"
 
-#: ../data/ui/gummi.glade.h:78 ../src/gui/gui-menu.c:574
+#: ../data/ui/gummi.glade.h:78
+msgid "Document _Statistics"
+msgstr "_Статистика документа"
+
+#: ../data/ui/gummi.glade.h:79
+msgid "Highlight Changes vs. _Git Revision..."
+msgstr "Подсветить изменения относительно ревизии _Git..."
+
+#: ../data/ui/gummi.glade.h:80 ../src/gui/gui-menu.c:485
+msgid "Highlight text added or changed since a selected Git commit."
+msgstr "Подсветить текст, добавленный или изменённый с выбранного коммита Git."
+
+#: ../data/ui/gummi.glade.h:81
+msgid "Enable S_pell Checking"
+msgstr "Включить проверку _орфографии"
+
+#: ../data/ui/gummi.glade.h:82
+msgid "Enable S_nippets"
+msgstr "Включить _сниппеты"
+
+#: ../data/ui/gummi.glade.h:83
+msgid "_Project"
+msgstr "П_роект"
+
+#: ../data/ui/gummi.glade.h:84
+msgid "Create new Project"
+msgstr "Создать новый проект"
+
+#: ../data/ui/gummi.glade.h:85 ../src/gui/gui-menu.c:834
 msgid ""
 "This function requires the current\n"
 "active document to be saved. "
@@ -318,135 +333,131 @@ msgstr ""
 "Эта функция требует, чтобы активный\n"
 "документ был сохранён. "
 
-#: ../data/ui/gummi.glade.h:80
+#: ../data/ui/gummi.glade.h:87
 msgid "Open Project"
 msgstr "Открыть проект"
 
-#: ../data/ui/gummi.glade.h:81
-#, fuzzy
+#: ../data/ui/gummi.glade.h:88
 msgid "Close Project"
-msgstr "Создать новый документ"
+msgstr "Закрыть проект"
 
-#: ../data/ui/gummi.glade.h:82
+#: ../data/ui/gummi.glade.h:89
 msgid "_Help"
 msgstr "_Справка"
 
-#: ../data/ui/gummi.glade.h:83
-#, fuzzy
+#: ../data/ui/gummi.glade.h:90
 msgid "User _Guide"
-msgstr "Руководство пользователя"
+msgstr "_Руководство пользователя"
 
-#: ../data/ui/gummi.glade.h:84
-#, fuzzy
+#: ../data/ui/gummi.glade.h:91
 msgid "New"
 msgstr "Новый"
 
-#: ../data/ui/gummi.glade.h:85
+#: ../data/ui/gummi.glade.h:92
 msgid "Open"
 msgstr "Открыть"
 
-#: ../data/ui/gummi.glade.h:86
+#: ../data/ui/gummi.glade.h:93
 msgid "Save"
 msgstr "Сохранить"
 
-#: ../data/ui/gummi.glade.h:87
+#: ../data/ui/gummi.glade.h:94
 msgid "toolbutton5"
 msgstr "инструментальнаякнопка5"
 
-#: ../data/ui/gummi.glade.h:88
+#: ../data/ui/gummi.glade.h:95
 msgid "toolbutton6"
 msgstr "инструментальнаякнопка6"
 
-#: ../data/ui/gummi.glade.h:89
+#: ../data/ui/gummi.glade.h:96
 msgid "toolbutton7"
 msgstr "инструментальнаякнопка7"
 
-#: ../data/ui/gummi.glade.h:90
+#: ../data/ui/gummi.glade.h:97
 msgid "toolbutton1"
 msgstr "инструментальнаякнопка1"
 
-#: ../data/ui/gummi.glade.h:91
+#: ../data/ui/gummi.glade.h:98
 msgid "toolbutton2"
 msgstr "инструментальнаякнопка2"
 
-#: ../data/ui/gummi.glade.h:92
+#: ../data/ui/gummi.glade.h:99
 msgid "toolbutton3"
 msgstr "инструментальнаякнопка3"
 
-#: ../data/ui/gummi.glade.h:93
-#, fuzzy
+#: ../data/ui/gummi.glade.h:100
 msgid "  "
-msgstr "        "
+msgstr "  "
 
-#: ../data/ui/gummi.glade.h:94
+#: ../data/ui/gummi.glade.h:101
 msgid "Image"
 msgstr "Изображение"
 
-#: ../data/ui/gummi.glade.h:95
+#: ../data/ui/gummi.glade.h:102
 msgid "Table"
 msgstr "Таблица"
 
-#: ../data/ui/gummi.glade.h:96
+#: ../data/ui/gummi.glade.h:103
 msgid "Matrix"
 msgstr "Матрица"
 
-#: ../data/ui/gummi.glade.h:97
+#: ../data/ui/gummi.glade.h:104
 msgid "Bibliography"
 msgstr "Библиография"
 
-#: ../data/ui/gummi.glade.h:98
+#: ../data/ui/gummi.glade.h:105
 msgid "Previous"
 msgstr "Предыдущий"
 
-#: ../data/ui/gummi.glade.h:99
+#: ../data/ui/gummi.glade.h:106
 msgid "Next"
 msgstr "Далее"
 
-#: ../data/ui/gummi.glade.h:100
+#: ../data/ui/gummi.glade.h:107
 msgid "0"
 msgstr "0"
 
-#: ../data/ui/gummi.glade.h:101
+#: ../data/ui/gummi.glade.h:108 ../src/gui/gui-preview.c:2108
 msgid "of 0"
 msgstr "из 0"
 
-#: ../data/ui/gummi.glade.h:102
+#: ../data/ui/gummi.glade.h:109 ../src/gui/gui-preview.c:622
+msgid "Up to date"
+msgstr "Актуален"
+
+#: ../data/ui/gummi.glade.h:110
 msgid "Preview Pane"
 msgstr "Область предпросмотра"
 
-#: ../data/ui/gummi.glade.h:103
+#: ../data/ui/gummi.glade.h:111
 msgid "Build Log"
 msgstr "Журнал сборки"
 
-#: ../data/ui/gummi.glade.h:104
+#: ../data/ui/gummi.glade.h:112
 msgid "Nr of files:"
 msgstr "Кол-во файлов:"
 
-#: ../data/ui/gummi.glade.h:105
-#, fuzzy
+#: ../data/ui/gummi.glade.h:113
 msgid "Root path:"
 msgstr "Корневой путь:"
 
-#: ../data/ui/gummi.glade.h:106
-#, fuzzy
+#: ../data/ui/gummi.glade.h:114
 msgid "Project name:"
-msgstr "Скомпилировать"
+msgstr "Имя проекта:"
 
-#: ../data/ui/gummi.glade.h:107 ../data/ui/prefs.glade.h:28
+#: ../data/ui/gummi.glade.h:115 ../data/ui/prefs.glade.h:28
 msgid "   "
 msgstr "   "
 
-#: ../data/ui/gummi.glade.h:108
-#, fuzzy
+#: ../data/ui/gummi.glade.h:116
 msgid "Document"
-msgstr "Скомпилировать"
+msgstr "Документ"
 
-#: ../data/ui/gummi.glade.h:109
-#, fuzzy
+#: ../data/ui/gummi.glade.h:117
 msgid "File path"
-msgstr "Файл сохраняется:"
+msgstr "Путь к файлу"
 
-#: ../data/ui/gummi.glade.h:110
+#: ../data/ui/gummi.glade.h:118
 msgid ""
 "Select a file to add it \n"
 "to the active project. "
@@ -454,7 +465,7 @@ msgstr ""
 "Выбрать файл и добавить его \n"
 "в активный проект. "
 
-#: ../data/ui/gummi.glade.h:112
+#: ../data/ui/gummi.glade.h:120
 msgid ""
 "Remove the selected\n"
 "file from the project."
@@ -462,35 +473,34 @@ msgstr ""
 "Удалить выбранный\n"
 "файл из проекта."
 
-#: ../data/ui/gummi.glade.h:114
+#: ../data/ui/gummi.glade.h:122
 msgid "Project"
 msgstr "Проект"
 
-#: ../data/ui/gummi.glade.h:115
+#: ../data/ui/gummi.glade.h:123
 msgid "Filename:"
 msgstr "Имя файла:"
 
 #. NOTE gtk3s bar doesn't place text inside the widget anymore :/
 #. gtk_progress_bar_set_text (gummi->biblio->progressbar,
 #. _("no bibliography file detected"));
-#: ../data/ui/gummi.glade.h:116 ../src/gui/gui-main.c:649
+#: ../data/ui/gummi.glade.h:124 ../src/gui/gui-main.c:781
 msgid "none"
 msgstr "отсутствует"
 
-#: ../data/ui/gummi.glade.h:117
+#: ../data/ui/gummi.glade.h:125
 msgid "References:"
 msgstr "Ссылки:"
 
-#: ../data/ui/gummi.glade.h:118 ../src/gui/gui-main.c:650
+#: ../data/ui/gummi.glade.h:126 ../src/gui/gui-main.c:782
 msgid "N/A"
 msgstr "N/A"
 
-#: ../data/ui/gummi.glade.h:119
-#, fuzzy
+#: ../data/ui/gummi.glade.h:127
 msgid "Detect"
-msgstr "Определить автоматически"
+msgstr "Определить"
 
-#: ../data/ui/gummi.glade.h:120
+#: ../data/ui/gummi.glade.h:128
 msgid ""
 "Detect mention of a bibtex\n"
 "file in the current document"
@@ -498,123 +508,115 @@ msgstr ""
 "Определить, упоминается ли файл bibtex\n"
 "в текущем документе"
 
-#: ../data/ui/gummi.glade.h:122
+#: ../data/ui/gummi.glade.h:130
 msgid "Compile"
 msgstr "Скомпилировать"
 
-#: ../data/ui/gummi.glade.h:123
-#, fuzzy
+#: ../data/ui/gummi.glade.h:131
 msgid ""
 "Compile the active \n"
 "bibliography database"
-msgstr "_Скомпилировать библиографию"
+msgstr ""
+"Скомпилировать активную \n"
+"базу библиографии"
 
-#: ../data/ui/gummi.glade.h:125
+#: ../data/ui/gummi.glade.h:133
 msgid "no bibliography file detected"
 msgstr "Файл библиографии отсутствует"
 
-#: ../data/ui/gummi.glade.h:126
+#: ../data/ui/gummi.glade.h:134
 msgid "Title"
 msgstr "Заголовок"
 
-#: ../data/ui/gummi.glade.h:127
+#: ../data/ui/gummi.glade.h:135
 msgid "Author"
 msgstr "Автор"
 
-#: ../data/ui/gummi.glade.h:128
+#: ../data/ui/gummi.glade.h:136
 msgid "Year"
 msgstr "Год"
 
-#: ../data/ui/gummi.glade.h:129
+#: ../data/ui/gummi.glade.h:137
 msgid "filter:"
 msgstr "Фильтр:"
 
-#: ../data/ui/gummi.glade.h:130
+#: ../data/ui/gummi.glade.h:138
 msgid "Document statistics"
 msgstr "Статистика документа"
 
-#: ../data/ui/gummi.glade.h:131
+#: ../data/ui/gummi.glade.h:139
 msgid "Document name"
 msgstr "Имя документа"
 
-#: ../data/ui/gummi.glade.h:132
-#, fuzzy
+#: ../data/ui/gummi.glade.h:140
 msgid "Words in:"
 msgstr "Слова в:"
 
-#: ../data/ui/gummi.glade.h:133
+#: ../data/ui/gummi.glade.h:141
 msgid "       "
 msgstr "       "
 
-#: ../data/ui/gummi.glade.h:134
+#: ../data/ui/gummi.glade.h:142
 msgid "text"
 msgstr "текст"
 
-#: ../data/ui/gummi.glade.h:135
-#, fuzzy
+#: ../data/ui/gummi.glade.h:143
 msgid "headers"
-msgstr "заголовки"
+msgstr "заголовках"
 
-#: ../data/ui/gummi.glade.h:136
-#, fuzzy
+#: ../data/ui/gummi.glade.h:144
 msgid "float captions"
-msgstr "плавающие заголовки"
+msgstr "подписях плавающих объектов"
 
-#: ../data/ui/gummi.glade.h:137
-#, fuzzy
+#: ../data/ui/gummi.glade.h:145
 msgid "Number of:"
 msgstr "Количество:"
 
-#: ../data/ui/gummi.glade.h:138
-#, fuzzy
+#: ../data/ui/gummi.glade.h:146
 msgid "floats"
-msgstr "плавающие"
+msgstr "плавающие объекты"
 
-#: ../data/ui/gummi.glade.h:139
-#, fuzzy
+#: ../data/ui/gummi.glade.h:147
 msgid "math environments"
-msgstr "окружения math"
+msgstr "математические окружения"
 
-#: ../data/ui/gummi.glade.h:140
+#: ../data/ui/gummi.glade.h:148
 msgid "Find"
 msgstr "Найти"
 
-#: ../data/ui/gummi.glade.h:141
+#: ../data/ui/gummi.glade.h:149
 msgid "Search for:"
 msgstr "Искать в:"
 
-#: ../data/ui/gummi.glade.h:142
+#: ../data/ui/gummi.glade.h:150
 msgid "Replace with:"
 msgstr "Заменить на:"
 
-#: ../data/ui/gummi.glade.h:143
+#: ../data/ui/gummi.glade.h:151
 msgid "Match entire word only"
 msgstr "Полное совпадения слов"
 
-#: ../data/ui/gummi.glade.h:144
+#: ../data/ui/gummi.glade.h:152
 msgid "Search backwards"
 msgstr "Поиск назад"
 
-#: ../data/ui/gummi.glade.h:145
+#: ../data/ui/gummi.glade.h:153
 msgid "Match case"
 msgstr "Учитывать регистр"
 
-#: ../data/ui/gummi.glade.h:146
-#, fuzzy
+#: ../data/ui/gummi.glade.h:154
 msgid "_Replace"
-msgstr "Заменить"
+msgstr "_Заменить"
 
-#: ../data/ui/gummi.glade.h:147
-#, fuzzy
+#: ../data/ui/gummi.glade.h:155
 msgid "Replace _All"
-msgstr "Заменить все"
+msgstr "Заменить _все"
 
-#: ../data/ui/gummi.glade.h:148
-#, fuzzy
+#: ../data/ui/gummi.glade.h:156
 msgid "Create new document from template.."
-msgstr "Создать новый документ.."
+msgstr "Создать новый документ из шаблона.."
 
-#: ../data/ui/gummi.glade.h:149
+#: ../data/ui/gummi.glade.h:157
 msgid ""
 "Make a template from the \n"
 "current active document."
@@ -622,23 +624,21 @@ msgstr ""
 "Создать шаблон из \n"
 "текущего документа."
 
-#: ../data/ui/gummi.glade.h:151
+#: ../data/ui/gummi.glade.h:159
 msgid "Deletes the selected template"
 msgstr "Удаляет выбранный шаблон"
 
-#: ../data/ui/gummi.glade.h:152
+#: ../data/ui/gummi.glade.h:160
 msgid "Open the selected template"
 msgstr "Открыть выбранный шаблон"
 
 #: ../data/ui/prefs.glade.h:1
-#, fuzzy
 msgid "compile when idle for "
-msgstr "_Автосборка каждые "
+msgstr "компилировать при простое "
 
 #: ../data/ui/prefs.glade.h:2
-#, fuzzy
 msgid "compile every"
-msgstr "_Автосборка каждые "
+msgstr "компилировать каждые"
 
 #: ../data/ui/prefs.glade.h:23
 msgid "Always"
@@ -653,13 +653,12 @@ msgid "Never"
 msgstr "Никогда"
 
 #: ../data/ui/prefs.glade.h:26
-msgid "Gummi Preferences"
-msgstr "Настройки Gummi"
+msgid "Gummi2027 Preferences"
+msgstr "Параметры Gummi2027"
 
 #: ../data/ui/prefs.glade.h:27
-#, fuzzy
 msgid "Text wrapping"
-msgstr "Перенос текста:"
+msgstr "Перенос строк"
 
 #: ../data/ui/prefs.glade.h:29
 msgid "Enable text wrapping"
@@ -670,18 +669,16 @@ msgid "Do not split words over two lines"
 msgstr "Не разделять слова на две строчки"
 
 #: ../data/ui/prefs.glade.h:31
-#, fuzzy
 msgid "Line numbers"
-msgstr "Номера строк:"
+msgstr "Номера строк"
 
 #: ../data/ui/prefs.glade.h:32
 msgid "Display line numbers"
 msgstr "Отобразить номера строк"
 
 #: ../data/ui/prefs.glade.h:33
-#, fuzzy
 msgid "Highlighting"
-msgstr "Выделение:"
+msgstr "Подсветка"
 
 #: ../data/ui/prefs.glade.h:34
 msgid "Highlight current line"
@@ -692,27 +689,24 @@ msgid "View"
 msgstr "Вид"
 
 #: ../data/ui/prefs.glade.h:36
-#, fuzzy
 msgid "Tab stops"
-msgstr "Абзацы"
+msgstr "Позиции табуляции"
 
 #: ../data/ui/prefs.glade.h:37
 msgid "Tab width:"
 msgstr "Ширина табуляции:"
 
 #: ../data/ui/prefs.glade.h:38
-#, fuzzy
 msgid "Insert _spaces instead of tabs"
-msgstr "Вставлять пробелы вместо знаков табуляции"
+msgstr "Вставлять _пробелы вместо табуляции"
 
 #: ../data/ui/prefs.glade.h:39
 msgid "Automatic Indentation"
 msgstr "Автоматический отступ"
 
 #: ../data/ui/prefs.glade.h:40
-#, fuzzy
 msgid "_Enable automatic indentation"
-msgstr "Разрешить автоматическую расстановку отступов"
+msgstr "_Включить автоматические отступы"
 
 #: ../data/ui/prefs.glade.h:41
 msgid "Snippets"
@@ -723,9 +717,8 @@ msgid "Configure snippets"
 msgstr "Настроить сниппеты"
 
 #: ../data/ui/prefs.glade.h:43
-#, fuzzy
 msgid "File saving"
-msgstr "Файл сохраняется:"
+msgstr "Сохранение файлов"
 
 #: ../data/ui/prefs.glade.h:44
 msgid "_Autosave files every"
@@ -740,138 +733,150 @@ msgid "Editor"
 msgstr "Редактор"
 
 #: ../data/ui/prefs.glade.h:47
-#, fuzzy
 msgid "Editor font"
-msgstr "Редактор шрифта:"
+msgstr "Шрифт редактора"
 
 #: ../data/ui/prefs.glade.h:48
 msgid "Color Scheme"
 msgstr "Цветовая схема"
 
 #: ../data/ui/prefs.glade.h:49
+msgid "Git diff highlighting"
+msgstr "Подсветка изменений Git"
+
+#: ../data/ui/prefs.glade.h:50
+msgid "Added / changed text color:"
+msgstr "Цвет добавленного / изменённого текста:"
+
+#: ../data/ui/prefs.glade.h:51
+msgid "Select Git diff highlight color"
+msgstr "Выбрать цвет подсветки изменений Git"
+
+#: ../data/ui/prefs.glade.h:52
+msgid "Added / changed background color:"
+msgstr "Цвет фона добавленного / изменённого текста:"
+
+#: ../data/ui/prefs.glade.h:53
+msgid "Select Git diff background color"
+msgstr "Выбрать цвет фона изменений Git"
+
+#: ../data/ui/prefs.glade.h:54
 msgid "Font & Colors"
 msgstr "Шрифты и цвета"
 
-#: ../data/ui/prefs.glade.h:50
+#: ../data/ui/prefs.glade.h:55
 msgid "Default Text"
 msgstr "Текст по умолчанию"
 
-#: ../data/ui/prefs.glade.h:51
-#, fuzzy
+#: ../data/ui/prefs.glade.h:56
 msgid "Typesetter command"
-msgstr "Верстка команд:"
+msgstr "Команда вёрстки"
 
-#: ../data/ui/prefs.glade.h:52
+#: ../data/ui/prefs.glade.h:57
 msgid "TeXLive with PdfTeX"
 msgstr "TeXLive с PdfTeX"
 
-#: ../data/ui/prefs.glade.h:53
+#: ../data/ui/prefs.glade.h:58
 msgid "This program was not found on your system."
 msgstr "Данная программа не была найдена в вашей системе."
 
-#: ../data/ui/prefs.glade.h:54
+#: ../data/ui/prefs.glade.h:59
 msgid "TeXLive with XeTeX"
 msgstr "TeXLive с XeTeX"
 
-#: ../data/ui/prefs.glade.h:55
-#, fuzzy
-msgid "TeXLive with LuaTeX"
-msgstr "TeXLive с XeTeX"
-
-#: ../data/ui/prefs.glade.h:56
-msgid "Rubber"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:57
-msgid "Latexmk"
-msgstr ""
-
-#: ../data/ui/prefs.glade.h:58
-#, fuzzy
-msgid "Typesetter options"
-msgstr "Верстка команд:"
-
-#: ../data/ui/prefs.glade.h:59
-#, fuzzy
-msgid "Use shell-escape"
-msgstr "Использовать экранирование"
-
 #: ../data/ui/prefs.glade.h:60
+msgid "TeXLive with LuaTeX"
+msgstr "TeXLive с LuaTeX"
+
+#: ../data/ui/prefs.glade.h:61
+msgid "Rubber"
+msgstr "Rubber"
+
+#: ../data/ui/prefs.glade.h:62
+msgid "Latexmk"
+msgstr "Latexmk"
+
+#: ../data/ui/prefs.glade.h:63
+msgid "Typesetter options"
+msgstr "Параметры вёрстки"
+
+#: ../data/ui/prefs.glade.h:64
+msgid "Use shell-escape"
+msgstr "Использовать shell-escape"
+
+#: ../data/ui/prefs.glade.h:65
 msgid "Enable SyncTeX"
 msgstr "Разрешить использование SyncTeX"
 
-#: ../data/ui/prefs.glade.h:61
-#, fuzzy
+#: ../data/ui/prefs.glade.h:66
 msgid "Compilation steps"
-msgstr "Шаги компиляции"
+msgstr "Этапы компиляции"
 
-#: ../data/ui/prefs.glade.h:62
+#: ../data/ui/prefs.glade.h:67
 msgid "TeX → PDF"
 msgstr "TeX → PDF"
 
-#: ../data/ui/prefs.glade.h:63
+#: ../data/ui/prefs.glade.h:68
 msgid "TeX → DVI → PDF"
 msgstr "TeX → DVI → PDF"
 
-#: ../data/ui/prefs.glade.h:64
+#: ../data/ui/prefs.glade.h:69
 msgid "TeX → DVI → PS → PDF"
 msgstr "TeX → DVI → PS → PDF"
 
-#: ../data/ui/prefs.glade.h:65
-#, fuzzy
+#: ../data/ui/prefs.glade.h:70
 msgid "Compilation"
-msgstr "Заголовок:"
+msgstr "Компиляция"
 
-#: ../data/ui/prefs.glade.h:66
-#, fuzzy
+#: ../data/ui/prefs.glade.h:71
 msgid "PDF compiling"
 msgstr "Компиляция PDF"
 
-#: ../data/ui/prefs.glade.h:67
+#: ../data/ui/prefs.glade.h:72
 msgid "seconds"
 msgstr "секунд"
 
-#: ../data/ui/prefs.glade.h:68
-#, fuzzy
+#: ../data/ui/prefs.glade.h:73
 msgid "Default zoom mode"
-msgstr "Текст по умолчанию"
+msgstr "Режим масштаба по умолчанию"
 
-#: ../data/ui/prefs.glade.h:69
+#: ../data/ui/prefs.glade.h:74
 msgid "Use animated scroll"
 msgstr "Использовать анимированную прокрутку"
 
-#: ../data/ui/prefs.glade.h:70
+#: ../data/ui/prefs.glade.h:75
 msgid "Cache size"
 msgstr "Размер кэша"
 
-#: ../data/ui/prefs.glade.h:71
+#: ../data/ui/prefs.glade.h:76
 msgid "MB"
 msgstr "Мб"
 
-#: ../data/ui/prefs.glade.h:72
-#, fuzzy
+#: ../data/ui/prefs.glade.h:78
+msgid "pixels on each side"
+msgstr "пикселей с каждой стороны"
+
+#: ../data/ui/prefs.glade.h:79
 msgid "Preview"
-msgstr "Область предпросмотра"
+msgstr "Предпросмотр"
 
-#: ../data/ui/prefs.glade.h:73
-#, fuzzy
+#: ../data/ui/prefs.glade.h:80
 msgid "Spell check language"
-msgstr "Проверка орфографии для зыка:"
+msgstr "Язык проверки орфографии"
 
-#: ../data/ui/prefs.glade.h:74
-#, fuzzy
+#: ../data/ui/prefs.glade.h:81
 msgid "PDF Exporting"
-msgstr "Компиляция PDF"
+msgstr "Экспорт PDF"
 
-#: ../data/ui/prefs.glade.h:75
+#: ../data/ui/prefs.glade.h:82
 msgid "Automatically export PDF on document save"
 msgstr "Автоматически экспортировать в PDF при сохранении"
 
-#: ../data/ui/prefs.glade.h:76
+#: ../data/ui/prefs.glade.h:83
 msgid "Miscellaneous"
 msgstr "Разное"
 
-#: ../data/ui/prefs.glade.h:77
+#: ../data/ui/prefs.glade.h:84
 msgid "_Reset defaults"
 msgstr "_Сбросить по умолчанию"
 
@@ -880,50 +885,42 @@ msgid "Snippets Manager"
 msgstr "Обозреватель фрагментов"
 
 #: ../data/ui/snippets.glade.h:2
-#, fuzzy
 msgid "_Reset"
-msgstr "Сброс"
+msgstr "_Сбросить"
 
 #: ../data/ui/snippets.glade.h:3
-#, fuzzy
 msgid "Reset all snippets"
-msgstr "_Сбросить по умолчанию"
+msgstr "Сбросить все сниппеты"
 
 #: ../data/ui/snippets.glade.h:4
 msgid "Snippets:"
 msgstr "Сниппеты:"
 
 #: ../data/ui/snippets.glade.h:5
-#, fuzzy
 msgid "Create a new snippet"
-msgstr "Создать новый документ"
+msgstr "Создать новый сниппет"
 
 #: ../data/ui/snippets.glade.h:6
-#, fuzzy
 msgid "Remove selected snippet"
-msgstr "_Сбросить по умолчанию"
+msgstr "Удалить выбранный сниппет"
 
 #: ../data/ui/snippets.glade.h:7
-#, fuzzy
 msgid "Edit:"
-msgstr "_Изменить"
+msgstr "Изменить:"
 
 #: ../data/ui/snippets.glade.h:8
 msgid "Insert macro"
 msgstr "Вставить макрос"
 
 #: ../data/ui/snippets.glade.h:9
-#, fuzzy
 msgid "selected text"
-msgstr "Центрировать текст"
+msgstr "выделенный текст"
 
 #: ../data/ui/snippets.glade.h:10
-#, fuzzy
 msgid "filename"
-msgstr "Имя файла:"
+msgstr "имя файла"
 
 #: ../data/ui/snippets.glade.h:11
-#, fuzzy
 msgid "basename"
 msgstr "базовое имя"
 
@@ -932,13 +929,12 @@ msgid "Activation"
 msgstr "Активация"
 
 #: ../data/ui/snippets.glade.h:13
-#, fuzzy
 msgid "    "
-msgstr "        "
+msgstr "    "
 
 #: ../data/ui/snippets.glade.h:14
 msgid "Tab trigger:"
-msgstr ""
+msgstr "Триггер табуляции:"
 
 #: ../data/ui/snippets.glade.h:15
 msgid "Shortcut key:"
@@ -980,422 +976,367 @@ msgid ""
 "load the default text or use the Project menu to add\n"
 "it to an active project.\n"
 msgstr ""
+"Текущий активный документ, похоже, является\n"
+"некорректным файлом LaTeX. Вы можете продолжить работу\n"
+"с ним, загрузить текст по умолчанию или добавить его\n"
+"в активный проект через меню Проект.\n"
 
 #: ../src/gui/gui-infoscreen.c:138
 msgid ""
 "The selected compilation program could not be located.\n"
 "Please restore the program or select an alternative\n"
 "typesetter command from the Preferences menu. The\n"
-"live preview function will not resume until Gummi\n"
+"live preview function will not resume until Gummi2027\n"
 "is restarted.\n"
 msgstr ""
+"Выбранная программа компиляции не найдена.\n"
+"Восстановите программу или выберите другую команду\n"
+"вёрстки в меню Параметры. Функция живого предпросмотра\n"
+"не возобновится до перезапуска Gummi2027.\n"
 
-#: ../src/gui/gui-main.c:352
+#: ../src/gui/gui-main.c:383
 #, c-format
 msgid "Swap file exists for %s, do you want to recover from it?"
-msgstr ""
+msgstr "Для %s существует файл подкачки, восстановить из него данные?"
 
-#: ../src/gui/gui-main.c:404 ../src/latex.c:260
+#: ../src/gui/gui-main.c:499
+#, c-format
+msgid "Opened main file '%s' (%d included file(s) opened)"
+msgstr "Открыт главный файл '%s' (открыто подключаемых файлов: %d)"
+
+#: ../src/gui/gui-main.c:526 ../src/latex.c:1042
 msgid "The file already exists. Overwrite?"
-msgstr ""
+msgstr "Файл уже существует. Перезаписать?"
 
-#: ../src/gui/gui-main.c:422
+#: ../src/gui/gui-main.c:542
 msgid ""
 "The content of the file has been changed externally. Saving will remove any "
 "external modifications."
 msgstr ""
+"Содержимое файла было изменено извне. Сохранение удалит все внешние "
+"изменения."
 
 #. add Loading message to status bar
-#: ../src/gui/gui-main.c:525
+#: ../src/gui/gui-main.c:656
 #, c-format
 msgid "Loading template ..."
 msgstr "Загрузка шаблона..."
 
-#: ../src/gui/gui-main.c:594
-#, fuzzy
+#: ../src/gui/gui-main.c:726
 msgid "Compiling bibliography file.."
-msgstr "_Скомпилировать библиографию"
+msgstr "Компиляция файла библиографии.."
 
-#: ../src/gui/gui-main.c:601
-#, fuzzy
+#: ../src/gui/gui-main.c:733
 msgid "Error compiling bibliography file or none detected.."
-msgstr "Файл библиографии отсутствует"
+msgstr "Ошибка компиляции файла библиографии или файл не обнаружен.."
 
-#: ../src/gui/gui-main.c:645
-#, fuzzy
+#: ../src/gui/gui-main.c:777
 msgid "No bibliography file detected in document.."
-msgstr "Файл библиографии отсутствует"
+msgstr "В документе не обнаружен файл библиографии.."
 
-#: ../src/gui/gui-main.c:747
+#: ../src/gui/gui-main.c:879
 msgid "This document has unsaved changes"
-msgstr ""
+msgstr "В этом документе есть несохранённые изменения"
 
-#: ../src/gui/gui-main.c:750
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:882
+#, c-format
 msgid "Do you want to save the changes to %s before closing?"
-msgstr "Вы хотите сохранить изменения в %s?"
+msgstr "Сохранить изменения в %s перед закрытием?"
 
-#: ../src/gui/gui-main.c:751
-#, fuzzy
+#: ../src/gui/gui-main.c:883
 msgid "this document"
-msgstr "Создать новый документ"
+msgstr "этом документе"
 
-#: ../src/gui/gui-main.c:754
+#: ../src/gui/gui-main.c:886
 msgid "_Close without Saving"
-msgstr ""
+msgstr "_Закрыть без сохранения"
 
-#: ../src/gui/gui-main.c:755 ../src/gui/gui-main.c:793
-#: ../src/gui/gui-main.c:831
+#: ../src/gui/gui-main.c:887 ../src/gui/gui-main.c:926
+#: ../src/gui/gui-main.c:964 ../src/gui/gui-menu.c:537
 msgid "_Cancel"
-msgstr ""
+msgstr "От_мена"
 
-#: ../src/gui/gui-main.c:756
-#, fuzzy
+#: ../src/gui/gui-main.c:888
 msgid "_Save As"
-msgstr "Сохранить как..."
+msgstr "Сохранить _как"
 
-#: ../src/gui/gui-main.c:781
-#, fuzzy
+#: ../src/gui/gui-main.c:913
 msgid "Open LaTeX document"
-msgstr "Создать новый документ"
+msgstr "Открыть документ LaTeX"
 
-#: ../src/gui/gui-main.c:784
+#: ../src/gui/gui-main.c:916
 msgid "Select an image to insert"
 msgstr "Выберите изображение для вставки"
 
-#: ../src/gui/gui-main.c:785
-#, fuzzy
+#: ../src/gui/gui-main.c:917
 msgid "Select bibliography file"
-msgstr "_Скомпилировать библиографию"
+msgstr "Выбрать файл библиографии"
 
-#: ../src/gui/gui-main.c:786
-#, fuzzy
+#: ../src/gui/gui-main.c:918
 msgid "Select project file"
-msgstr "Настройки Gummi"
+msgstr "Выбрать файл проекта"
 
-#: ../src/gui/gui-main.c:794
-#, fuzzy
+#: ../src/gui/gui-main.c:919
+msgid "Open LaTeX main document"
+msgstr "Открыть главный документ LaTeX"
+
+#: ../src/gui/gui-main.c:927
 msgid "_Open"
-msgstr "Открыть"
+msgstr "_Открыть"
 
-#: ../src/gui/gui-main.c:819
-#, fuzzy
+#: ../src/gui/gui-main.c:952
 msgid "Save LaTeX document"
-msgstr "Создать новый документ"
+msgstr "Сохранить документ LaTeX"
 
-#: ../src/gui/gui-main.c:820
-#, fuzzy
+#: ../src/gui/gui-main.c:953
 msgid "Save as LaTeX document"
-msgstr "Создать новый документ"
+msgstr "Сохранить документ LaTeX как"
 
-#: ../src/gui/gui-main.c:821
+#: ../src/gui/gui-main.c:954
 msgid "Export to PDF"
 msgstr "Экспортировать в PDF"
 
-#: ../src/gui/gui-main.c:824
-#, fuzzy
+#: ../src/gui/gui-main.c:957
 msgid "Create project"
-msgstr "Создать новый документ"
+msgstr "Создать проект"
 
-#: ../src/gui/gui-main.c:832
-#, fuzzy
+#: ../src/gui/gui-main.c:965
 msgid "_Save"
-msgstr "Сохранить"
+msgstr "_Сохранить"
 
-#: ../src/gui/gui-main.c:856
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:994 ../src/gui/gui-main.c:996
+#: ../src/gui/gui-main.c:998
 msgid "Unsaved Document"
-msgstr "Скомпилировать"
+msgstr "Несохранённый документ"
 
-#: ../src/gui/gui-main.c:877
-#, fuzzy
+#: ../src/gui/gui-main.c:1017
 msgid "LaTeX files"
-msgstr "Открыть файл"
+msgstr "Файлы LaTeX"
 
 #. Only \insertgraphics uses this section now. Make sure
 #. * the patterns & mimes are correct before assigning it
 #. * for other functions
-#: ../src/gui/gui-main.c:894
-#, fuzzy
+#: ../src/gui/gui-main.c:1034
 msgid "Supported Image files"
-msgstr "Изображение"
+msgstr "Поддерживаемые файлы изображений"
 
-#: ../src/gui/gui-main.c:909
+#: ../src/gui/gui-main.c:1049
 msgid "Bibtex files"
 msgstr "Файлы Bibtex"
 
-#: ../src/gui/gui-main.c:915
-#, fuzzy
-msgid "Gummi project files"
-msgstr "Настройки Gummi"
+#: ../src/gui/gui-main.c:1055
+msgid "Gummi2027 project files"
+msgstr "Файлы проектов Gummi2027"
 
-#: ../src/gui/gui-menu.c:132
+#: ../src/gui/gui-main.c:1172
+#, c-format
+msgid "Highlighting changes since commit %s"
+msgstr "Подсветка изменений с коммита %s"
+
+#: ../src/gui/gui-main.c:1177
+msgid "Git diff highlighting disabled."
+msgstr "Подсветка изменений Git отключена."
+
+#: ../src/gui/gui-menu.c:152
 #, c-format
 msgid "Error loading recent file: %s"
-msgstr ""
+msgstr "Ошибка загрузки недавнего файла: %s"
 
-#: ../src/gui/gui-menu.c:385
-#, fuzzy
+#: ../src/gui/gui-menu.c:409
 msgid "Successfully removed build files.."
-msgstr "Файлы сборки успешно удалены."
+msgstr "Файлы сборки успешно удалены.."
 
-#: ../src/gui/gui-menu.c:388
+#: ../src/gui/gui-menu.c:412
 msgid "Error removing build files.."
 msgstr "Ошибка при удалении файлов сборки."
 
-#: ../src/gui/gui-menu.c:395
+#: ../src/gui/gui-menu.c:428
+#, c-format
+msgid "Cache purged (%d item(s) removed)."
+msgstr "Кэш очищен (удалено элементов: %d)."
+
+#: ../src/gui/gui-menu.c:433
+msgid "Cache is already empty."
+msgstr "Кэш уже пуст."
+
+#: ../src/gui/gui-menu.c:435
+msgid "Error purging cache.."
+msgstr "Ошибка очистки кэша.."
+
+#: ../src/gui/gui-menu.c:442
 msgid "Running Makeindex.."
 msgstr "Запуск Makeindex..."
 
-#: ../src/gui/gui-menu.c:398
+#: ../src/gui/gui-menu.c:445
 msgid "Error running Makeindex.."
 msgstr "Ошибка при запуске Makeindex."
 
-#: ../src/gui/gui-menu.c:422
-#, fuzzy
+#: ../src/gui/gui-menu.c:479
+#, c-format
+msgid "Highlight text added or changed since a Git commit (active: %s)."
+msgstr ""
+"Подсветить текст, добавленный или изменённый с коммита Git (активно: %s)."
+
+#: ../src/gui/gui-menu.c:489
+msgid ""
+"Current document is not in a Git repository; open to clear active highlight."
+msgstr ""
+"Текущий документ не находится в репозитории Git; откройте, чтобы сбросить "
+"активную подсветку."
+
+#: ../src/gui/gui-menu.c:492 ../src/gui/gui-menu.c:520
+msgid "Current directory is not part of a Git repository."
+msgstr "Текущий каталог не является частью репозитория Git."
+
+#: ../src/gui/gui-menu.c:527
+msgid "No Git commits found in repository."
+msgstr "В репозитории не найдено коммитов Git."
+
+#: ../src/gui/gui-menu.c:533
+msgid "Select Git Revision"
+msgstr "Выбрать ревизию Git"
+
+#: ../src/gui/gui-menu.c:536
+msgid "_Clear Highlight"
+msgstr "_Сбросить подсветку"
+
+#: ../src/gui/gui-menu.c:538
+msgid "_Highlight Changes"
+msgstr "_Подсветить изменения"
+
+#: ../src/gui/gui-menu.c:553
+#, c-format
+msgid "Repository: %s  (active comparison: %s)"
+msgstr "Репозиторий: %s  (активное сравнение: %s)"
+
+#: ../src/gui/gui-menu.c:557
+#, c-format
+msgid "Repository: %s  — choose a commit to highlight added or changed text:"
+msgstr ""
+"Репозиторий: %s  — выберите коммит для подсветки добавленного или "
+"изменённого текста:"
+
+#: ../src/gui/gui-menu.c:598
+msgid "Commit"
+msgstr "Коммит"
+
+#: ../src/gui/gui-menu.c:603
+msgid "Date"
+msgstr "Дата"
+
+#: ../src/gui/gui-menu.c:609
+msgid "Message"
+msgstr "Сообщение"
+
+#: ../src/gui/gui-menu.c:679
 msgid "Words in text"
-msgstr "Жирный текст"
+msgstr "Слов в тексте"
 
-#: ../src/gui/gui-menu.c:423
-#, fuzzy
+#: ../src/gui/gui-menu.c:680
 msgid "Words in headers"
-msgstr "Слова в заголовках"
+msgstr "Слов в заголовках"
 
-#: ../src/gui/gui-menu.c:424
-#, fuzzy
+#: ../src/gui/gui-menu.c:681
 msgid "Words in float captions"
-msgstr "Слова в плавающих заголовках"
+msgstr "Слов в подписях плавающих объектов"
 
-#: ../src/gui/gui-menu.c:425
+#: ../src/gui/gui-menu.c:682
 msgid "Number of headers"
 msgstr "Число заголовков"
 
-#: ../src/gui/gui-menu.c:426
+#: ../src/gui/gui-menu.c:683
 msgid "Number of floats"
-msgstr ""
+msgstr "Количество плавающих объектов"
 
-#: ../src/gui/gui-menu.c:427
+#: ../src/gui/gui-menu.c:684
 msgid "Number of math inlines"
-msgstr ""
+msgstr "Количество встроенных формул"
 
-#: ../src/gui/gui-menu.c:428
+#: ../src/gui/gui-menu.c:685
 msgid "Number of math displayed"
-msgstr ""
+msgstr "Количество выключных формул"
 
-#: ../src/gui/gui-menu.c:559
+#: ../src/gui/gui-menu.c:819
 msgid "This function requires an active document"
-msgstr ""
+msgstr "Эта функция требует активного документа"
 
-#: ../src/gui/gui-preview.c:914
-#, fuzzy, c-format
+#: ../src/gui/gui-preview.c:627
+msgid "Error & rebuilding twice"
+msgstr "Ошибка и пересборка (дважды)"
+
+#: ../src/gui/gui-preview.c:628
+msgid "Rebuilding (twice)"
+msgstr "Пересборка (дважды)"
+
+#: ../src/gui/gui-preview.c:631
+msgid "Error & rebuilding"
+msgstr "Ошибка и пересборка"
+
+#: ../src/gui/gui-preview.c:632
+msgid "Rebuilding"
+msgstr "Пересборка"
+
+#: ../src/gui/gui-preview.c:635
+msgid "Error"
+msgstr "Ошибка"
+
+#: ../src/gui/gui-preview.c:1342
+#, c-format
 msgid "of %d"
 msgstr "из %d"
 
 #: ../src/gui/gui-snippets.c:325
 msgid ""
 "Duplicate activation tab trigger dectected! Please choose another one.\n"
-msgstr ""
+msgstr "Обнаружен дублирующийся триггер табуляции! Выберите другой.\n"
 
 #: ../src/gui/gui-snippets.c:339
-#, fuzzy
 msgid "Type a new shortcut"
-msgstr "Создать новый документ"
+msgstr "Введите новую комбинацию клавиш"
 
 #: ../src/gui/gui-snippets.c:342
 msgid "Type a new shortcut, or press Backspace to clear"
-msgstr ""
+msgstr "Введите новую комбинацию клавиш или нажмите Backspace для очистки"
 
 #: ../src/gui/gui-tabmanager.c:99
 msgid "_Yes"
-msgstr ""
+msgstr "_Да"
 
 #: ../src/gui/gui-tabmanager.c:101
 msgid "_No"
-msgstr ""
+msgstr "_Нет"
 
-#: ../src/editor.c:602
+#: ../src/editor.c:649
 msgid "Top reached, search from bottom?"
-msgstr ""
+msgstr "Достигнуто начало, продолжить поиск с конца?"
 
-#: ../src/editor.c:609
+#: ../src/editor.c:656
 msgid "Bottom reached, search from top?"
-msgstr ""
+msgstr "Достигнут конец, продолжить поиск с начала?"
 
 #: ../src/iofunctions.c:128
 #, c-format
 msgid "Saving %s..."
-msgstr ""
+msgstr "Сохранение %s..."
 
-#: ../src/iofunctions.c:235
+#: ../src/iofunctions.c:237 ../src/iofunctions.c:242
 msgid "Can not convert text to UTF-8!\n"
-msgstr ""
+msgstr "Не удаётся преобразовать текст в UTF-8!\n"
 
-#: ../src/latex.c:267
+#: ../src/latex.c:1057
+msgid "Unable to export PDF file: no PDF available yet.\n"
+msgstr "Не удаётся экспортировать файл PDF: файл PDF ещё не создан.\n"
+
+#: ../src/latex.c:1059
 #, c-format
 msgid "Unable to export PDF file: %s\n"
-msgstr ""
+msgstr "Не удаётся экспортировать файл PDF: %s\n"
 
-#: ../src/tabmanager.c:73
+#: ../src/tabmanager.c:74
 #, c-format
 msgid "Unsaved Document %d"
-msgstr ""
+msgstr "Несохранённый документ %d"
 
-#: ../src/utils.c:158 ../src/utils.c:263
-#, fuzzy
+#: ../src/utils.c:182 ../src/utils.c:287
 msgid "Confirmation"
-msgstr "Заголовок:"
-
-#~ msgid "Save early.. save often!"
-#~ msgstr "Сохраняйтесь чаще!"
-
-#~ msgid "10"
-#~ msgstr "10"
-
-#, fuzzy
-#~ msgid "Bibliography compiled without errors"
-#~ msgstr "Файл библиографии отсутствует"
-
-#, fuzzy
-#~ msgid "Error compiling bibliography file"
-#~ msgstr "_Скомпилировать библиографию"
-
-#, fuzzy
-#~ msgid "%s loaded"
-#~ msgstr "%s загружен"
-
-#~ msgid "Unsaved Changes"
-#~ msgstr "Несохранённые изменения"
-
-#~ msgid "None"
-#~ msgstr "None"
-
-#~ msgid "Check _Updates"
-#~ msgstr "Проверить _обновления"
-
-#~ msgid "Text files"
-#~ msgstr "Текстовые файлы"
-
-#, fuzzy
-#~ msgid "         "
-#~ msgstr "        "
-
-#~ msgid "Bold text"
-#~ msgstr "Жирный текст"
-
-#~ msgid "Center text"
-#~ msgstr "Центрировать текст"
-
-#~ msgid ""
-#~ "Error status for\n"
-#~ "active document"
-#~ msgstr ""
-#~ "Предупреждения об ошибках\n"
-#~ "активного документа"
-
-#~ msgid "Italic text"
-#~ msgstr "Курсив"
-
-#~ msgid "Load a file"
-#~ msgstr "Открыть файл"
-
-#~ msgid "Save the current file"
-#~ msgstr "Сохранить текущий файл"
-
-#~ msgid "Underline text"
-#~ msgstr "Подчеркнутый текст"
-
-#, fuzzy
-#~ msgid "Include document"
-#~ msgstr "Создать новый документ"
-
-#, fuzzy
-#~ msgid "New document"
-#~ msgstr "Создать новый документ"
-
-#, fuzzy
-#~ msgid "Open file"
-#~ msgstr "Открыть"
-
-#~ msgid ""
-#~ "Alignment of the\n"
-#~ "cell content."
-#~ msgstr ""
-#~ "Выравнивание\n"
-#~ "содержимого ячейки."
-
-#~ msgid ""
-#~ "Determines whether the\n"
-#~ "cells have line borders. "
-#~ msgstr ""
-#~ "Определить будут ли\n"
-#~ "ячейки иметь границы. "
-
-#~ msgid "Error output"
-#~ msgstr "Вывод ошибок"
-
-#~ msgid "_Compile Bibliography"
-#~ msgstr "_Скомпилировать библиографию"
-
-#~ msgid "_Insert Bibliography"
-#~ msgstr "_Добавить Библиографию"
-
-#, fuzzy
-#~ msgid "Customize"
-#~ msgstr "Скомпилировать"
-
-#~ msgid "pdflatex"
-#~ msgstr "pdflatex"
-
-#~ msgid "xelatex"
-#~ msgstr "xelatex"
-
-#, fuzzy
-#~ msgid "Autosaving file %s"
-#~ msgstr "Однострочный"
-
-#, fuzzy
-#~ msgid "The active tab is not a valid LaTeX document"
-#~ msgstr "Создать новый документ"
-
-#~ msgid "_Tools"
-#~ msgstr "_Инструменты"
-
-#~ msgid "_Autocheck Spelling"
-#~ msgstr "_Автопроверка орфографии"
-
-#~ msgid "Changes will become active on next start"
-#~ msgstr "Изменения будут применены при следующем запуске"
-
-#~ msgid "PDF Compiling:"
-#~ msgstr "Компиляция PDF:"
-
-#, fuzzy
-#~ msgid "Words in text: ([0-9]*)"
-#~ msgstr "Жирный текст"
-
-#~ msgid ".."
-#~ msgstr ".."
-
-#~ msgid "Article"
-#~ msgstr "Статья"
-
-#~ msgid "Book"
-#~ msgstr "Книга"
-
-#~ msgid "Letter"
-#~ msgstr "Письмо"
-
-#~ msgid "Report"
-#~ msgstr "Отчет"
-
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# kruvalig <kruvalig@gmail.com>, 2010.
-# Add your name to msgstr to have it included in the credits:
-#~ msgid "translator"
-#~ msgstr "Kruvalig"
-
-#, fuzzy
-#~ msgid "Save?"
-#~ msgstr "Сохранить"
+msgstr "Подтверждение"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.4.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-29 11:36+0200\n"
+"POT-Creation-Date: 2027-01-01 21:28+0100\n"
 "PO-Revision-Date: 2011-11-07 22:16+0100\n"
 "Last-Translator: Marc Vinyals <marcvinyals@velodius.com>\n"
 "Language-Team: Català <marcvinyals@velodius.com>\n"
@@ -107,152 +107,166 @@ msgstr "Ajustament més adequat"
 msgid "Fit Page Width"
 msgstr "Ajusta a l'amplada de la pàgina"
 
-#: ../data/ui/gummi.glade.h:25 ../data/ui/prefs.glade.h:6
+#: ../data/ui/gummi.glade.h:24 ../data/ui/prefs.glade.h:77
+msgid "Crop margins"
+msgstr "Retalla els marges"
+
+#: ../data/ui/gummi.glade.h:26 ../data/ui/prefs.glade.h:6
 #, no-c-format
 msgid "50%"
 msgstr "50%"
 
-#: ../data/ui/gummi.glade.h:27 ../data/ui/prefs.glade.h:8
+#: ../data/ui/gummi.glade.h:28 ../data/ui/prefs.glade.h:8
 #, no-c-format
 msgid "70%"
 msgstr "70%"
 
-#: ../data/ui/gummi.glade.h:29 ../data/ui/prefs.glade.h:10
+#: ../data/ui/gummi.glade.h:30 ../data/ui/prefs.glade.h:10
 #, no-c-format
 msgid "85%"
 msgstr "85%"
 
-#: ../data/ui/gummi.glade.h:31 ../data/ui/prefs.glade.h:12
+#: ../data/ui/gummi.glade.h:32 ../data/ui/prefs.glade.h:12
 #, no-c-format
 msgid "100%"
 msgstr "100%"
 
-#: ../data/ui/gummi.glade.h:33 ../data/ui/prefs.glade.h:14
+#: ../data/ui/gummi.glade.h:34 ../data/ui/prefs.glade.h:14
 #, no-c-format
 msgid "125%"
 msgstr "125%"
 
-#: ../data/ui/gummi.glade.h:35 ../data/ui/prefs.glade.h:16
+#: ../data/ui/gummi.glade.h:36 ../data/ui/prefs.glade.h:16
 #, no-c-format
 msgid "150%"
 msgstr "150%"
 
-#: ../data/ui/gummi.glade.h:37 ../data/ui/prefs.glade.h:18
+#: ../data/ui/gummi.glade.h:38 ../data/ui/prefs.glade.h:18
 #, no-c-format
 msgid "200%"
 msgstr "200%"
 
-#: ../data/ui/gummi.glade.h:39 ../data/ui/prefs.glade.h:20
+#: ../data/ui/gummi.glade.h:40 ../data/ui/prefs.glade.h:20
 #, no-c-format
 msgid "300%"
 msgstr "300%"
 
-#: ../data/ui/gummi.glade.h:41 ../data/ui/prefs.glade.h:22
+#: ../data/ui/gummi.glade.h:42 ../data/ui/prefs.glade.h:22
 #, no-c-format
 msgid "400%"
 msgstr "400%"
 
-#: ../data/ui/gummi.glade.h:42
-msgid "Gummi - LaTeX Editor"
-msgstr "Gummi - Editor de LaTeX"
-
 #: ../data/ui/gummi.glade.h:43
+msgid "Gummi2027 - LaTeX Editor"
+msgstr "Gummi2027 - Editor de LaTeX"
+
+#: ../data/ui/gummi.glade.h:44
 msgid "_File"
 msgstr "_Fitxer"
 
-#: ../data/ui/gummi.glade.h:44
+#: ../data/ui/gummi.glade.h:45
 msgid "New from _Template"
 msgstr "Nou partin_t d'una plantilla"
 
-#: ../data/ui/gummi.glade.h:45
+#: ../data/ui/gummi.glade.h:46
 msgid "_Open..."
 msgstr "_Obre..."
 
-#: ../data/ui/gummi.glade.h:46
+#: ../data/ui/gummi.glade.h:47
+msgid "Open _Main File..."
+msgstr "Obre el fitxer _principal..."
+
+#: ../data/ui/gummi.glade.h:48
+msgid "Open a main LaTeX file and all files included via \\input or \\include."
+msgstr ""
+"Obre un fitxer LaTeX principal i tots els fitxers inclosos mitjançant "
+"\\input o \\include."
+
+#: ../data/ui/gummi.glade.h:49
 msgid "Save _As..."
 msgstr "_Anomena i desa..."
 
-#: ../data/ui/gummi.glade.h:47
+#: ../data/ui/gummi.glade.h:50
 msgid "_Export to PDF"
 msgstr "_Exporta a PDF"
 
-#: ../data/ui/gummi.glade.h:48
+#: ../data/ui/gummi.glade.h:51
 msgid "shouldnotseeme"
 msgstr "shouldnotseeme"
 
-#: ../data/ui/gummi.glade.h:49
+#: ../data/ui/gummi.glade.h:52
 msgid "_Edit"
 msgstr "_Edita"
 
-#: ../data/ui/gummi.glade.h:50
+#: ../data/ui/gummi.glade.h:53
 msgid "_View"
 msgstr "_Visualitza"
 
-#: ../data/ui/gummi.glade.h:51
+#: ../data/ui/gummi.glade.h:54
 msgid "_Statusbar"
 msgstr "Barra d'e_stat"
 
-#: ../data/ui/gummi.glade.h:52
+#: ../data/ui/gummi.glade.h:55
 msgid "_Toolbar"
 msgstr "Barra d'_eines"
 
-#: ../data/ui/gummi.glade.h:53
-#, fuzzy
+#: ../data/ui/gummi.glade.h:56
 msgid "_Right pane"
 msgstr "Panell _dret"
 
-#: ../data/ui/gummi.glade.h:54
-#, fuzzy
+#: ../data/ui/gummi.glade.h:57
 msgid ""
 "Use SyncTeX to scroll the preview to the part of the document that was last "
 "edited.\n"
 "\n"
 "Requires that the document is compiled with the SyncTeX typesetting option."
 msgstr ""
-"Utilitza el SyncTex per moure la previsualització\n"
-"a l'última part del document que heu editat."
+"Utilitza SyncTeX per desplaçar la previsualització a l'última part del "
+"document que heu editat.\n"
+"\n"
+"Requereix que el document es compili amb l'opció de composició SyncTeX."
 
-#: ../data/ui/gummi.glade.h:57
+#: ../data/ui/gummi.glade.h:60
 msgid "Sync Preview with Editor"
 msgstr "Sincronitza la previsualització amb l'editor."
 
-#: ../data/ui/gummi.glade.h:58
+#: ../data/ui/gummi.glade.h:61
 msgid "Page Layout in Preview"
 msgstr "Disposició de la pàgina a la previsualització"
 
-#: ../data/ui/gummi.glade.h:59
+#: ../data/ui/gummi.glade.h:62
 msgid "Single Page"
 msgstr "Una sola pàgina"
 
-#: ../data/ui/gummi.glade.h:60
+#: ../data/ui/gummi.glade.h:63
 msgid "Continuous, One Column"
 msgstr "Contínu"
 
-#: ../data/ui/gummi.glade.h:61
+#: ../data/ui/gummi.glade.h:64
 msgid "_Fullscreen"
 msgstr "Pantalla _sencera"
 
-#: ../data/ui/gummi.glade.h:62
+#: ../data/ui/gummi.glade.h:65
 msgid "_Search"
 msgstr "_Cerca"
 
-#: ../data/ui/gummi.glade.h:63
+#: ../data/ui/gummi.glade.h:66
 msgid "Find Ne_xt"
 msgstr "Cerca la següe_nt"
 
-#: ../data/ui/gummi.glade.h:64
+#: ../data/ui/gummi.glade.h:67
 msgid "Find Pre_vious"
 msgstr "Cerca l'an_terior"
 
-#: ../data/ui/gummi.glade.h:65
+#: ../data/ui/gummi.glade.h:68
 msgid "_Document"
 msgstr "_Document"
 
-#: ../data/ui/gummi.glade.h:66
+#: ../data/ui/gummi.glade.h:69
 msgid "Compile _Document"
 msgstr "Compila el _document"
 
-#: ../data/ui/gummi.glade.h:67
+#: ../data/ui/gummi.glade.h:70
 msgid ""
 "Compile LaTeX document\n"
 "and update preview."
@@ -260,44 +274,61 @@ msgstr ""
 "Compila el document LaTeX i\n"
 "actualitza la previsualització."
 
-#: ../data/ui/gummi.glade.h:69
+#: ../data/ui/gummi.glade.h:72
 msgid "Set Compilation Options"
 msgstr "Defineix les opcions de compilació"
 
-#: ../data/ui/gummi.glade.h:70
+#: ../data/ui/gummi.glade.h:73
 msgid "_Cleanup Build Files"
-msgstr ""
+msgstr "_Neteja els fitxers de compilació"
 
-#: ../data/ui/gummi.glade.h:71
+#: ../data/ui/gummi.glade.h:74
+msgid "Purge Cac_he"
+msgstr "Purga la memòria _cau"
+
+#: ../data/ui/gummi.glade.h:75
+msgid "Remove all cached build and preview files."
+msgstr ""
+"Suprimeix tots els fitxers de compilació i de previsualització de la memòria "
+"cau."
+
+#: ../data/ui/gummi.glade.h:76
 msgid "Run _Makeindex"
 msgstr "Executa _Makeindex"
 
-#: ../data/ui/gummi.glade.h:72
+#: ../data/ui/gummi.glade.h:77
 msgid "Run _BibTeX"
 msgstr "Executa _BibTeX"
 
-#: ../data/ui/gummi.glade.h:73
+#: ../data/ui/gummi.glade.h:78
 msgid "Document _Statistics"
 msgstr "_Estadístiques del document"
 
-#: ../data/ui/gummi.glade.h:74
-#, fuzzy
+#: ../data/ui/gummi.glade.h:79
+msgid "Highlight Changes vs. _Git Revision..."
+msgstr "Ressalta els canvis respecte a una revisió _Git..."
+
+#: ../data/ui/gummi.glade.h:80 ../src/gui/gui-menu.c:485
+msgid "Highlight text added or changed since a selected Git commit."
+msgstr "Ressalta el text afegit o modificat des d'un commit Git seleccionat."
+
+#: ../data/ui/gummi.glade.h:81
 msgid "Enable S_pell Checking"
 msgstr "Habilita la _correcció ortogràfica"
 
-#: ../data/ui/gummi.glade.h:75
+#: ../data/ui/gummi.glade.h:82
 msgid "Enable S_nippets"
 msgstr "Habilita els _fragments"
 
-#: ../data/ui/gummi.glade.h:76
+#: ../data/ui/gummi.glade.h:83
 msgid "_Project"
 msgstr "_Projecte"
 
-#: ../data/ui/gummi.glade.h:77
+#: ../data/ui/gummi.glade.h:84
 msgid "Create new Project"
 msgstr "Crea un projecte nou"
 
-#: ../data/ui/gummi.glade.h:78 ../src/gui/gui-menu.c:574
+#: ../data/ui/gummi.glade.h:85 ../src/gui/gui-menu.c:834
 msgid ""
 "This function requires the current\n"
 "active document to be saved. "
@@ -305,128 +336,131 @@ msgstr ""
 "Cal desar el document actiu\n"
 "abans d'usar aquesta funció."
 
-#: ../data/ui/gummi.glade.h:80
+#: ../data/ui/gummi.glade.h:87
 msgid "Open Project"
 msgstr "Obre un projecte"
 
-#: ../data/ui/gummi.glade.h:81
+#: ../data/ui/gummi.glade.h:88
 msgid "Close Project"
 msgstr "Tanca el projecte"
 
-#: ../data/ui/gummi.glade.h:82
+#: ../data/ui/gummi.glade.h:89
 msgid "_Help"
 msgstr "A_juda"
 
-#: ../data/ui/gummi.glade.h:83
+#: ../data/ui/gummi.glade.h:90
 msgid "User _Guide"
-msgstr ""
+msgstr "_Guia d'usuari"
 
-#: ../data/ui/gummi.glade.h:84
+#: ../data/ui/gummi.glade.h:91
 msgid "New"
 msgstr "Nou"
 
-#: ../data/ui/gummi.glade.h:85
+#: ../data/ui/gummi.glade.h:92
 msgid "Open"
 msgstr "Obre"
 
-#: ../data/ui/gummi.glade.h:86
+#: ../data/ui/gummi.glade.h:93
 msgid "Save"
 msgstr "Desa"
 
-#: ../data/ui/gummi.glade.h:87
+#: ../data/ui/gummi.glade.h:94
 msgid "toolbutton5"
 msgstr "toolbutton5"
 
-#: ../data/ui/gummi.glade.h:88
+#: ../data/ui/gummi.glade.h:95
 msgid "toolbutton6"
 msgstr "toolbutton6"
 
-#: ../data/ui/gummi.glade.h:89
+#: ../data/ui/gummi.glade.h:96
 msgid "toolbutton7"
 msgstr "toolbutton7"
 
-#: ../data/ui/gummi.glade.h:90
+#: ../data/ui/gummi.glade.h:97
 msgid "toolbutton1"
 msgstr "toolbutton1"
 
-#: ../data/ui/gummi.glade.h:91
+#: ../data/ui/gummi.glade.h:98
 msgid "toolbutton2"
 msgstr "toolbutton2"
 
-#: ../data/ui/gummi.glade.h:92
+#: ../data/ui/gummi.glade.h:99
 msgid "toolbutton3"
 msgstr "toolbutton3"
 
-#: ../data/ui/gummi.glade.h:93
+#: ../data/ui/gummi.glade.h:100
 msgid "  "
 msgstr "  "
 
-#: ../data/ui/gummi.glade.h:94
+#: ../data/ui/gummi.glade.h:101
 msgid "Image"
 msgstr "Imatge"
 
-#: ../data/ui/gummi.glade.h:95
+#: ../data/ui/gummi.glade.h:102
 msgid "Table"
 msgstr "Taula"
 
-#: ../data/ui/gummi.glade.h:96
+#: ../data/ui/gummi.glade.h:103
 msgid "Matrix"
 msgstr "Matriu"
 
-#: ../data/ui/gummi.glade.h:97
+#: ../data/ui/gummi.glade.h:104
 msgid "Bibliography"
 msgstr "Bibliografia"
 
-#: ../data/ui/gummi.glade.h:98
+#: ../data/ui/gummi.glade.h:105
 msgid "Previous"
 msgstr "Anterior"
 
-#: ../data/ui/gummi.glade.h:99
+#: ../data/ui/gummi.glade.h:106
 msgid "Next"
 msgstr "Següent"
 
-#: ../data/ui/gummi.glade.h:100
+#: ../data/ui/gummi.glade.h:107
 msgid "0"
 msgstr "0"
 
-#: ../data/ui/gummi.glade.h:101
+#: ../data/ui/gummi.glade.h:108 ../src/gui/gui-preview.c:2108
 msgid "of 0"
 msgstr "de 0"
 
-#: ../data/ui/gummi.glade.h:102
+#: ../data/ui/gummi.glade.h:109 ../src/gui/gui-preview.c:622
+msgid "Up to date"
+msgstr "Actualitzat"
+
+#: ../data/ui/gummi.glade.h:110
 msgid "Preview Pane"
 msgstr "Previsualització"
 
-#: ../data/ui/gummi.glade.h:103
-#, fuzzy
+#: ../data/ui/gummi.glade.h:111
 msgid "Build Log"
-msgstr "Registre de muntatge"
+msgstr "Registre de compilació"
 
-#: ../data/ui/gummi.glade.h:104
+#: ../data/ui/gummi.glade.h:112
 msgid "Nr of files:"
 msgstr "Nº de fitxers:"
 
-#: ../data/ui/gummi.glade.h:105
+#: ../data/ui/gummi.glade.h:113
 msgid "Root path:"
 msgstr "Camí de l'arrel:"
 
-#: ../data/ui/gummi.glade.h:106
+#: ../data/ui/gummi.glade.h:114
 msgid "Project name:"
 msgstr "Nom del projecte:"
 
-#: ../data/ui/gummi.glade.h:107 ../data/ui/prefs.glade.h:28
+#: ../data/ui/gummi.glade.h:115 ../data/ui/prefs.glade.h:28
 msgid "   "
 msgstr "   "
 
-#: ../data/ui/gummi.glade.h:108
+#: ../data/ui/gummi.glade.h:116
 msgid "Document"
 msgstr "Document"
 
-#: ../data/ui/gummi.glade.h:109
+#: ../data/ui/gummi.glade.h:117
 msgid "File path"
 msgstr "Camí del fitxer"
 
-#: ../data/ui/gummi.glade.h:110
+#: ../data/ui/gummi.glade.h:118
 msgid ""
 "Select a file to add it \n"
 "to the active project. "
@@ -434,7 +468,7 @@ msgstr ""
 "Seleccioneu un fitxer per\n"
 "afegir-lo al projecte actiu."
 
-#: ../data/ui/gummi.glade.h:112
+#: ../data/ui/gummi.glade.h:120
 msgid ""
 "Remove the selected\n"
 "file from the project."
@@ -442,34 +476,34 @@ msgstr ""
 "Esborra l'arxiu seleccionat\n"
 "del projecte."
 
-#: ../data/ui/gummi.glade.h:114
+#: ../data/ui/gummi.glade.h:122
 msgid "Project"
 msgstr "Projecte"
 
-#: ../data/ui/gummi.glade.h:115
+#: ../data/ui/gummi.glade.h:123
 msgid "Filename:"
 msgstr "Nom del fitxer:"
 
 #. NOTE gtk3s bar doesn't place text inside the widget anymore :/
 #. gtk_progress_bar_set_text (gummi->biblio->progressbar,
 #. _("no bibliography file detected"));
-#: ../data/ui/gummi.glade.h:116 ../src/gui/gui-main.c:649
+#: ../data/ui/gummi.glade.h:124 ../src/gui/gui-main.c:781
 msgid "none"
 msgstr "cap"
 
-#: ../data/ui/gummi.glade.h:117
+#: ../data/ui/gummi.glade.h:125
 msgid "References:"
 msgstr "Referències:"
 
-#: ../data/ui/gummi.glade.h:118 ../src/gui/gui-main.c:650
+#: ../data/ui/gummi.glade.h:126 ../src/gui/gui-main.c:782
 msgid "N/A"
 msgstr "N/D"
 
-#: ../data/ui/gummi.glade.h:119
+#: ../data/ui/gummi.glade.h:127
 msgid "Detect"
 msgstr "Detecta"
 
-#: ../data/ui/gummi.glade.h:120
+#: ../data/ui/gummi.glade.h:128
 msgid ""
 "Detect mention of a bibtex\n"
 "file in the current document"
@@ -477,11 +511,11 @@ msgstr ""
 "Detecta referències a un\n"
 "fitxer bibtex del document"
 
-#: ../data/ui/gummi.glade.h:122
+#: ../data/ui/gummi.glade.h:130
 msgid "Compile"
 msgstr "Compila"
 
-#: ../data/ui/gummi.glade.h:123
+#: ../data/ui/gummi.glade.h:131
 msgid ""
 "Compile the active \n"
 "bibliography database"
@@ -489,103 +523,103 @@ msgstr ""
 "Compila la base de dades\n"
 "bibliogràfica activa"
 
-#: ../data/ui/gummi.glade.h:125
+#: ../data/ui/gummi.glade.h:133
 msgid "no bibliography file detected"
 msgstr "no s'ha detectat cap fitxer de bibliografia"
 
-#: ../data/ui/gummi.glade.h:126
+#: ../data/ui/gummi.glade.h:134
 msgid "Title"
 msgstr "Títol"
 
-#: ../data/ui/gummi.glade.h:127
+#: ../data/ui/gummi.glade.h:135
 msgid "Author"
-msgstr ""
+msgstr "Autor"
 
-#: ../data/ui/gummi.glade.h:128
+#: ../data/ui/gummi.glade.h:136
 msgid "Year"
-msgstr ""
+msgstr "Any"
 
-#: ../data/ui/gummi.glade.h:129
+#: ../data/ui/gummi.glade.h:137
 msgid "filter:"
 msgstr "filtre:"
 
-#: ../data/ui/gummi.glade.h:130
+#: ../data/ui/gummi.glade.h:138
 msgid "Document statistics"
 msgstr "Estadístiques del document"
 
-#: ../data/ui/gummi.glade.h:131
+#: ../data/ui/gummi.glade.h:139
 msgid "Document name"
 msgstr "Nom del document"
 
-#: ../data/ui/gummi.glade.h:132
+#: ../data/ui/gummi.glade.h:140
 msgid "Words in:"
 msgstr "Paraules a:"
 
-#: ../data/ui/gummi.glade.h:133
+#: ../data/ui/gummi.glade.h:141
 msgid "       "
 msgstr "        "
 
-#: ../data/ui/gummi.glade.h:134
+#: ../data/ui/gummi.glade.h:142
 msgid "text"
 msgstr "text"
 
-#: ../data/ui/gummi.glade.h:135
+#: ../data/ui/gummi.glade.h:143
 msgid "headers"
 msgstr "capçaleres"
 
-#: ../data/ui/gummi.glade.h:136
+#: ../data/ui/gummi.glade.h:144
 msgid "float captions"
 msgstr "descripcions d'objectes flotants"
 
-#: ../data/ui/gummi.glade.h:137
+#: ../data/ui/gummi.glade.h:145
 msgid "Number of:"
 msgstr "Nombre de:"
 
-#: ../data/ui/gummi.glade.h:138
+#: ../data/ui/gummi.glade.h:146
 msgid "floats"
 msgstr "objectes flotants"
 
-#: ../data/ui/gummi.glade.h:139
+#: ../data/ui/gummi.glade.h:147
 msgid "math environments"
 msgstr "entorns matemàtics"
 
-#: ../data/ui/gummi.glade.h:140
+#: ../data/ui/gummi.glade.h:148
 msgid "Find"
 msgstr "Cerca"
 
-#: ../data/ui/gummi.glade.h:141
+#: ../data/ui/gummi.glade.h:149
 msgid "Search for:"
 msgstr "Cerca:"
 
-#: ../data/ui/gummi.glade.h:142
+#: ../data/ui/gummi.glade.h:150
 msgid "Replace with:"
 msgstr "Reemplaça per:"
 
-#: ../data/ui/gummi.glade.h:143
+#: ../data/ui/gummi.glade.h:151
 msgid "Match entire word only"
 msgstr "Només coincideix la paraula sencera"
 
-#: ../data/ui/gummi.glade.h:144
+#: ../data/ui/gummi.glade.h:152
 msgid "Search backwards"
 msgstr "Cerca cap enrere"
 
-#: ../data/ui/gummi.glade.h:145
+#: ../data/ui/gummi.glade.h:153
 msgid "Match case"
 msgstr "Distingeix entre majúscules i minúscules"
 
-#: ../data/ui/gummi.glade.h:146
+#: ../data/ui/gummi.glade.h:154
 msgid "_Replace"
 msgstr "_Reemplaça"
 
-#: ../data/ui/gummi.glade.h:147
+#: ../data/ui/gummi.glade.h:155
 msgid "Replace _All"
 msgstr "Reemplaça-ho _tot"
 
-#: ../data/ui/gummi.glade.h:148
+#: ../data/ui/gummi.glade.h:156
 msgid "Create new document from template.."
 msgstr "Crea un document nou des d'una plantilla..."
 
-#: ../data/ui/gummi.glade.h:149
+#: ../data/ui/gummi.glade.h:157
 msgid ""
 "Make a template from the \n"
 "current active document."
@@ -593,11 +627,11 @@ msgstr ""
 "Crea una plantilla a partir\n"
 "del document actiu"
 
-#: ../data/ui/gummi.glade.h:151
+#: ../data/ui/gummi.glade.h:159
 msgid "Deletes the selected template"
 msgstr "Esborra la plantilla seleccionada"
 
-#: ../data/ui/gummi.glade.h:152
+#: ../data/ui/gummi.glade.h:160
 msgid "Open the selected template"
 msgstr "Obre la plantilla seleccionada"
 
@@ -622,8 +656,8 @@ msgid "Never"
 msgstr "Mai"
 
 #: ../data/ui/prefs.glade.h:26
-msgid "Gummi Preferences"
-msgstr "Preferències del Gummi"
+msgid "Gummi2027 Preferences"
+msgstr "Preferències del Gummi2027"
 
 #: ../data/ui/prefs.glade.h:27
 msgid "Text wrapping"
@@ -710,122 +744,142 @@ msgid "Color Scheme"
 msgstr "Esquema de color"
 
 #: ../data/ui/prefs.glade.h:49
+msgid "Git diff highlighting"
+msgstr "Ressaltat de diferències Git"
+
+#: ../data/ui/prefs.glade.h:50
+msgid "Added / changed text color:"
+msgstr "Color del text afegit / modificat:"
+
+#: ../data/ui/prefs.glade.h:51
+msgid "Select Git diff highlight color"
+msgstr "Seleccioneu el color de ressaltat de diferències Git"
+
+#: ../data/ui/prefs.glade.h:52
+msgid "Added / changed background color:"
+msgstr "Color de fons del text afegit / modificat:"
+
+#: ../data/ui/prefs.glade.h:53
+msgid "Select Git diff background color"
+msgstr "Seleccioneu el color de fons de diferències Git"
+
+#: ../data/ui/prefs.glade.h:54
 msgid "Font & Colors"
 msgstr "Tipus de lletra i colors"
 
-#: ../data/ui/prefs.glade.h:50
+#: ../data/ui/prefs.glade.h:55
 msgid "Default Text"
 msgstr "Text per defecte"
 
-#: ../data/ui/prefs.glade.h:51
+#: ../data/ui/prefs.glade.h:56
 msgid "Typesetter command"
 msgstr "Ordre del compositor"
 
-#: ../data/ui/prefs.glade.h:52
+#: ../data/ui/prefs.glade.h:57
 msgid "TeXLive with PdfTeX"
 msgstr "TexLive amb PdfTeX"
 
-#: ../data/ui/prefs.glade.h:53
+#: ../data/ui/prefs.glade.h:58
 msgid "This program was not found on your system."
 msgstr "No s'ha trobat el programa al sistema."
 
-#: ../data/ui/prefs.glade.h:54
+#: ../data/ui/prefs.glade.h:59
 msgid "TeXLive with XeTeX"
 msgstr "TeXLive amb XeTeX"
 
-#: ../data/ui/prefs.glade.h:55
-#, fuzzy
+#: ../data/ui/prefs.glade.h:60
 msgid "TeXLive with LuaTeX"
-msgstr "TeXLive amb XeTeX"
+msgstr "TeXLive amb LuaTeX"
 
-#: ../data/ui/prefs.glade.h:56
+#: ../data/ui/prefs.glade.h:61
 msgid "Rubber"
 msgstr "Rubber"
 
-#: ../data/ui/prefs.glade.h:57
+#: ../data/ui/prefs.glade.h:62
 msgid "Latexmk"
 msgstr "Latexmk"
 
-#: ../data/ui/prefs.glade.h:58
+#: ../data/ui/prefs.glade.h:63
 msgid "Typesetter options"
 msgstr "Opcions del compositor"
 
-#: ../data/ui/prefs.glade.h:59
-#, fuzzy
+#: ../data/ui/prefs.glade.h:64
 msgid "Use shell-escape"
-msgstr "--shell-escape"
+msgstr "Utilitza shell-escape"
 
-#: ../data/ui/prefs.glade.h:60
+#: ../data/ui/prefs.glade.h:65
 msgid "Enable SyncTeX"
 msgstr "Habilita el SyncTex"
 
-#: ../data/ui/prefs.glade.h:61
+#: ../data/ui/prefs.glade.h:66
 msgid "Compilation steps"
 msgstr "Passos de compilació"
 
-#: ../data/ui/prefs.glade.h:62
+#: ../data/ui/prefs.glade.h:67
 msgid "TeX → PDF"
 msgstr "TeX → PDF"
 
-#: ../data/ui/prefs.glade.h:63
+#: ../data/ui/prefs.glade.h:68
 msgid "TeX → DVI → PDF"
 msgstr "TeX → DVI → PDF"
 
-#: ../data/ui/prefs.glade.h:64
+#: ../data/ui/prefs.glade.h:69
 msgid "TeX → DVI → PS → PDF"
 msgstr "TeX → DVI → PS → PDF"
 
-#: ../data/ui/prefs.glade.h:65
+#: ../data/ui/prefs.glade.h:70
 msgid "Compilation"
 msgstr "Compilació"
 
-#: ../data/ui/prefs.glade.h:66
-#, fuzzy
+#: ../data/ui/prefs.glade.h:71
 msgid "PDF compiling"
 msgstr "Compilació a PDF"
 
-#: ../data/ui/prefs.glade.h:67
+#: ../data/ui/prefs.glade.h:72
 msgid "seconds"
 msgstr "segons"
 
-#: ../data/ui/prefs.glade.h:68
-#, fuzzy
+#: ../data/ui/prefs.glade.h:73
 msgid "Default zoom mode"
-msgstr "Text per defecte"
+msgstr "Mode de zoom per defecte"
 
-#: ../data/ui/prefs.glade.h:69
+#: ../data/ui/prefs.glade.h:74
 msgid "Use animated scroll"
 msgstr "Anima el desplaçament"
 
-#: ../data/ui/prefs.glade.h:70
+#: ../data/ui/prefs.glade.h:75
 msgid "Cache size"
 msgstr "Mida de la memòria cau"
 
-#: ../data/ui/prefs.glade.h:71
+#: ../data/ui/prefs.glade.h:76
 msgid "MB"
 msgstr "MB"
 
-#: ../data/ui/prefs.glade.h:72
+#: ../data/ui/prefs.glade.h:78
+msgid "pixels on each side"
+msgstr "píxels a cada costat"
+
+#: ../data/ui/prefs.glade.h:79
 msgid "Preview"
 msgstr "Previsualització"
 
-#: ../data/ui/prefs.glade.h:73
+#: ../data/ui/prefs.glade.h:80
 msgid "Spell check language"
 msgstr "Idioma per a la correcció ortogràfica"
 
-#: ../data/ui/prefs.glade.h:74
+#: ../data/ui/prefs.glade.h:81
 msgid "PDF Exporting"
 msgstr "Exportació a PDF"
 
-#: ../data/ui/prefs.glade.h:75
+#: ../data/ui/prefs.glade.h:82
 msgid "Automatically export PDF on document save"
 msgstr "Exporta a PDF automàticament quan es desi"
 
-#: ../data/ui/prefs.glade.h:76
+#: ../data/ui/prefs.glade.h:83
 msgid "Miscellaneous"
 msgstr "Miscel·lània"
 
-#: ../data/ui/prefs.glade.h:77
+#: ../data/ui/prefs.glade.h:84
 msgid "_Reset defaults"
 msgstr "_Restaura els valors per defecte"
 
@@ -846,14 +900,12 @@ msgid "Snippets:"
 msgstr "Fragments:"
 
 #: ../data/ui/snippets.glade.h:5
-#, fuzzy
 msgid "Create a new snippet"
-msgstr "Crea un document nou"
+msgstr "Crea un nou fragment"
 
 #: ../data/ui/snippets.glade.h:6
-#, fuzzy
 msgid "Remove selected snippet"
-msgstr "_Restaura els fragments"
+msgstr "Suprimeix el fragment seleccionat"
 
 #: ../data/ui/snippets.glade.h:7
 msgid "Edit:"
@@ -861,21 +913,19 @@ msgstr "Edita:"
 
 #: ../data/ui/snippets.glade.h:8
 msgid "Insert macro"
-msgstr ""
+msgstr "Insereix una macro"
 
 #: ../data/ui/snippets.glade.h:9
-#, fuzzy
 msgid "selected text"
-msgstr "Text centrat"
+msgstr "text seleccionat"
 
 #: ../data/ui/snippets.glade.h:10
-#, fuzzy
 msgid "filename"
-msgstr "Nom del fitxer:"
+msgstr "nom del fitxer"
 
 #: ../data/ui/snippets.glade.h:11
 msgid "basename"
-msgstr ""
+msgstr "nom base"
 
 #: ../data/ui/snippets.glade.h:12
 msgid "Activation"
@@ -938,207 +988,302 @@ msgid ""
 "The selected compilation program could not be located.\n"
 "Please restore the program or select an alternative\n"
 "typesetter command from the Preferences menu. The\n"
-"live preview function will not resume until Gummi\n"
+"live preview function will not resume until Gummi2027\n"
 "is restarted.\n"
 msgstr ""
-"No s'ha trobat el compilador seleccionat. Torneu-lo a\n"
-"instalar o escolliu un altre tipògraf del menú\n"
-"Preferències. La previsualització automàtica no\n"
-"tornarà a funcionar fins que reinicieu el Gummi.\n"
+"No s'ha trobat el programa de compilació seleccionat.\n"
+"Restaureu el programa o escolliu una altra ordre de\n"
+"composició al menú Preferències. La previsualització\n"
+"en directe no es reprendrà fins que reinicieu el Gummi2027.\n"
 
-#: ../src/gui/gui-main.c:352
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:383
+#, c-format
 msgid "Swap file exists for %s, do you want to recover from it?"
-msgstr "Existeix un fitxer de recuperació per a %s, voleu obrir-lo?"
+msgstr "Existeix un fitxer de recuperació per a %s, voleu recuperar-lo?"
 
-#: ../src/gui/gui-main.c:404 ../src/latex.c:260
+#: ../src/gui/gui-main.c:499
+#, c-format
+msgid "Opened main file '%s' (%d included file(s) opened)"
+msgstr "S'ha obert el fitxer principal '%s' (%d fitxer(s) inclòs(os) obert(s))"
+
+#: ../src/gui/gui-main.c:526 ../src/latex.c:1042
 msgid "The file already exists. Overwrite?"
 msgstr "El fitxer ja existeix. El voleu sobreescriure?"
 
-#: ../src/gui/gui-main.c:422
+#: ../src/gui/gui-main.c:542
 msgid ""
 "The content of the file has been changed externally. Saving will remove any "
 "external modifications."
 msgstr ""
+"El contingut del fitxer s'ha modificat externament. Si el deseu, "
+"s'eliminaran les modificacions externes."
 
 #. add Loading message to status bar
-#: ../src/gui/gui-main.c:525
+#: ../src/gui/gui-main.c:656
 #, c-format
 msgid "Loading template ..."
 msgstr "Carregant la plantilla..."
 
-#: ../src/gui/gui-main.c:594
-#, fuzzy
+#: ../src/gui/gui-main.c:726
 msgid "Compiling bibliography file.."
-msgstr "S'està compilant la bibliografia..."
+msgstr "S'està compilant el fitxer de bibliografia.."
 
-#: ../src/gui/gui-main.c:601
-#, fuzzy
+#: ../src/gui/gui-main.c:733
 msgid "Error compiling bibliography file or none detected.."
 msgstr ""
-"S'ha produït un error mentre es compilava la bibliografia o no s'ha detectat"
+"S'ha produït un error en compilar el fitxer de bibliografia o no se n'ha "
+"detectat cap.."
 
-#: ../src/gui/gui-main.c:645
-#, fuzzy
+#: ../src/gui/gui-main.c:777
 msgid "No bibliography file detected in document.."
-msgstr "no s'ha detectat cap fitxer de bibliografia"
+msgstr "No s'ha detectat cap fitxer de bibliografia al document.."
 
-#: ../src/gui/gui-main.c:747
+#: ../src/gui/gui-main.c:879
 msgid "This document has unsaved changes"
-msgstr ""
+msgstr "Aquest document té canvis sense desar"
 
-#: ../src/gui/gui-main.c:750
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:882
+#, c-format
 msgid "Do you want to save the changes to %s before closing?"
-msgstr "Voleu desar els canvis?"
+msgstr "Voleu desar els canvis fets a %s abans de tancar?"
 
-#: ../src/gui/gui-main.c:751
-#, fuzzy
+#: ../src/gui/gui-main.c:883
 msgid "this document"
-msgstr "Crea un document nou"
+msgstr "aquest document"
 
-#: ../src/gui/gui-main.c:754
+#: ../src/gui/gui-main.c:886
 msgid "_Close without Saving"
-msgstr ""
+msgstr "_Tanca sense desar"
 
-#: ../src/gui/gui-main.c:755 ../src/gui/gui-main.c:793
-#: ../src/gui/gui-main.c:831
+#: ../src/gui/gui-main.c:887 ../src/gui/gui-main.c:926
+#: ../src/gui/gui-main.c:964 ../src/gui/gui-menu.c:537
 msgid "_Cancel"
-msgstr ""
+msgstr "_Cancel·la"
 
-#: ../src/gui/gui-main.c:756
-#, fuzzy
+#: ../src/gui/gui-main.c:888
 msgid "_Save As"
-msgstr "_Anomena i desa..."
+msgstr "_Anomena i desa"
 
-#: ../src/gui/gui-main.c:781
+#: ../src/gui/gui-main.c:913
 msgid "Open LaTeX document"
 msgstr "Obre un document LaTeX"
 
-#: ../src/gui/gui-main.c:784
+#: ../src/gui/gui-main.c:916
 msgid "Select an image to insert"
 msgstr "Seleccioneu una imatge per inserir"
 
-#: ../src/gui/gui-main.c:785
+#: ../src/gui/gui-main.c:917
 msgid "Select bibliography file"
 msgstr "Escull el fitxer de bibliografia"
 
-#: ../src/gui/gui-main.c:786
-#, fuzzy
+#: ../src/gui/gui-main.c:918
 msgid "Select project file"
-msgstr "Fitxers de projecte"
+msgstr "Seleccioneu un fitxer de projecte"
 
-#: ../src/gui/gui-main.c:794
-#, fuzzy
+#: ../src/gui/gui-main.c:919
+msgid "Open LaTeX main document"
+msgstr "Obre el document LaTeX principal"
+
+#: ../src/gui/gui-main.c:927
 msgid "_Open"
-msgstr "Obre"
+msgstr "_Obre"
 
-#: ../src/gui/gui-main.c:819
+#: ../src/gui/gui-main.c:952
 msgid "Save LaTeX document"
 msgstr "Desa "
 
-#: ../src/gui/gui-main.c:820
+#: ../src/gui/gui-main.c:953
 msgid "Save as LaTeX document"
 msgstr "Desa com a document LaTeX"
 
-#: ../src/gui/gui-main.c:821
+#: ../src/gui/gui-main.c:954
 msgid "Export to PDF"
 msgstr "Exporta a PDF"
 
-#: ../src/gui/gui-main.c:824
-#, fuzzy
+#: ../src/gui/gui-main.c:957
 msgid "Create project"
-msgstr "Crea un projecte nou"
+msgstr "Crea un projecte"
 
-#: ../src/gui/gui-main.c:832
-#, fuzzy
+#: ../src/gui/gui-main.c:965
 msgid "_Save"
-msgstr "Desa"
+msgstr "_Desa"
 
-#: ../src/gui/gui-main.c:856
-#, fuzzy, c-format
+#: ../src/gui/gui-main.c:994 ../src/gui/gui-main.c:996
+#: ../src/gui/gui-main.c:998
 msgid "Unsaved Document"
-msgstr "Document %d no desat"
+msgstr "Document no desat"
 
-#: ../src/gui/gui-main.c:877
+#: ../src/gui/gui-main.c:1017
 msgid "LaTeX files"
 msgstr "Fitxers LaTeX"
 
 #. Only \insertgraphics uses this section now. Make sure
 #. * the patterns & mimes are correct before assigning it
 #. * for other functions
-#: ../src/gui/gui-main.c:894
-#, fuzzy
+#: ../src/gui/gui-main.c:1034
 msgid "Supported Image files"
-msgstr "Fitxers d'imatge"
+msgstr "Fitxers d'imatge admesos"
 
-#: ../src/gui/gui-main.c:909
+#: ../src/gui/gui-main.c:1049
 msgid "Bibtex files"
 msgstr "Fitxers Bibtex"
 
-#: ../src/gui/gui-main.c:915
-msgid "Gummi project files"
-msgstr "Fitxers de projecte"
+#: ../src/gui/gui-main.c:1055
+msgid "Gummi2027 project files"
+msgstr "Fitxers de projecte del Gummi2027"
 
-#: ../src/gui/gui-menu.c:132
+#: ../src/gui/gui-main.c:1172
+#, c-format
+msgid "Highlighting changes since commit %s"
+msgstr "S'estan ressaltant els canvis des del commit %s"
+
+#: ../src/gui/gui-main.c:1177
+msgid "Git diff highlighting disabled."
+msgstr "S'ha desactivat el ressaltat de diferències Git."
+
+#: ../src/gui/gui-menu.c:152
 #, c-format
 msgid "Error loading recent file: %s"
 msgstr "S'ha produït un error mentre s'estava carregant el fitxer recent %s"
 
-#: ../src/gui/gui-menu.c:385
-#, fuzzy
+#: ../src/gui/gui-menu.c:409
 msgid "Successfully removed build files.."
-msgstr "S'ha produït un error metre s'executava Makeindex."
+msgstr "S'han suprimit correctament els fitxers de compilació.."
 
-#: ../src/gui/gui-menu.c:388
-#, fuzzy
+#: ../src/gui/gui-menu.c:412
 msgid "Error removing build files.."
-msgstr "S'ha produït un error metre s'executava Makeindex."
+msgstr "S'ha produït un error en suprimir els fitxers de compilació.."
 
-#: ../src/gui/gui-menu.c:395
+#: ../src/gui/gui-menu.c:428
+#, c-format
+msgid "Cache purged (%d item(s) removed)."
+msgstr "S'ha purgat la memòria cau (%d element(s) suprimit(s))."
+
+#: ../src/gui/gui-menu.c:433
+msgid "Cache is already empty."
+msgstr "La memòria cau ja és buida."
+
+#: ../src/gui/gui-menu.c:435
+msgid "Error purging cache.."
+msgstr "S'ha produït un error en purgar la memòria cau.."
+
+#: ../src/gui/gui-menu.c:442
 msgid "Running Makeindex.."
 msgstr "S'està executant Makeindex..."
 
-#: ../src/gui/gui-menu.c:398
+#: ../src/gui/gui-menu.c:445
 msgid "Error running Makeindex.."
 msgstr "S'ha produït un error metre s'executava Makeindex."
 
-#: ../src/gui/gui-menu.c:422
+#: ../src/gui/gui-menu.c:479
+#, c-format
+msgid "Highlight text added or changed since a Git commit (active: %s)."
+msgstr "Ressalta el text afegit o modificat des d'un commit Git (actiu: %s)."
+
+#: ../src/gui/gui-menu.c:489
+msgid ""
+"Current document is not in a Git repository; open to clear active highlight."
+msgstr ""
+"El document actual no és en un repositori Git; obriu per esborrar el "
+"ressaltat actiu."
+
+#: ../src/gui/gui-menu.c:492 ../src/gui/gui-menu.c:520
+msgid "Current directory is not part of a Git repository."
+msgstr "El directori actual no forma part d'un repositori Git."
+
+#: ../src/gui/gui-menu.c:527
+msgid "No Git commits found in repository."
+msgstr "No s'ha trobat cap commit Git al repositori."
+
+#: ../src/gui/gui-menu.c:533
+msgid "Select Git Revision"
+msgstr "Seleccioneu una revisió Git"
+
+#: ../src/gui/gui-menu.c:536
+msgid "_Clear Highlight"
+msgstr "_Esborra el ressaltat"
+
+#: ../src/gui/gui-menu.c:538
+msgid "_Highlight Changes"
+msgstr "_Ressalta els canvis"
+
+#: ../src/gui/gui-menu.c:553
+#, c-format
+msgid "Repository: %s  (active comparison: %s)"
+msgstr "Repositori: %s  (comparació activa: %s)"
+
+#: ../src/gui/gui-menu.c:557
+#, c-format
+msgid "Repository: %s  — choose a commit to highlight added or changed text:"
+msgstr ""
+"Repositori: %s  — escolliu un commit per ressaltar el text afegit o "
+"modificat:"
+
+#: ../src/gui/gui-menu.c:598
+msgid "Commit"
+msgstr "Commit"
+
+#: ../src/gui/gui-menu.c:603
+msgid "Date"
+msgstr "Data"
+
+#: ../src/gui/gui-menu.c:609
+msgid "Message"
+msgstr "Missatge"
+
+#: ../src/gui/gui-menu.c:679
 msgid "Words in text"
 msgstr "Paraules del text"
 
-#: ../src/gui/gui-menu.c:423
+#: ../src/gui/gui-menu.c:680
 msgid "Words in headers"
 msgstr "Paraules a capçaleres"
 
-#: ../src/gui/gui-menu.c:424
+#: ../src/gui/gui-menu.c:681
 msgid "Words in float captions"
 msgstr "Paraules a descripcions d'objectes flotants"
 
-#: ../src/gui/gui-menu.c:425
+#: ../src/gui/gui-menu.c:682
 msgid "Number of headers"
 msgstr "Nombre de capçaleres"
 
-#: ../src/gui/gui-menu.c:426
+#: ../src/gui/gui-menu.c:683
 msgid "Number of floats"
 msgstr "Nombre d'objectes flotants"
 
-#: ../src/gui/gui-menu.c:427
+#: ../src/gui/gui-menu.c:684
 msgid "Number of math inlines"
 msgstr "Nombre de fórmules en línia"
 
-#: ../src/gui/gui-menu.c:428
+#: ../src/gui/gui-menu.c:685
 msgid "Number of math displayed"
 msgstr "Nombre de fórmules a part"
 
-#: ../src/gui/gui-menu.c:559
-#, fuzzy
+#: ../src/gui/gui-menu.c:819
 msgid "This function requires an active document"
-msgstr ""
-"Cal desar el document actiu\n"
-"abans d'usar aquesta funció."
+msgstr "Aquesta funció requereix un document actiu"
 
-#: ../src/gui/gui-preview.c:914
+#: ../src/gui/gui-preview.c:627
+msgid "Error & rebuilding twice"
+msgstr "Error i recompilant (×2)"
+
+#: ../src/gui/gui-preview.c:628
+msgid "Rebuilding (twice)"
+msgstr "Recompilant (×2)"
+
+#: ../src/gui/gui-preview.c:631
+msgid "Error & rebuilding"
+msgstr "Error i recompilant"
+
+#: ../src/gui/gui-preview.c:632
+msgid "Rebuilding"
+msgstr "Recompilant"
+
+#: ../src/gui/gui-preview.c:635
+msgid "Error"
+msgstr "Error"
+
+#: ../src/gui/gui-preview.c:1342
 #, c-format
 msgid "of %d"
 msgstr "de %d"
@@ -1159,17 +1304,17 @@ msgstr "Teclegeu una drecera nova o la tecla de retrocés per esborrar-la"
 
 #: ../src/gui/gui-tabmanager.c:99
 msgid "_Yes"
-msgstr ""
+msgstr "_Sí"
 
 #: ../src/gui/gui-tabmanager.c:101
 msgid "_No"
-msgstr ""
+msgstr "_No"
 
-#: ../src/editor.c:602
+#: ../src/editor.c:649
 msgid "Top reached, search from bottom?"
 msgstr "S'ha arribat al començament, voleu tornar al final?"
 
-#: ../src/editor.c:609
+#: ../src/editor.c:656
 msgid "Bottom reached, search from top?"
 msgstr "S'ha arribat al final, voleu tornar al començament?"
 
@@ -1178,281 +1323,25 @@ msgstr "S'ha arribat al final, voleu tornar al començament?"
 msgid "Saving %s..."
 msgstr "Desant %s..."
 
-#: ../src/iofunctions.c:235
+#: ../src/iofunctions.c:237 ../src/iofunctions.c:242
 msgid "Can not convert text to UTF-8!\n"
 msgstr "No s'ha pogut convertir el text a UTF-8.\n"
 
-#: ../src/latex.c:267
-#, fuzzy, c-format
-msgid "Unable to export PDF file: %s\n"
+#: ../src/latex.c:1057
+msgid "Unable to export PDF file: no PDF available yet.\n"
 msgstr ""
-"No s'ha pogut exportar a PDF\n"
-"perquè el document té errors.\n"
+"No s'ha pogut exportar el fitxer PDF: encara no hi ha cap PDF disponible.\n"
 
-#: ../src/tabmanager.c:73
+#: ../src/latex.c:1059
+#, c-format
+msgid "Unable to export PDF file: %s\n"
+msgstr "No s'ha pogut exportar el fitxer PDF: %s\n"
+
+#: ../src/tabmanager.c:74
 #, c-format
 msgid "Unsaved Document %d"
 msgstr "Document %d no desat"
 
-#: ../src/utils.c:158 ../src/utils.c:263
+#: ../src/utils.c:182 ../src/utils.c:287
 msgid "Confirmation"
 msgstr "Confirmació"
-
-#, c-format
-#~ msgid ""
-#~ "%s\n"
-#~ "Please try again later."
-#~ msgstr ""
-#~ "%s\n"
-#~ "Intenteu-ho més tard."
-
-#~ msgid "Save early.. save often!"
-#~ msgstr "Deseu aviat i sovint"
-
-#, fuzzy
-#~ msgid "10"
-#~ msgstr "0"
-
-#, fuzzy
-#~ msgid "Bibliography compiled without errors"
-#~ msgstr "s'ha compilat la bibliografia sense errors"
-
-#, fuzzy
-#~ msgid "Error compiling bibliography file"
-#~ msgstr "s'ha produït un error mentre es compilava la bibliografia"
-
-#~ msgid "%s loaded"
-#~ msgstr "s'ha carregat %s"
-
-#~ msgid "None"
-#~ msgstr "Cap"
-
-#~ msgid "Check _Updates"
-#~ msgstr "Cerca _actualitzacions"
-
-#~ msgid "Text files"
-#~ msgstr "Fitxers de text"
-
-#~ msgid ""
-#~ "Currently installed:\n"
-#~ "%s\n"
-#~ "\n"
-#~ "Currently available:\n"
-#~ "%s"
-#~ msgstr ""
-#~ "Versió instal·lada:\n"
-#~ "%s\n"
-#~ "Versió disponible:\n"
-#~ "%s"
-
-#~ msgid "Update Check"
-#~ msgstr "Cerca actualitzacions"
-
-#~ msgid ""
-#~ "%s has encountered a serious error and will require a restart. Your "
-#~ "working data will be restored when you reload your document. Please "
-#~ "report bugs at: http://dev.midnightcoding.org"
-#~ msgstr ""
-#~ "Hi ha hagut un error greu a %s i caldrà reiniciar-lo. Les vostres dades "
-#~ "es recuperaran quan obriu el document. Informeu sobre l'error a: http://"
-#~ "dev.midnightcoding.org"
-
-#~ msgid "         "
-#~ msgstr "        "
-
-#~ msgid "Bold text"
-#~ msgstr "Text en negreta"
-
-#~ msgid "Center text"
-#~ msgstr "Text centrat"
-
-#~ msgid ""
-#~ "Error status for\n"
-#~ "active document"
-#~ msgstr ""
-#~ "Estat d'error del\n"
-#~ "document actiu"
-
-#~ msgid "Italic text"
-#~ msgstr "Text en cursiva"
-
-#~ msgid "Load a file"
-#~ msgstr "Carrega un fitxer"
-
-#~ msgid "Pause updating the preview pane."
-#~ msgstr "Deixa d'actualitzar la previsualització."
-
-#~ msgid "Save the current file"
-#~ msgstr "Desa el fitxer actual"
-
-#~ msgid "Underline text"
-#~ msgstr "Text subratllat"
-
-#, fuzzy
-#~ msgid "Include document"
-#~ msgstr "Crea un document nou"
-
-#, fuzzy
-#~ msgid "New document"
-#~ msgstr "Crea un document nou"
-
-#, fuzzy
-#~ msgid "Open file"
-#~ msgstr "Obre el fitxer..."
-
-#~ msgid ""
-#~ "Alignment of the\n"
-#~ "cell content."
-#~ msgstr ""
-#~ "Alineació del contingut\n"
-#~ "de la cel·la"
-
-#~ msgid ""
-#~ "Determines whether the\n"
-#~ "cells have line borders. "
-#~ msgstr "Quines cel·les tenen vora."
-
-#~ msgid "Error output"
-#~ msgstr "Errors"
-
-#, fuzzy
-#~ msgid ""
-#~ "PDF Preview could not initialize.\n"
-#~ "It appears your LaTeX document contains errors\n"
-#~ "Additional information is available on the \n"
-#~ "Error Output tab"
-#~ msgstr ""
-#~ "No s'ha pogut inicialitzar la previsualització.\n"
-#~ "\n"
-#~ "El vostre document LaTeX conté errors o bé\n"
-#~ "el programa «%s» no està instal·lat.\n"
-#~ "Es mostra informació addicional a la pestanya d'errors.\n"
-#~ "Corregiu la llista d'errors i cliqueu aquesta zona\n"
-#~ "per tornar a carregar la previsualització."
-
-#~ msgid "_Compile Bibliography"
-#~ msgstr "_Compila la bibliografia"
-
-#~ msgid "_Insert Bibliography"
-#~ msgstr "_Insereix una bibliografia"
-
-#, fuzzy
-#~ msgid "Customize"
-#~ msgstr "Compila"
-
-#~ msgid "pdflatex"
-#~ msgstr "pdflatex"
-
-#~ msgid "xelatex"
-#~ msgstr "xelatex"
-
-#~ msgid "Autosaving file %s"
-#~ msgstr "S'està desant el fitxer %s automàticament"
-
-#, fuzzy
-#~ msgid "The active tab is not a valid LaTeX document"
-#~ msgstr "Crea un document nou"
-
-#~ msgid "_Tools"
-#~ msgstr "Ei_nes"
-
-#~ msgid "_Autocheck Spelling"
-#~ msgstr "Comprova l'ortografia _automàticament"
-
-#~ msgid "_Document Statistics"
-#~ msgstr "Estadístiques del _document"
-
-#~ msgid ""
-#~ "\n"
-#~ "Gummi has encountered a serious error and requires a restart, you can "
-#~ "find your file in the %s directory\n"
-#~ msgstr ""
-#~ "\n"
-#~ "El Gummi s'ha de reiniciar per culpa d'un error greu; trobareu el fitxer "
-#~ "al directori %s\n"
-
-#~ msgid ""
-#~ "Search document for\n"
-#~ "bibliography databases"
-#~ msgstr ""
-#~ "Cerca bases de dades\n"
-#~ "bibliogràfiques al document"
-
-#~ msgid "Changes will become active on next start"
-#~ msgstr "S'aplicaran els canvis la propera sessió"
-
-#~ msgid "PDF Compiling:"
-#~ msgstr "Compilació a PDF"
-
-#, fuzzy
-#~ msgid "Words in text: ([0-9]*)"
-#~ msgstr "Paraules del text"
-
-#, fuzzy
-#~ msgid "Words in headers: ([0-9]*)"
-#~ msgstr "Paraules a capçaleres"
-
-#, fuzzy
-#~ msgid "Words in float captions: ([0-9]*)"
-#~ msgstr "Paraules a descripcions d'objectes flotants"
-
-#, fuzzy
-#~ msgid "Number of headers: ([0-9]*)"
-#~ msgstr "Nombre de capçaleres"
-
-#, fuzzy
-#~ msgid "Number of floats: ([0-9]*)"
-#~ msgstr "Nombre d'objectes flotants"
-
-#, fuzzy
-#~ msgid "Number of math inlines: ([0-9]*)"
-#~ msgstr "Nombre de fórmules en línia"
-
-#, fuzzy
-#~ msgid "Number of math displayed: ([0-9]*)"
-#~ msgstr "Nombre de fórmules a part"
-
-#~ msgid "Save File..."
-#~ msgstr "Desa el fitxer..."
-
-#~ msgid ".."
-#~ msgstr ".."
-
-#~ msgid "Article"
-#~ msgstr "Article"
-
-#~ msgid "Book"
-#~ msgstr "Llibre"
-
-#~ msgid "Letter"
-#~ msgstr "Carta"
-
-#~ msgid "Report"
-#~ msgstr "Informe"
-
-# # Gummi Translation for ca_ES
-# # Copyright (C) Marc Vinyals 2010
-# # This file is distributed under the same license as the Gummi package.
-# # Marc Vinyals <marcvinyals@velodius.com>, 2010.
-# Add your name to msgstr to have it included in the credits:
-#~ msgid "translator"
-#~ msgstr "Marc Vinyals"
-
-#~ msgid "Save?"
-#~ msgstr "Desa?"
-
-#~ msgid "Currently installed:\n"
-#~ msgstr "Versió instal·lada:\n"
-
-#~ msgid ""
-#~ "The server could not be contacted.\n"
-#~ "\n"
-#~ msgstr ""
-#~ "No s'ha pogut contactar amb el servidor.\n"
-#~ "\n"
-
-#~ msgid "internet connection."
-#~ msgstr "connexió a Internet activa."
-
-#~ msgid "Error"
-#~ msgstr "Error"
