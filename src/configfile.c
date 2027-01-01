@@ -62,6 +62,7 @@ const gchar default_config[] =
 "spaces_instof_tabs = false\n"
 "autoindentation = true\n"
 "style_scheme = classic\n"
+"git_diff_color = #cc0000\n"
 "spelling = false\n"
 "spelling_lang = None\n"
 "\n"

@@ -156,6 +156,10 @@ void tabmanager_create_tab (OpenAct act, const gchar* filename, gchar* opt) {
     if (!gummi->tabmanager->loading_batch) {
         previewgui_reset (gui->previewgui);
     }
+
+    if (gui != NULL && gui->git_diff_rev != NULL) {
+        editor_apply_gitdiff (editor, gui->git_diff_repo, gui->git_diff_rev);
+    }
 }
 
 void tabmanager_set_content (OpenAct act, const gchar* filename, gchar* opt) {
@@ -186,9 +190,16 @@ void tabmanager_update_tab (const gchar* filename) {
     gui_set_filename_display (g_active_tab, TRUE, TRUE);
 
     editor_fileinfo_update (g_active_tab->editor, filename);
+    editor_invalidate_gitdiff_cache (g_active_tab->editor);
 
     // Add full filepath to recent list
     add_to_recent_list (g_active_tab->editor->filename);
+
+    if (gui != NULL && gui->git_diff_rev != NULL) {
+        editor_apply_gitdiff (g_active_tab->editor,
+                              gui->git_diff_repo,
+                              gui->git_diff_rev);
+    }
 
     slog (L_INFO, "Environment updated for %s\n",
             g_active_tab->editor->filename);

@@ -43,6 +43,7 @@
 #include "configfile.h"
 #include "constants.h"
 #include "environment.h"
+#include "gitdiff.h"
 #include "utils.h"
 
 static void on_inserted_text(GtkTextBuffer *textbuffer,GtkTextIter *location,
@@ -80,7 +81,12 @@ GuEditor* editor_new (GuMotion* mc) {
     ec->stylemanager = gtk_source_style_scheme_manager_get_default ();
     ec->errortag = gtk_text_tag_new ("error");
     ec->searchtag = gtk_text_tag_new ("search");
+    ec->gitdifftag = gtk_text_tag_new ("gitdiff");
     ec->editortags = gtk_text_buffer_get_tag_table (ec_buffer);
+    gtk_text_tag_table_add (ec->editortags, ec->gitdifftag);
+    gtk_text_tag_set_priority (ec->gitdifftag,
+                               gtk_text_tag_table_get_size (ec->editortags) - 1);
+    editor_set_gitdiff_color (ec, config_get_string ("Editor", "git_diff_color"));
     ec->replace_activated = FALSE;
     ec->term = NULL;
 
@@ -136,6 +142,7 @@ void editor_destroy (GuEditor* ec) {
     }
 
     editor_fileinfo_cleanup (ec);
+    editor_invalidate_gitdiff_cache (ec);
     g_free (ec->rootfile);
     ec->rootfile = NULL;
     g_free(ec);
@@ -786,6 +793,186 @@ void editor_set_style_scheme_by_id (GuEditor* ec, const gchar* id) {
 
     set_style_fg_bg(G_OBJECT (ec->searchtag), scheme, "search-match", "yellow");
     set_style_fg_bg(G_OBJECT (ec->errortag), scheme,"def:error",  "red");
+    if (ec->gitdifftag != NULL &&
+        gtk_text_tag_table_lookup (ec->editortags, "gitdiff") != NULL) {
+        gtk_text_tag_set_priority (ec->gitdifftag,
+                                   gtk_text_tag_table_get_size (ec->editortags) - 1);
+    }
+}
+
+void editor_set_gitdiff_color (GuEditor* ec, const gchar* color_str) {
+    if (ec == NULL || ec->gitdifftag == NULL) {
+        return;
+    }
+    GdkRGBA rgba;
+    if (color_str == NULL || !gdk_rgba_parse (&rgba, color_str)) {
+        gdk_rgba_parse (&rgba, "#cc0000");
+    }
+    g_object_set (G_OBJECT (ec->gitdifftag),
+                  "foreground-rgba", &rgba,
+                  NULL);
+}
+
+void editor_invalidate_gitdiff_cache (GuEditor* ec) {
+    if (ec == NULL) {
+        return;
+    }
+    g_free (ec->git_cache_repo);
+    g_free (ec->git_cache_rev);
+    g_free (ec->git_cache_path);
+    g_free (ec->git_cache_base);
+    ec->git_cache_repo = NULL;
+    ec->git_cache_rev = NULL;
+    ec->git_cache_path = NULL;
+    ec->git_cache_base = NULL;
+    ec->git_cache_base_len = 0;
+    ec->git_cache_valid = FALSE;
+    ec->git_cache_missing = FALSE;
+    ec->git_cache_outside = FALSE;
+}
+
+static void editor_remove_gitdiff_tag (GuEditor* ec) {
+    if (ec == NULL || ec->buffer == NULL || ec->gitdifftag == NULL) {
+        return;
+    }
+    if (gtk_text_tag_table_lookup (ec->editortags, "gitdiff") == NULL) {
+        return;
+    }
+    GtkTextIter start, end;
+    gtk_text_buffer_get_bounds (ec_buffer, &start, &end);
+    gtk_text_buffer_remove_tag (ec_buffer, ec->gitdifftag, &start, &end);
+}
+
+void editor_clear_gitdiff (GuEditor* ec) {
+    if (ec == NULL) {
+        return;
+    }
+    editor_remove_gitdiff_tag (ec);
+    editor_invalidate_gitdiff_cache (ec);
+}
+
+void editor_apply_gitdiff (GuEditor* ec, const gchar* repo_root,
+                           const gchar* revision) {
+    if (ec == NULL || ec->buffer == NULL || ec->gitdifftag == NULL) {
+        return;
+    }
+    if (repo_root == NULL || revision == NULL || repo_root[0] == '\0' ||
+        revision[0] == '\0') {
+        editor_clear_gitdiff (ec);
+        return;
+    }
+    if (ec->filename == NULL || ec->filename[0] == '\0') {
+        editor_remove_gitdiff_tag (ec);
+        editor_invalidate_gitdiff_cache (ec);
+        return;
+    }
+
+    gchar* canon_repo = utils_canonical_path (repo_root);
+    gchar* canon_file = utils_canonical_path (ec->filename);
+    if (canon_repo == NULL || canon_file == NULL) {
+        g_free (canon_repo);
+        g_free (canon_file);
+        editor_remove_gitdiff_tag (ec);
+        return;
+    }
+
+    if (!ec->git_cache_valid ||
+        g_strcmp0 (ec->git_cache_repo, canon_repo) != 0 ||
+        g_strcmp0 (ec->git_cache_rev, revision) != 0 ||
+        g_strcmp0 (ec->git_cache_path, canon_file) != 0) {
+        editor_invalidate_gitdiff_cache (ec);
+
+        gchar* base_text = NULL;
+        gsize base_len = 0;
+        GuGitFileStatus st = gitdiff_get_file_at_revision (canon_repo,
+                                                           revision,
+                                                           canon_file,
+                                                           &base_text,
+                                                           &base_len);
+        if (st == GIT_FILE_ERROR) {
+            g_free (base_text);
+            g_free (canon_repo);
+            g_free (canon_file);
+            editor_remove_gitdiff_tag (ec);
+            return;
+        }
+        ec->git_cache_repo = canon_repo;
+        ec->git_cache_rev = g_strdup (revision);
+        ec->git_cache_path = canon_file;
+        ec->git_cache_base = base_text;
+        ec->git_cache_base_len = base_len;
+        ec->git_cache_missing = (st == GIT_FILE_MISSING);
+        ec->git_cache_outside = (st == GIT_FILE_OUTSIDE_REPO);
+        ec->git_cache_valid = TRUE;
+    } else {
+        g_free (canon_repo);
+        g_free (canon_file);
+    }
+
+    if (gtk_text_tag_table_lookup (ec->editortags, "gitdiff") == NULL) {
+        gtk_text_tag_table_add (ec->editortags, ec->gitdifftag);
+    }
+    gtk_text_tag_set_priority (ec->gitdifftag,
+                               gtk_text_tag_table_get_size (ec->editortags) - 1);
+
+    editor_remove_gitdiff_tag (ec);
+
+    if (ec->git_cache_outside) {
+        return;
+    }
+
+    GtkTextIter buf_start, buf_end;
+    gtk_text_buffer_get_bounds (ec_buffer, &buf_start, &buf_end);
+
+    if (ec->git_cache_missing) {
+        gtk_text_buffer_apply_tag (ec_buffer, ec->gitdifftag, &buf_start, &buf_end);
+        return;
+    }
+
+    gchar* new_text = editor_grab_buffer (ec);
+    if (new_text == NULL) {
+        return;
+    }
+    gsize new_len = strlen (new_text);
+
+    GArray* ranges = gitdiff_compute_changed_ranges (ec->git_cache_base,
+                                                     ec->git_cache_base_len,
+                                                     new_text,
+                                                     new_len);
+
+    gsize byte_pos = 0;
+    gint char_pos = 0;
+    for (guint i = 0; i < ranges->len; ++i) {
+        GuGitDiffRange r = g_array_index (ranges, GuGitDiffRange, i);
+        if (r.start_byte >= new_len) {
+            break;
+        }
+        gsize end_b = MIN (r.end_byte, new_len);
+        if (end_b <= r.start_byte) {
+            continue;
+        }
+        while (byte_pos < r.start_byte) {
+            const gchar* next = g_utf8_next_char (new_text + byte_pos);
+            byte_pos = (gsize)(next - new_text);
+            char_pos++;
+        }
+        gint start_c = char_pos;
+        while (byte_pos < end_b) {
+            const gchar* next = g_utf8_next_char (new_text + byte_pos);
+            byte_pos = (gsize)(next - new_text);
+            char_pos++;
+        }
+        gint end_c = char_pos;
+        if (end_c > start_c) {
+            GtkTextIter s_it, e_it;
+            gtk_text_buffer_get_iter_at_offset (ec_buffer, &s_it, start_c);
+            gtk_text_buffer_get_iter_at_offset (ec_buffer, &e_it, end_c);
+            gtk_text_buffer_apply_tag (ec_buffer, ec->gitdifftag, &s_it, &e_it);
+        }
+    }
+
+    g_array_unref (ranges);
+    g_free (new_text);
 }
 
 static inline gdouble gdk_rgba_luminance (GdkRGBA c) {

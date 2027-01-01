@@ -58,6 +58,7 @@ struct _GuPrefsGui {
     GtkTextView* default_text;
     GtkTextBuffer* default_buffer;
     GtkFontButton* editor_font;
+    GtkColorButton* git_diff_color_button;
     GtkComboBox* compile_scheme;
     GtkSpinButton* compile_timer;
     GtkSpinButton* spin_cache_size;
@@ -94,6 +95,7 @@ void on_configure_snippets_clicked (GtkWidget* widget, void* user);
 void on_autosave_value_changed (GtkWidget* widget, void* user);
 void on_compile_value_changed (GtkWidget* widget, void* user);
 void on_editor_font_change (GtkWidget* widget, void* user);
+void on_git_diff_color_set (GtkWidget* widget, void* user);
 void on_combo_typesetter_changed (GtkWidget* widget, void* user);
 void on_combo_language_changed (GtkComboBoxText* widget, void* user);
 void on_combo_compilescheme_changed (GtkWidget* widget, void* user);

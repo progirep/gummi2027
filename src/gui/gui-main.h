@@ -97,6 +97,11 @@ struct _GummiGui {
 
     guint statusid;
     gchar* recent_list[5];
+
+    gchar* git_diff_repo;
+    gchar* git_diff_rev;
+    gchar* git_diff_rev_short;
+    guint git_diff_timer_id;
 };
 
 typedef enum _GuFilterType {
@@ -166,6 +171,12 @@ void statusbar_set_message (const gchar* message);
 gboolean statusbar_del_message (void* user);
 
 void typesetter_setup (void);
+
+void gui_set_git_diff_revision (const gchar* repo_root,
+                                const gchar* rev_sha,
+                                const gchar* short_sha);
+void gui_refresh_git_diff_all (void);
+void gui_schedule_git_diff_update (void);
 
 void check_preview_timer (void);
 

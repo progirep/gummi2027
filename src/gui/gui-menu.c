@@ -34,6 +34,7 @@
 #include "editor.h"
 #include "environment.h"
 #include "external.h"
+#include "gitdiff.h"
 #include "project.h"
 
 #include "gui-main.h"
@@ -59,6 +60,8 @@ GuMenuGui* menugui_init (GtkBuilder* builder) {
                         gtk_builder_get_object (builder, "menu_projclose"));
     m->menu_cut = GTK_MENU_ITEM(gtk_builder_get_object (builder, "menu_cut"));
     m->menu_copy = GTK_MENU_ITEM(gtk_builder_get_object (builder, "menu_copy"));
+    m->menu_gitdiff = GTK_MENU_ITEM(
+                        gtk_builder_get_object (builder, "menu_gitdiff"));
 
     /* TODO: There has to be a better way than this.. (bug 246)
     GtkSettings *settings = gtk_settings_get_default();
@@ -447,6 +450,214 @@ void on_menu_runmakeindex_activate (GtkWidget *widget, void *user) {
 G_MODULE_EXPORT
 void on_menu_runbibtex_activate (GtkWidget *widget, void *user) {
     on_button_biblio_compile_clicked (widget, user);
+}
+
+static gchar* get_active_document_dir (void) {
+    if (g_active_editor != NULL && g_active_editor->filename != NULL) {
+        return g_path_get_dirname (g_active_editor->filename);
+    }
+    return g_get_current_dir ();
+}
+
+G_MODULE_EXPORT
+void on_menu_document_activate (GtkWidget *widget, void *user) {
+    (void)widget;
+    (void)user;
+    if (gui == NULL || gui->menugui == NULL || gui->menugui->menu_gitdiff == NULL) {
+        return;
+    }
+
+    gchar* dir = get_active_document_dir ();
+    gchar* repo = gitdiff_get_repo_root (dir);
+    g_free (dir);
+
+    gboolean enabled = (repo != NULL || gui->git_diff_rev != NULL);
+    gtk_widget_set_sensitive (GTK_WIDGET (gui->menugui->menu_gitdiff), enabled);
+    if (repo != NULL) {
+        if (gui->git_diff_rev_short != NULL) {
+            gchar* tip = g_strdup_printf (
+                _("Highlight text added or changed since a Git commit (active: %s)."),
+                gui->git_diff_rev_short);
+            gtk_widget_set_tooltip_text (GTK_WIDGET (gui->menugui->menu_gitdiff), tip);
+            g_free (tip);
+        } else {
+            gtk_widget_set_tooltip_text (GTK_WIDGET (gui->menugui->menu_gitdiff),
+                _("Highlight text added or changed since a selected Git commit."));
+        }
+    } else if (gui->git_diff_rev != NULL) {
+        gtk_widget_set_tooltip_text (GTK_WIDGET (gui->menugui->menu_gitdiff),
+            _("Current document is not in a Git repository; open to clear active highlight."));
+    } else {
+        gtk_widget_set_tooltip_text (GTK_WIDGET (gui->menugui->menu_gitdiff),
+            _("Current directory is not part of a Git repository."));
+    }
+    g_free (repo);
+}
+
+static void on_gitdiff_row_activated (GtkTreeView* tree_view,
+                                      GtkTreePath* path,
+                                      GtkTreeViewColumn* column,
+                                      gpointer user_data) {
+    (void)tree_view;
+    (void)path;
+    (void)column;
+    gtk_dialog_response (GTK_DIALOG (user_data), GTK_RESPONSE_OK);
+}
+
+G_MODULE_EXPORT
+void on_menu_gitdiff_activate (GtkWidget *widget, void *user) {
+    (void)widget;
+    (void)user;
+
+    gchar* dir = get_active_document_dir ();
+    gchar* repo_root = gitdiff_get_repo_root (dir);
+    g_free (dir);
+
+    if (repo_root == NULL) {
+        if (gui->git_diff_rev != NULL) {
+            gui_set_git_diff_revision (NULL, NULL, NULL);
+        } else {
+            statusbar_set_message (_("Current directory is not part of a Git repository."));
+        }
+        return;
+    }
+
+    GList* revisions = gitdiff_list_revisions (repo_root, 200);
+    if (revisions == NULL) {
+        statusbar_set_message (_("No Git commits found in repository."));
+        g_free (repo_root);
+        return;
+    }
+
+    GtkWidget* dialog = gtk_dialog_new_with_buttons (
+        _("Select Git Revision"),
+        gui->mainwindow,
+        GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
+        _("_Clear Highlight"), GTK_RESPONSE_REJECT,
+        _("_Cancel"), GTK_RESPONSE_CANCEL,
+        _("_Highlight Changes"), GTK_RESPONSE_OK,
+        NULL);
+    gtk_window_set_default_size (GTK_WINDOW (dialog), 740, 420);
+    gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
+    gtk_dialog_set_response_sensitive (GTK_DIALOG (dialog),
+                                       GTK_RESPONSE_REJECT,
+                                       gui->git_diff_rev != NULL);
+
+    GtkWidget* content = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
+    gtk_container_set_border_width (GTK_CONTAINER (content), 10);
+    gtk_box_set_spacing (GTK_BOX (content), 8);
+
+    gchar* info_text = NULL;
+    if (gui->git_diff_rev_short != NULL) {
+        info_text = g_strdup_printf (
+            _("Repository: %s  (active comparison: %s)"),
+            repo_root, gui->git_diff_rev_short);
+    } else {
+        info_text = g_strdup_printf (
+            _("Repository: %s  — choose a commit to highlight added or changed text:"),
+            repo_root);
+    }
+    GtkWidget* info_label = gtk_label_new (info_text);
+    gtk_label_set_xalign (GTK_LABEL (info_label), 0.0);
+    gtk_label_set_ellipsize (GTK_LABEL (info_label), PANGO_ELLIPSIZE_MIDDLE);
+    gtk_box_pack_start (GTK_BOX (content), info_label, FALSE, FALSE, 0);
+    g_free (info_text);
+
+    GtkListStore* store = gtk_list_store_new (4,
+                                              G_TYPE_STRING,  /* full SHA */
+                                              G_TYPE_STRING,  /* short SHA */
+                                              G_TYPE_STRING,  /* date */
+                                              G_TYPE_STRING); /* subject */
+    GtkTreeIter iter;
+    GtkTreePath* select_path = NULL;
+    gint row_idx = 0;
+    for (GList* it = revisions; it != NULL; it = it->next, ++row_idx) {
+        GuGitRevision* rev = (GuGitRevision*)it->data;
+        gtk_list_store_append (store, &iter);
+        gtk_list_store_set (store, &iter,
+                            0, rev->full_sha,
+                            1, rev->short_sha,
+                            2, rev->date,
+                            3, rev->subject,
+                            -1);
+        if (gui->git_diff_rev != NULL &&
+            g_strcmp0 (gui->git_diff_rev, rev->full_sha) == 0) {
+            select_path = gtk_tree_path_new_from_indices (row_idx, -1);
+        }
+    }
+    g_list_free_full (revisions, (GDestroyNotify)gitdiff_revision_free);
+
+    GtkWidget* tree = gtk_tree_view_new_with_model (GTK_TREE_MODEL (store));
+    g_object_unref (store);
+    gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (tree), TRUE);
+    gtk_tree_view_set_search_column (GTK_TREE_VIEW (tree), 3);
+
+    GtkCellRenderer* mono_renderer = gtk_cell_renderer_text_new ();
+    g_object_set (mono_renderer, "family", "Monospace", NULL);
+    GtkTreeViewColumn* col_sha = gtk_tree_view_column_new_with_attributes (
+        _("Commit"), mono_renderer, "text", 1, NULL);
+    gtk_tree_view_append_column (GTK_TREE_VIEW (tree), col_sha);
+
+    GtkCellRenderer* date_renderer = gtk_cell_renderer_text_new ();
+    GtkTreeViewColumn* col_date = gtk_tree_view_column_new_with_attributes (
+        _("Date"), date_renderer, "text", 2, NULL);
+    gtk_tree_view_append_column (GTK_TREE_VIEW (tree), col_date);
+
+    GtkCellRenderer* msg_renderer = gtk_cell_renderer_text_new ();
+    g_object_set (msg_renderer, "ellipsize", PANGO_ELLIPSIZE_END, NULL);
+    GtkTreeViewColumn* col_msg = gtk_tree_view_column_new_with_attributes (
+        _("Message"), msg_renderer, "text", 3, NULL);
+    gtk_tree_view_column_set_expand (col_msg, TRUE);
+    gtk_tree_view_append_column (GTK_TREE_VIEW (tree), col_msg);
+
+    GtkTreeSelection* sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree));
+    gtk_tree_selection_set_mode (sel, GTK_SELECTION_SINGLE);
+
+    if (select_path == NULL) {
+        select_path = gtk_tree_path_new_from_indices (0, -1);
+    }
+    gtk_tree_selection_select_path (sel, select_path);
+    gtk_tree_view_scroll_to_cell (GTK_TREE_VIEW (tree), select_path, NULL,
+                                  TRUE, 0.2, 0.0);
+    gtk_tree_path_free (select_path);
+
+    g_signal_connect (tree, "row-activated",
+                      G_CALLBACK (on_gitdiff_row_activated), dialog);
+
+    GtkWidget* scrolled = gtk_scrolled_window_new (NULL, NULL);
+    gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolled),
+                                         GTK_SHADOW_ETCHED_IN);
+    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled),
+                                    GTK_POLICY_AUTOMATIC,
+                                    GTK_POLICY_AUTOMATIC);
+    gtk_container_add (GTK_CONTAINER (scrolled), tree);
+    gtk_box_pack_start (GTK_BOX (content), scrolled, TRUE, TRUE, 0);
+
+    gtk_widget_show_all (dialog);
+    gint resp = gtk_dialog_run (GTK_DIALOG (dialog));
+
+    if (resp == GTK_RESPONSE_OK) {
+        GtkTreeModel* model = NULL;
+        GtkTreeIter chosen;
+        if (gtk_tree_selection_get_selected (sel, &model, &chosen)) {
+            gchar* full_sha = NULL;
+            gchar* short_sha = NULL;
+            gtk_tree_model_get (model, &chosen,
+                                0, &full_sha,
+                                1, &short_sha,
+                                -1);
+            if (full_sha != NULL) {
+                gui_set_git_diff_revision (repo_root, full_sha, short_sha);
+            }
+            g_free (full_sha);
+            g_free (short_sha);
+        }
+    } else if (resp == GTK_RESPONSE_REJECT) {
+        gui_set_git_diff_revision (NULL, NULL, NULL);
+    }
+
+    gtk_widget_destroy (dialog);
+    g_free (repo_root);
 }
 
 G_MODULE_EXPORT

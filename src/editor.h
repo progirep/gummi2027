@@ -62,7 +62,18 @@ struct _GuEditor {
     GtkSourceStyleSchemeManager* stylemanager;
     GtkTextTag* errortag;
     GtkTextTag* searchtag;
+    GtkTextTag* gitdifftag;
     GtkTextTagTable* editortags;
+
+    /* Git diff cache */
+    gchar* git_cache_repo;
+    gchar* git_cache_rev;
+    gchar* git_cache_path;
+    gchar* git_cache_base;
+    gsize git_cache_base_len;
+    gboolean git_cache_valid;
+    gboolean git_cache_missing;
+    gboolean git_cache_outside;
     gboolean replace_activated;
     gchar* term;
     GtkCssProvider* css;
@@ -90,6 +101,11 @@ void editor_insert_package (GuEditor* ec, const gchar* package, const gchar* opt
 void editor_insert_bib (GuEditor* ec, const gchar* package);
 void editor_set_selection_textstyle (GuEditor* ec, const gchar* type);
 void editor_apply_errortags (GuEditor* ec, gint* lines);
+void editor_set_gitdiff_color (GuEditor* ec, const gchar* color_str);
+void editor_clear_gitdiff (GuEditor* ec);
+void editor_invalidate_gitdiff_cache (GuEditor* ec);
+void editor_apply_gitdiff (GuEditor* ec, const gchar* repo_root,
+                           const gchar* revision);
 void editor_jumpto_search_result (GuEditor* ec, gint direction);
 void editor_start_search (GuEditor* ec, const gchar* term, gboolean backwards,
         gboolean wholeword, gboolean matchcase);

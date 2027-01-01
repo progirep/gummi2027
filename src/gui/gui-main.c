@@ -293,6 +293,17 @@ void on_tab_notebook_switch_page (GtkNotebook *notebook, GtkWidget *nbpage, int 
     /* update the title of the mainwindow */
     gui_set_filename_display (g_active_tab, TRUE, FALSE);
 
+    if (gui != NULL && gui->git_diff_timer_id != 0) {
+        g_source_remove (gui->git_diff_timer_id);
+        gui->git_diff_timer_id = 0;
+        if (prev_tab != NULL && prev_tab->editor != NULL &&
+            gui->git_diff_rev != NULL) {
+            editor_apply_gitdiff (prev_tab->editor,
+                                  gui->git_diff_repo,
+                                  gui->git_diff_rev);
+        }
+    }
+
     if (gummi->tabmanager->loading_batch) {
         return;
     }
@@ -585,7 +596,8 @@ void gui_set_hastabs_sensitive (gboolean enable) {
 
 G_MODULE_EXPORT
 void on_menu_bibupdate_activate (GtkWidget *widget, void * user) {
-    biblio_compile_bibliography (gummi->biblio, g_active_editor);
+    GuEditor* target = tabmanager_get_compile_editor (g_active_editor);
+    biblio_compile_bibliography (gummi->biblio, target ? target : g_active_editor);
 }
 
 G_MODULE_EXPORT
@@ -709,7 +721,8 @@ void on_button_biblio_compile_clicked (GtkWidget* widget, void* user) {
     gtk_widget_set_sensitive (widget, FALSE);
     g_timeout_add (10, on_bibprogressbar_update, widget);
 
-    if (biblio_compile_bibliography (gummi->biblio, g_active_editor)) {
+    GuEditor* target = tabmanager_get_compile_editor (g_active_editor);
+    if (biblio_compile_bibliography (gummi->biblio, target ? target : g_active_editor)) {
         statusbar_set_message (_("Compiling bibliography file.."));
         // NOTE gtk3s bar doesn't place text inside the widget anymore :/
         //gtk_progress_bar_set_text (gummi->biblio->progressbar,
@@ -1116,6 +1129,79 @@ gboolean statusbar_del_message (void* user) {
     return FALSE;
 }
 
+static void apply_gitdiff_cb (gpointer data, gpointer user_data) {
+    GuEditor* ec = GU_EDITOR (data);
+    if (ec == NULL) {
+        return;
+    }
+    if (gui != NULL && gui->git_diff_rev != NULL) {
+        editor_apply_gitdiff (ec, gui->git_diff_repo, gui->git_diff_rev);
+    } else {
+        editor_clear_gitdiff (ec);
+    }
+}
+
+void gui_refresh_git_diff_all (void) {
+    if (gummi == NULL || gummi->tabmanager == NULL) {
+        return;
+    }
+    tabmanager_foreach_editor (apply_gitdiff_cb, NULL);
+}
+
+void gui_set_git_diff_revision (const gchar* repo_root,
+                                const gchar* rev_sha,
+                                const gchar* short_sha) {
+    if (gui == NULL) {
+        return;
+    }
+    if (gui->git_diff_timer_id != 0) {
+        g_source_remove (gui->git_diff_timer_id);
+        gui->git_diff_timer_id = 0;
+    }
+
+    g_free (gui->git_diff_repo);
+    g_free (gui->git_diff_rev);
+    g_free (gui->git_diff_rev_short);
+    gui->git_diff_repo = g_strdup (repo_root);
+    gui->git_diff_rev = g_strdup (rev_sha);
+    gui->git_diff_rev_short = g_strdup (short_sha);
+
+    gui_refresh_git_diff_all ();
+
+    if (rev_sha != NULL) {
+        gchar* msg = g_strdup_printf (_("Highlighting changes since commit %s"),
+                                      short_sha ? short_sha : rev_sha);
+        statusbar_set_message (msg);
+        g_free (msg);
+    } else {
+        statusbar_set_message (_("Git diff highlighting disabled."));
+    }
+}
+
+static gboolean git_diff_update_timeout (gpointer user_data) {
+    (void)user_data;
+    if (gui == NULL) {
+        return G_SOURCE_REMOVE;
+    }
+    gui->git_diff_timer_id = 0;
+    if (gui->git_diff_rev != NULL && g_active_editor != NULL) {
+        editor_apply_gitdiff (g_active_editor,
+                              gui->git_diff_repo,
+                              gui->git_diff_rev);
+    }
+    return G_SOURCE_REMOVE;
+}
+
+void gui_schedule_git_diff_update (void) {
+    if (gui == NULL || gui->git_diff_rev == NULL) {
+        return;
+    }
+    if (gui->git_diff_timer_id != 0) {
+        g_source_remove (gui->git_diff_timer_id);
+    }
+    gui->git_diff_timer_id = g_timeout_add (300, git_diff_update_timeout, NULL);
+}
+
 /**
  * @brief "changed" signal callback for editor->buffer
  * Automatically check whether to start timer if buffer changed.
@@ -1133,6 +1219,7 @@ void check_preview_timer (void) {
         previewgui_update_status_label (gui->previewgui);
     }
 
+    gui_schedule_git_diff_update ();
     gui_set_filename_display (g_active_tab, TRUE, TRUE);
 
     motion_start_timer (gummi->motion);

@@ -30,6 +30,7 @@ gummi_SOURCES = biblio.c  biblio.h \
 		importer.c importer.h \
 		iofunctions.c iofunctions.h \
 		external.c external.h \
+		gitdiff.c gitdiff.h \
 		project.c project.h \
 		latex.c latex.h \
 		motion.c motion.h \

@@ -103,6 +103,12 @@
     <property name="stock">gtk-delete</property>
     <property name="icon_size">1</property>
   </object>
+  <object class="GtkImage" id="image_git_diff">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="stock">gtk-find-and-replace</property>
+    <property name="icon_size">1</property>
+  </object>
   <object class="GtkImage" id="image21">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
@@ -1243,6 +1249,7 @@ Requires that the document is compiled with the SyncTeX typesetting option.</pro
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">_Document</property>
                 <property name="use-underline">True</property>
+                <signal name="activate" handler="on_menu_document_activate" swapped="no"/>
                 <child type="submenu">
                   <object class="GtkMenu" id="menu5">
                     <property name="visible">True</property>
@@ -1337,6 +1344,19 @@ and update preview.</property>
                         <property name="image">image6</property>
                         <property name="use-stock">False</property>
                         <signal name="activate" handler="on_menu_docstat_activate" swapped="no"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkImageMenuItem" id="menu_gitdiff">
+                        <property name="label" translatable="yes">Highlight Changes vs. _Git Revision...</property>
+                        <property name="visible">True</property>
+                        <property name="sensitive">False</property>
+                        <property name="can-focus">False</property>
+                        <property name="tooltip-text" translatable="yes">Highlight text added or changed since a selected Git commit.</property>
+                        <property name="use-underline">True</property>
+                        <property name="image">image_git_diff</property>
+                        <property name="use-stock">False</property>
+                        <signal name="activate" handler="on_menu_gitdiff_activate" swapped="no"/>
                       </object>
                     </child>
                     <child>

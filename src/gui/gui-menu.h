@@ -44,9 +44,12 @@ struct _GuMenuGui {
     GtkMenuItem* menu_projclose;
     GtkMenuItem* menu_cut;
     GtkMenuItem* menu_copy;
+    GtkMenuItem* menu_gitdiff;
 };
 
 GuMenuGui* menugui_init (GtkBuilder* builder);
 void on_menu_close_activate (GtkWidget *widget, void* user);
+void on_menu_document_activate (GtkWidget *widget, void* user);
+void on_menu_gitdiff_activate (GtkWidget *widget, void* user);
 
 #endif /* __GUMMI_GUI_MENU_H__ */

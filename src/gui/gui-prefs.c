@@ -106,6 +106,8 @@ GuPrefsGui* prefsgui_init (GtkWindow* mainwindow) {
         gtk_text_view_get_buffer (p->default_text);
     p->editor_font =
         GTK_FONT_BUTTON (gtk_builder_get_object (builder, "editor_font"));
+    p->git_diff_color_button =
+        GTK_COLOR_BUTTON (gtk_builder_get_object (builder, "git_diff_color_button"));
     p->compile_scheme =
         GTK_COMBO_BOX (gtk_builder_get_object (builder, "combo_compilescheme"));
     p->compile_timer =
@@ -250,11 +252,22 @@ static void set_tab_fontcolor_settings (GuPrefsGui* prefs) {
                                config_get_string ("Editor", "font_str"));
     prefsgui_apply_style_scheme(prefs);
 
-    // set default font on all tabs
+    // set default font and git diff highlight color on all tabs
+    const gchar* git_color_str = config_get_string ("Editor", "git_diff_color");
+    GdkRGBA git_rgba;
+    if (git_color_str == NULL || !gdk_rgba_parse (&git_rgba, git_color_str)) {
+        gdk_rgba_parse (&git_rgba, "#cc0000");
+    }
+    if (prefs->git_diff_color_button != NULL) {
+        gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (prefs->git_diff_color_button),
+                                    &git_rgba);
+    }
+
     GList* tab = gummi->tabmanager->tabs;
     while (tab) {
-        editor_set_font (GU_TAB_CONTEXT (tab->data)->editor,
-                         config_get_string ("Editor", "font_css"));
+        GuEditor* ec = GU_TAB_CONTEXT (tab->data)->editor;
+        editor_set_font (ec, config_get_string ("Editor", "font_css"));
+        editor_set_gitdiff_color (ec, git_color_str);
         tab = g_list_next (tab);
     }
 }
@@ -682,6 +695,27 @@ void on_editor_font_change (GtkWidget* widget, void* user) {
         editor_set_font (GU_TAB_CONTEXT (tab->data)->editor, font_css);
         tab = g_list_next (tab);
     }
+}
+
+G_MODULE_EXPORT
+void on_git_diff_color_set (GtkWidget* widget, void* user) {
+    (void)user;
+    GdkRGBA rgba;
+    gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (widget), &rgba);
+
+    gint r = (gint)CLAMP (rgba.red * 255.0 + 0.5, 0.0, 255.0);
+    gint g = (gint)CLAMP (rgba.green * 255.0 + 0.5, 0.0, 255.0);
+    gint b = (gint)CLAMP (rgba.blue * 255.0 + 0.5, 0.0, 255.0);
+    gchar* hex = g_strdup_printf ("#%02x%02x%02x", r, g, b);
+
+    config_set_string ("Editor", "git_diff_color", hex);
+
+    GList* tab = gummi->tabmanager->tabs;
+    while (tab) {
+        editor_set_gitdiff_color (GU_TAB_CONTEXT (tab->data)->editor, hex);
+        tab = g_list_next (tab);
+    }
+    g_free (hex);
 }
 
 
