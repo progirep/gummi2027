@@ -63,6 +63,7 @@ struct _GuPrefsGui {
     GtkComboBox* compile_scheme;
     GtkSpinButton* compile_timer;
     GtkSpinButton* spin_cache_size;
+    GtkSpinButton* spin_crop_margin;
 
     GtkToggleButton* typ_pdflatex;
     GtkToggleButton* typ_xelatex;
@@ -103,6 +104,7 @@ void on_combo_language_changed (GtkComboBoxText* widget, void* user);
 void on_combo_compilescheme_changed (GtkWidget* widget, void* user);
 void on_combo_animated_scroll_changed (GtkWidget* widget, void* user);
 void on_cache_size_value_changed(GtkWidget* widget, void* user);
+void on_crop_margin_value_changed(GtkWidget* widget, void* user);
 void on_styleschemes_treeview_cursor_changed (GtkTreeView* treeview, void* user);
 
 

@@ -69,6 +69,7 @@ const gchar default_config[] =
 "\n"
 "[Preview]\n"
 "zoom_mode = Fit Page Width\n"
+"crop_margin_px = 32\n"
 "pagelayout = one_column\n"
 "autosync = false\n"
 "animated_scroll = always\n"

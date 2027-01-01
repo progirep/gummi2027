@@ -939,13 +939,18 @@ static gdouble get_page_scale (GuPreviewGui* pc, int page) {
     return pc->scale;
 }
 
+static gdouble get_crop_margin_px (void) {
+    gint val = config_get_integer ("Preview", "crop_margin_px");
+    return (gdouble)CLAMP (val, 0, 200);
+}
+
 static gdouble get_disp_page_width (GuPreviewGui* pc, int page) {
     if (page < 0 || page >= pc->n_pages) {
         return -1;
     }
     GuPreviewPage* p = pc->pages + page;
     if (is_crop_mode (pc) && p->crop_valid && p->crop_scale > 0.0) {
-        return (p->crop_x1 - p->crop_x0) * p->crop_scale + 2 * CROP_MARGIN_PX;
+        return (p->crop_x1 - p->crop_x0) * p->crop_scale + 2 * get_crop_margin_px ();
     }
     return p->width * pc->scale;
 }
@@ -956,7 +961,7 @@ static gdouble get_disp_page_height (GuPreviewGui* pc, int page) {
     }
     GuPreviewPage* p = pc->pages + page;
     if (is_crop_mode (pc) && p->crop_valid && p->crop_scale > 0.0) {
-        return (p->crop_y1 - p->crop_y0) * p->crop_scale + 2 * CROP_MARGIN_PX;
+        return (p->crop_y1 - p->crop_y0) * p->crop_scale + 2 * get_crop_margin_px ();
     }
     return p->height * pc->scale;
 }
@@ -978,7 +983,7 @@ static gdouble get_page_origin_y (GuPreviewGui* pc, int page) {
 }
 
 static gdouble get_page_margin_pad (GuPreviewGui* pc) {
-    return is_crop_mode (pc) ? CROP_MARGIN_PX : 0.0;
+    return is_crop_mode (pc) ? get_crop_margin_px () : 0.0;
 }
 
 static void compute_page_crop_box (PopplerPage* ppage, GuPreviewPage* page) {
@@ -1070,17 +1075,18 @@ static void ensure_all_crop_boxes (GuPreviewGui* pc) {
 static gboolean update_crop_scales (GuPreviewGui* pc) {
     if (pc == NULL || pc->pages == NULL || pc->n_pages <= 0) return FALSE;
 
+    gdouble crop_margin = get_crop_margin_px ();
     gdouble view_width = (gdouble)gtk_widget_get_allocated_width (GTK_WIDGET (pc->viewport));
-    if (view_width < 2.0 * CROP_MARGIN_PX + 20.0) {
+    if (view_width < 2.0 * crop_margin + 20.0) {
         view_width = gtk_adjustment_get_page_size (pc->hadj);
     }
-    if (view_width < 2.0 * CROP_MARGIN_PX + 20.0) {
+    if (view_width < 2.0 * crop_margin + 20.0) {
         return FALSE;
     }
 
-    gdouble avail_page_w = MAX (2.0 * CROP_MARGIN_PX + 10.0,
+    gdouble avail_page_w = MAX (2.0 * crop_margin + 10.0,
                                 view_width - 2.0 * get_document_margin (pc));
-    gdouble target_content_w = MAX (10.0, avail_page_w - 2.0 * CROP_MARGIN_PX);
+    gdouble target_content_w = MAX (10.0, avail_page_w - 2.0 * crop_margin);
 
     gboolean changed = FALSE;
     gint i;
@@ -1219,6 +1225,24 @@ void previewgui_set_page_layout(GuPreviewGui* pc, PopplerPageLayout pageLayout) 
 
     update_page_sizes(pc);
     previewgui_goto_page(pc, pc->current_page);
+}
+
+void previewgui_apply_crop_margin (GuPreviewGui* pc) {
+    if (pc == NULL || pc->doc == NULL || pc->pages == NULL || pc->n_pages <= 0) {
+        return;
+    }
+    if (!is_crop_mode (pc)) {
+        return;
+    }
+
+    previewgui_invalidate_renderings (pc);
+    ensure_all_crop_boxes (pc);
+    update_crop_scales (pc);
+    update_scaled_size (pc);
+    update_page_positions (pc);
+    update_drawarea_size (pc);
+    update_current_page (pc);
+    gtk_widget_queue_draw (pc->drawarea);
 }
 
 static void set_fit_mode (GuPreviewGui* pc, enum GuPreviewFitModes fit_mode) {
@@ -1974,11 +1998,12 @@ static cairo_surface_t* do_render (PopplerPage* ppage, gdouble scale,
 
 static cairo_surface_t* do_render_cropped (PopplerPage* ppage,
                                            GuPreviewPage* p) {
+    gdouble crop_margin = get_crop_margin_px ();
     gdouble scale = (p->crop_scale > 0.0) ? p->crop_scale : 1.0;
     gdouble content_w = (p->crop_x1 - p->crop_x0) * scale;
     gdouble content_h = (p->crop_y1 - p->crop_y0) * scale;
-    gint surf_w = MAX (1, (gint)ceil (content_w + 2.0 * CROP_MARGIN_PX));
-    gint surf_h = MAX (1, (gint)ceil (content_h + 2.0 * CROP_MARGIN_PX));
+    gint surf_w = MAX (1, (gint)ceil (content_w + 2.0 * crop_margin));
+    gint surf_h = MAX (1, (gint)ceil (content_h + 2.0 * crop_margin));
 
     cairo_surface_t* r = cairo_image_surface_create (CAIRO_FORMAT_ARGB32,
                                                      surf_w, surf_h);
@@ -1987,11 +2012,11 @@ static cairo_surface_t* do_render_cropped (PopplerPage* ppage,
     cairo_set_source_rgb (c, 1.0, 1.0, 1.0);
     cairo_paint (c);
 
-    cairo_rectangle (c, CROP_MARGIN_PX, CROP_MARGIN_PX, content_w, content_h);
+    cairo_rectangle (c, crop_margin, crop_margin, content_w, content_h);
     cairo_clip (c);
 
-    cairo_translate (c, CROP_MARGIN_PX - p->crop_x0 * scale,
-                        CROP_MARGIN_PX - p->crop_y0 * scale);
+    cairo_translate (c, crop_margin - p->crop_x0 * scale,
+                        crop_margin - p->crop_y0 * scale);
     cairo_scale (c, scale, scale);
     poppler_page_render (ppage, c);
 

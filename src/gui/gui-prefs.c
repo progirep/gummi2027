@@ -148,6 +148,8 @@ GuPrefsGui* prefsgui_init (GtkWindow* mainwindow) {
         GTK_COMBO_BOX (gtk_builder_get_object (builder, "combo_animated_scroll"));
     p->spin_cache_size =
         GTK_SPIN_BUTTON (gtk_builder_get_object (builder, "spin_cache_size"));
+    p->spin_crop_margin =
+        GTK_SPIN_BUTTON (gtk_builder_get_object (builder, "spin_crop_margin"));
 
     gtk_window_set_transient_for (GTK_WINDOW (p->prefwindow), mainwindow);
 
@@ -414,6 +416,10 @@ static void set_tab_preview_settings (GuPrefsGui* prefs) {
 
     gtk_spin_button_set_value (prefs->spin_cache_size,
                                config_get_integer ("Preview", "cache_size"));
+    if (prefs->spin_crop_margin != NULL) {
+        gtk_spin_button_set_value (prefs->spin_crop_margin,
+                                   config_get_integer ("Preview", "crop_margin_px"));
+    }
 }
 
 static void set_tab_miscellaneous_settings (GuPrefsGui* prefs) {
@@ -685,6 +691,17 @@ void on_cache_size_value_changed (GtkWidget* widget, void* user) {
     config_set_integer ("Preview", "cache_size", newval);
 
     g_idle_add((GSourceFunc) run_garbage_collector, gui->previewgui);
+}
+
+G_MODULE_EXPORT
+void on_crop_margin_value_changed (GtkWidget* widget, void* user) {
+    (void)user;
+    gint newval = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (widget));
+    config_set_integer ("Preview", "crop_margin_px", newval);
+
+    if (gui != NULL && gui->previewgui != NULL) {
+        previewgui_apply_crop_margin (gui->previewgui);
+    }
 }
 
 G_MODULE_EXPORT

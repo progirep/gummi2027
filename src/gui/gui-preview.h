@@ -37,7 +37,7 @@
 #define DOCUMENT_MARGIN (PAGE_MARGIN/2)
 #define PAGE_SHADOW_WIDTH 4
 #define PAGE_SHADOW_OFFSET 4
-#define CROP_MARGIN_PX 16
+#define CROP_MARGIN_PX 32 /* default; configurable via Preview.crop_margin_px */
 
 #define ASCROLL_STEPS 25
 #define ASCROLL_CONST_C (1.5)
@@ -71,7 +71,7 @@ enum GuPreviewFitModes {
     FIT_UNSET = 0,      // Not yet initialized from config
     FIT_BOTH,           // Best Fit
     FIT_WIDTH,          // Fit Page Width
-    FIT_CROP,           // Crop margins (16px on each side, fit width per page)
+    FIT_CROP,           // Crop margins (configurable px on each side, fit width per page)
     FIT_NUMERIC         // 50,85,100 .. 400 %
 };
 
@@ -207,6 +207,7 @@ gboolean on_scroll_child(GtkScrolledWindow *scrolledwindow, GtkScrollType type,
 void on_adj_changed(GtkAdjustment *adjustment, gpointer user);
 void previewgui_page_layout_radio_changed(GtkMenuItem *radioitem,gpointer data);
 void previewgui_set_page_layout(GuPreviewGui* pc, PopplerPageLayout pageLayout);
+void previewgui_apply_crop_margin (GuPreviewGui* pc);
 
 void previewgui_start_errormode (GuPreviewGui *pc, const gchar *msg);
 void previewgui_stop_errormode (GuPreviewGui *pc);
