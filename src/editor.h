@@ -102,6 +102,7 @@ void editor_insert_bib (GuEditor* ec, const gchar* package);
 void editor_set_selection_textstyle (GuEditor* ec, const gchar* type);
 void editor_apply_errortags (GuEditor* ec, gint* lines);
 void editor_set_gitdiff_color (GuEditor* ec, const gchar* color_str);
+void editor_set_gitdiff_bg_color (GuEditor* ec, const gchar* color_str);
 void editor_clear_gitdiff (GuEditor* ec);
 void editor_invalidate_gitdiff_cache (GuEditor* ec);
 void editor_apply_gitdiff (GuEditor* ec, const gchar* repo_root,

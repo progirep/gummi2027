@@ -87,6 +87,7 @@ GuEditor* editor_new (GuMotion* mc) {
     gtk_text_tag_set_priority (ec->gitdifftag,
                                gtk_text_tag_table_get_size (ec->editortags) - 1);
     editor_set_gitdiff_color (ec, config_get_string ("Editor", "git_diff_color"));
+    editor_set_gitdiff_bg_color (ec, config_get_string ("Editor", "git_diff_bg_color"));
     ec->replace_activated = FALSE;
     ec->term = NULL;
 
@@ -810,6 +811,19 @@ void editor_set_gitdiff_color (GuEditor* ec, const gchar* color_str) {
     }
     g_object_set (G_OBJECT (ec->gitdifftag),
                   "foreground-rgba", &rgba,
+                  NULL);
+}
+
+void editor_set_gitdiff_bg_color (GuEditor* ec, const gchar* color_str) {
+    if (ec == NULL || ec->gitdifftag == NULL) {
+        return;
+    }
+    GdkRGBA rgba;
+    if (color_str == NULL || !gdk_rgba_parse (&rgba, color_str)) {
+        gdk_rgba_parse (&rgba, "#cccccc");
+    }
+    g_object_set (G_OBJECT (ec->gitdifftag),
+                  "background-rgba", &rgba,
                   NULL);
 }
 
